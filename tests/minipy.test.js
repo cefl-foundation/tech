@@ -50,3 +50,33 @@ test("a mistake stops the program with a kind, a line number and a message", () 
     return true;
   });
 });
+// ---------- the same answers as real Python ----------
+
+function printed(lines) {
+  const runner = new MiniPy.Runner(lines.join("\n"));
+  Array.from(runner.run());
+  return runner.out;
+}
+
+test("numbers print as in real Python", () => {
+  assert.equal(printed(["print(round(2.5), round(3.5), round(2.675, 2), round(7, 1))"]), "2 4 2.67 7\n");
+  assert.equal(printed(["print(0.00001, 0.1 % 3, 100000000000000000.0)"]), "1e-05 0.1 1e+17\n");
+  assert.equal(printed(["x = 7", "x %= 4", "print(x)"]), "3\n");
+});
+
+test("text in triple quotes keeps all its lines, and a backslash stays", () => {
+  assert.equal(printed(['print("""a', "", '  b""")']), "a\n\n  b\n");
+  assert.equal(printed(['print("C:\\\\work \\d")']), "C:\\work \\d\n");
+});
+
+test("a variable may have a name that JavaScript uses", () => {
+  assert.equal(printed(["constructor = 3", "toString = 4", "print(constructor + toString)"]), "7\n");
+  assert.throws(() => printed(["print(valueOf)"]), (error) => error.kind === "NameError");
+});
+
+test("curly quotes, text that never ends and numbers that are too big are explained", () => {
+  assert.throws(() => printed(["print(“hi”)"]), (error) => error.msg.includes("straight quotes"));
+  assert.throws(() => printed(["s = \"ab\"", "while True:", "    s = s + s"]), (error) => error.msg.includes("characters"));
+  assert.throws(() => printed(["print(99999999999 * 99999999999)"]), (error) => error.kind === "NotInMiniPy");
+  assert.throws(() => printed(["print(abs(\"a\"))"]), (error) => error.kind === "TypeError");
+});

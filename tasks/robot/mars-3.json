@@ -52,7 +52,7 @@
   ],
   "hints": [
     "A `turn_around()` is two left turns.",
-    "The dark lines around the crater are walls. To go round: turn left (facing south), move, turn right (facing west), move twice, turn right (north), move, turn left (west) - but check the rover ends on the base square."
+    "The dark lines around the crater are walls. To go round: turn left (facing south), move, turn right (facing west), move four times, turn right (facing north) and move. Now the rover is on the base square."
   ],
   "reflect": "Explain the principle of decomposition using this task as your example. Which helper functions did you write and why?",
     "solution": "from rover.marsrover import *\n\n# File: crater.py\n# ---------------\n# Collect the rock, turn around and deliver it to the base at the\n# far left. The crater is in the way, so go round it.\n\n\ndef turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\n\ndef turn_around():\n    turn_left()\n    turn_left()\n\n\ndef collect_rock():\n    move()\n    move()\n    pick_rock()\n\n\ndef go_around_crater():\n    turn_left()\n    move()\n    turn_right()\n    move()\n    move()\n    move()\n    move()\n    turn_right()\n    move()\n    turn_left()\n\n\ndef main():\n    collect_rock()\n    turn_around()\n    go_around_crater()\n    put_rock()\n\n\nif __name__ == '__main__':\n    main()\n"

@@ -97,3 +97,19 @@ test("one comparison is read as before, and so are two that are joined by and", 
   // The brackets make one value of the first comparison, so this is one comparison too.
   assert.equal(MiniPy.check("same = (1 < 2) == True"), null);
 });
+// ---------- more real Python, found by trying what students type ----------
+
+test("other real Python gets a note and not an error", () => {
+  const wants = [
+    ["print(max(1, 2))", "max()"], ["a, b = 1, 2", "commas"], ["a = b = 3", "two = signs"],
+    ["x = 1 if y else 2", "one line"], ["print(\"a\" in word)", "\"in\""], ["print(1); print(2)", "sign ;"],
+    ["d = {}", "curly"], ["def f(a=2):\n    pass", "default"], ["print(1e3)", "letter or an underscore"],
+    ["print(1_000)", "letter or an underscore"], ["del x", "del"], ["café = 1", "é"]
+  ];
+  for (const [code, words] of wants) {
+    let error = MiniPy.check(code);
+    if (!error) { try { Array.from(new MiniPy.Runner(code).run()); } catch (caught) { error = caught; } }
+    assert.equal(error && error.kind, "NotInMiniPy", code);
+    assert.ok(error.msg.includes(words), code + ": " + error.msg);
+  }
+});

@@ -37,7 +37,7 @@ const Editor = (function () {
 
     const node = make("div", "py-editor");
     node.append(bar, body);
-    const note = make("p", "py-note", "Tab puts in four spaces. To leave the code box with the keyboard, press Escape, then Tab.");
+    const note = make("p", "py-note", "Tab moves the code in by four spaces, Shift + Tab moves it out. To leave the code box with the keyboard, press Escape, then Tab.");
 
     // ---------- line numbers ----------
 
@@ -160,19 +160,27 @@ const Editor = (function () {
     // Put text in at the cursor, in place of anything selected.
     function insert(text) {
       if (locked("insert")) { refuse(); return; }
-      code.setRangeText(text, code.selectionStart, code.selectionEnd, "end");
-      code.dispatchEvent(new Event("input"));   // tell the listeners that the code changed
+      Dom.typeInto(code, text);
     }
 
-    // Tab puts in four spaces. Escape, then Tab, leaves the box, so nobody
+    // Move the selected lines in or out by one level.
+    function shift(out) {
+      if (locked("insert")) { refuse(); return; }
+      Dom.shiftLines(code, INDENT, out);
+    }
+
+    // Tab puts in four spaces, or moves the selected lines in. Shift+Tab
+    // moves them out. Escape, then Tab, leaves the box, so nobody
     // who uses the keyboard is trapped in it. Enter starts the new line
     // with the indentation of the old one, and four spaces more after a colon.
     let leaving = false;
     code.addEventListener("keydown", function (event) {
       if (event.key === "Escape") { leaving = true; return; }
-      if (event.key === "Tab" && !event.shiftKey && !leaving) {
+      if (event.key === "Shift") { return; }   // Escape, then Shift+Tab, leaves the box backwards
+      if (event.key === "Tab" && !leaving) {
         event.preventDefault();
-        insert(INDENT);
+        const selected = code.value.slice(code.selectionStart, code.selectionEnd);
+        if (event.shiftKey || selected.includes("\n")) { shift(event.shiftKey); } else { insert(INDENT); }
       }
       if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
         event.preventDefault();

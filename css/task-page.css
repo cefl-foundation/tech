@@ -211,6 +211,10 @@ input, select, textarea { font: inherit; }
   color: var(--grey);
 }
 
+/* The question under the task. */
+.reflect { margin-top: 26px; }
+.reflect h2 { margin: 0 0 6px; font-size: 20px; }
+
 /* ---------- the result box, under the task ---------- */
 /* Hidden until the task has something to say. The heading says what kind
    of result it is, so the colour is never the only sign. */

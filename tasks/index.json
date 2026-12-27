@@ -429,6 +429,54 @@
           "concept": "Finding a mistake in tidy code"
         },
         {
+          "id": "ai-11",
+          "type": "console",
+          "set": "ai-call",
+          "file": "ai/ai-11.json",
+          "title": "Cool down, then send",
+          "concept": "Send text to an AI and use the answer"
+        },
+        {
+          "id": "ai-12",
+          "type": "console",
+          "set": "ai-call",
+          "file": "ai/ai-12.json",
+          "title": "Sort the help desk",
+          "concept": "Use the answer of an AI in an if"
+        },
+        {
+          "id": "ai-13",
+          "type": "console",
+          "set": "ai-call",
+          "file": "ai/ai-13.json",
+          "title": "When the AI ignores your rules",
+          "concept": "Check an answer before you use it"
+        },
+        {
+          "id": "ai-14",
+          "type": "console",
+          "set": "ai-call",
+          "file": "ai/ai-14.json",
+          "title": "Stop before you send",
+          "concept": "Keep private things out of a prompt"
+        },
+        {
+          "id": "ai-15",
+          "type": "console",
+          "set": "ai-call",
+          "file": "ai/ai-15.json",
+          "title": "Who does the maths?",
+          "concept": "Compare an answer with your own calculation"
+        },
+        {
+          "id": "ai-16",
+          "type": "console",
+          "set": "ai-call",
+          "file": "ai/ai-16.json",
+          "title": "One answer feeds the next",
+          "concept": "Use one answer in the next prompt"
+        },
+        {
           "id": "ai-10",
           "type": "work",
           "set": "ai-fair",

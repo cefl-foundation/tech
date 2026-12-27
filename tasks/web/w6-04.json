@@ -11,7 +11,7 @@
     "contrast",
     "label"
   ],
-  "brief": "A small cafe has a website. It looks fine at first glance.\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: right-click anything on the sample page and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
+  "brief": "A small cafe has a website. It looks fine at first glance.\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: press \"Open in a new tab\" above the sample page, then right-click anything on it and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
   "vocabulary": [
     {
       "term": "accessibility",

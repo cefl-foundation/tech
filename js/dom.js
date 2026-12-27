@@ -50,6 +50,52 @@ const Dom = (function () {
     return html;
   }
 
-  // Only these five names can be seen from outside this file.
-  return { make: make, clear: clear, text: text, esc: esc, code: code };
+  // Type text into a text box at the cursor, in place of anything selected.
+  // insertText is the browser's own way of typing. It tells the listeners,
+  // and it keeps the list of steps that Undo (Cmd+Z or Ctrl+Z) goes back
+  // through. setRangeText() breaks that list, so it is only the reserve.
+  function typeInto(box, words) {
+    if (document.execCommand("insertText", false, words)) { return; }
+    box.setRangeText(words, box.selectionStart, box.selectionEnd, "end");
+    box.dispatchEvent(new Event("input"));
+  }
+
+  // Tab with several lines selected moves them all in by one level, and
+  // Shift+Tab moves them (or the line of the cursor) out by one. Nothing is
+  // lost, and one Undo takes it back. indent is the spaces of one level.
+  // Gives back false when nothing changed.
+  function shiftLines(box, indent, out) {
+    const text = box.value;
+    const from = box.selectionStart;
+    const to = box.selectionEnd;
+    const first = text.lastIndexOf("\n", from - 1) + 1;
+    // A selection that ends at the start of a line does not hold that line.
+    const until = to > from && text[to - 1] === "\n" ? to - 1 : to;
+    const next = text.indexOf("\n", until);
+    const last = next === -1 ? text.length : next;
+
+    const lines = text.slice(first, last).split("\n");
+    const moved = lines.map(function (line) {
+      if (!out) { return line === "" ? line : indent + line; }
+      let spaces = 0;
+      while (spaces < indent.length && line[spaces] === " ") { spaces++; }
+      return line[0] === "\t" ? line.slice(1) : line.slice(spaces);
+    });
+    const after = moved.join("\n");
+    if (after === text.slice(first, last)) { return false; }
+
+    box.setSelectionRange(first, last);
+    typeInto(box, after);
+    if (from === to) {
+      // The cursor stays beside the same letter.
+      const place = Math.max(first, from + moved[0].length - lines[0].length);
+      box.setSelectionRange(place, place);
+    } else {
+      box.setSelectionRange(first, first + after.length);
+    }
+    return true;
+  }
+
+  // Only these seven names can be seen from outside this file.
+  return { make: make, clear: clear, text: text, esc: esc, code: code, typeInto: typeInto, shiftLines: shiftLines };
 })();

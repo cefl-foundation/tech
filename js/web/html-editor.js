@@ -27,15 +27,17 @@
       numbers.scrollTop = code.scrollTop;
     }
 
-    // Tab puts in two spaces. Escape, then Tab, leaves the box, so nobody
+    // Tab puts in two spaces, or moves the selected lines in. Shift+Tab
+    // moves them out. Escape, then Tab, leaves the box, so nobody
     // who uses the keyboard is trapped in it.
     let leaving = false;
     code.addEventListener("keydown", function (event) {
       if (event.key === "Escape") { leaving = true; return; }
-      if (event.key === "Tab" && !event.shiftKey && !leaving) {
+      if (event.key === "Shift") { return; }   // Escape, then Shift+Tab, leaves the box backwards
+      if (event.key === "Tab" && !leaving) {
         event.preventDefault();
-        code.setRangeText("  ", code.selectionStart, code.selectionEnd, "end");
-        code.dispatchEvent(new Event("input"));
+        const selected = code.value.slice(code.selectionStart, code.selectionEnd);
+        if (event.shiftKey || selected.includes("\n")) { Dom.shiftLines(code, "  ", event.shiftKey); } else { Dom.typeInto(code, "  "); }
       }
       leaving = false;
     });
@@ -50,7 +52,7 @@
     const html = codeBox("HTML", saved.html != null ? saved.html : task.starterHtml || "");
     const css = codeBox("CSS", saved.css != null ? saved.css : task.starterCss || "");
     area.append(html.node, css.node,
-      make("p", "web-note", "Tab puts in two spaces. To leave a code box with the keyboard, press Escape, then Tab."));
+      make("p", "web-note", "Tab moves the code in by two spaces, Shift + Tab moves it out. To leave a code box with the keyboard, press Escape, then Tab."));
 
 
     // ---------- the checklist, under the code boxes ----------
@@ -67,9 +69,11 @@
       const mark = make("span", "check-mark");
       const note = make("span", "check-note");
       const item = make("li", "check");
-      item.append(mark, make("span", "check-label", check.label), note);
+      const state = make("span", "visually-hidden");   // the colour, in words
+      mark.setAttribute("aria-hidden", "true");
+      item.append(mark, state, make("span", "check-label", check.label), note);
       list.appendChild(item);
-      return { check: check, item: item, mark: mark, note: note };
+      return { check: check, item: item, mark: mark, state: state, note: note };
     });
     area.append(head,
       make("p", "web-note", "Checked from the preview as you type. An item turns green the moment it is true. The task is complete when all of them are."),
@@ -149,7 +153,10 @@
 
 
     // Run every check on the page in the preview, and show the results.
+    // A task that is reopened with every item green was passed on an
+    // earlier visit, so the first check does not announce it again.
     let allGreen = false;
+    let firstCheck = (Progress.get(task.id) || {}).status === "passed";
     function checkPage(page) {
       let passed = 0;
       for (const row of items) {
@@ -159,6 +166,7 @@
         const onTheWay = note !== "" && row.check.exact !== 0;
         row.item.className = "check " + (ok ? "pass" : onTheWay ? "part" : "todo");
         Dom.text(row.mark, ok ? "✓" : onTheWay ? "½" : "");
+        Dom.text(row.state, ok ? "Done: " : onTheWay ? "Started: " : "Not yet: ");
         Dom.text(row.note, note);
         if (ok) { passed++; }
       }
@@ -167,12 +175,13 @@
       Dom.text(score, passed === total ? "All " + total + " green" : passed + " of " + total);
 
       // Say so once, when the last item turns green. Take it back if one turns grey again.
-      if (passed === total && !allGreen) {
+      if (passed === total && !allGreen && !firstCheck) {
         Shell.taskPassed("Every item on the checklist is green. Well done!");
       } else if (passed < total && allGreen) {
         Shell.clearVerdict();
       }
       allGreen = passed === total;
+      firstCheck = false;
     }
 
     showPage();

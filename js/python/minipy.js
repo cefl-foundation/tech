@@ -46,8 +46,20 @@ var MiniPy = (function () {
     'with': ['the word "with"'],
     'lambda': ['the word "lambda"'],
     'global': ['the word "global"'],
-    'is': ['the word "is"', 'Use == to compare two values.']
+    'is': ['the word "is"', 'Use == to compare two values.'],
+    'assert': ['the word "assert"'],
+    'del': ['the word "del"'],
+    'raise': ['the word "raise"'],
+    'nonlocal': ['the word "nonlocal"']
   };
+
+  // Functions of real Python that this site does not have. lookup() uses
+  // this only when the student has not made something with that name.
+  var FUNCTIONS_NOT_HERE = {
+    'max': 1, 'min': 1, 'sum': 1, 'sorted': 1, 'bool': 1, 'list': 1, 'dict': 1,
+    'tuple': 1, 'set': 1, 'open': 1, 'enumerate': 1, 'zip': 1, 'reversed': 1
+  };
+
   /* ---------------- tokenizer ---------------- */
   // The tokenizer cuts the text of a program into tokens: small labelled
   // pieces. Each token is an object with
@@ -74,8 +86,9 @@ var MiniPy = (function () {
     //          not count there.
     var toks = [], indents = [0], depth = 0, i, ln;
     // inTriple is null, or the three quotes (""" or ''') of a string that
-    // began on an earlier line and is still open.
-    var inTriple = null; // {q, line}
+    // began on an earlier line and is still open. tripleText is the token
+    // of that string, and tripleLine the line it began on.
+    var inTriple = null, tripleText = null, tripleLine = 0;
 
     // One line of the program at a time. ln is its number, counted from 1.
     for (i = 0; i < lines.length; i++) {
@@ -86,15 +99,13 @@ var MiniPy = (function () {
       // ----- the start of the line -----
 
       // Are we inside a string in triple quotes that began on an earlier
-      // line? Then look for the three quotes that close it. A line without
-      // them is skipped, so only the first line of such a string is kept.
-      // The tasks use these strings as notes under a def line, and a note
-      // does nothing when the program runs.
+      // line? Then this line belongs to it, up to the three quotes that
+      // close it. After them the line goes on as any other line does.
       if (inTriple) {
         var endIdx = line.indexOf(inTriple);
+        tripleText.v += '\n' + (endIdx < 0 ? line : line.slice(0, endIdx));
         if (endIdx < 0) continue;
         pos = endIdx + 3; inTriple = null;
-        // rest of line is treated as continuation of a statement-level string; ignore remainder tokens rarely matter
         // Only spaces after the closing quotes: the statement ends here.
         if (line.slice(pos).trim() === '') { if (depth === 0) toks.push({ t: 'NEWLINE', line: ln }); continue; }
       } else {
@@ -149,16 +160,17 @@ var MiniPy = (function () {
           // keep the text on this line and remember the quotes in inTriple.
           if (line.substr(pos, 3) === c + c + c) {
             var close = line.indexOf(c + c + c, pos + 3);
-            if (close < 0) { inTriple = c + c + c; toks.push({ t: 'STRING', v: line.slice(pos + 3), line: ln }); pos = line.length; break; }
+            if (close < 0) { inTriple = c + c + c; tripleLine = ln; tripleText = { t: 'STRING', v: line.slice(pos + 3), line: ln }; toks.push(tripleText); pos = line.length; break; }
             toks.push({ t: 'STRING', v: line.slice(pos + 3, close), line: ln }); pos = close + 3; continue;
           }
           // An ordinary string. Copy its characters into s until the
           // closing quote. A backslash changes the character after it:
           // \n is a new line, \t is a tab, and \" is a quote that does
-          // not end the string.
+          // not end the string. Before any other letter the backslash
+          // stays, as in Python: "C:\work".
           var j = pos + 1, s = '';
           while (j < line.length && line[j] !== c) {
-            if (line[j] === '\\' && j + 1 < line.length) { var e = line[j + 1]; s += (e === 'n' ? '\n' : e === 't' ? '\t' : e); j += 2; }
+            if (line[j] === '\\' && j + 1 < line.length) { var e = line[j + 1]; s += (e === 'n' ? '\n' : e === 't' ? '\t' : /["'\\]/.test(e) ? e : '\\' + e); j += 2; }
             else { s += line[j]; j++; }
           }
           // The line ended before the closing quote came.
@@ -171,6 +183,7 @@ var MiniPy = (function () {
         // a number later.
         if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(line[pos + 1] || ''))) {
           var nm = /^(\d+\.\d*|\.\d+|\d+)/.exec(line.slice(pos))[0];
+          if (/^(_\d|[eE][+-]?\d|[xXbBoO][\da-fA-F])/.test(line.slice(pos + nm.length))) throw notHere('numbers with a letter or an underscore in them, as in 1e3 or 1_000', ln, 'Write all the digits: 1000');
           toks.push({ t: 'NUMBER', v: nm, line: ln }); pos += nm.length; continue;
         }
 
@@ -186,7 +199,7 @@ var MiniPy = (function () {
           // word is really in the table: every JavaScript object also has a
           // few names of its own, such as "constructor".
           if (NOT_HERE.hasOwnProperty(nmm)) throw notHere(NOT_HERE[nmm][0], ln, NOT_HERE[nmm][1]);
-          toks.push({ t: KEYWORDS[nmm] ? 'KW' : 'NAME', v: nmm, line: ln }); pos += nmm.length; continue;
+          toks.push({ t: KEYWORDS.hasOwnProperty(nmm) ? 'KW' : 'NAME', v: nmm, line: ln }); pos += nmm.length; continue;
         }
 
                 // A dot with a name after it is a method, or a command from a
@@ -201,9 +214,16 @@ var MiniPy = (function () {
         // order, so the longer symbols come first: "//=" before "//", and
         // "==" before "=". If "=" came first, "==" would be read as two
         // "=" signs.
-        var ops = ['//=', '==', '!=', '<=', '>=', '//', '+=', '-=', '*=', '/=', '(', ')', ',', ':', '=', '+', '-', '*', '/', '%', '<', '>', '[', ']'];
+        var ops = ['//=', '==', '!=', '<=', '>=', '//', '+=', '-=', '*=', '/=', '%=', '(', ')', ',', ':', '=', '+', '-', '*', '/', '%', '<', '>', '[', ']'];
         var found = null;
         for (var o = 0; o < ops.length; o++) if (line.substr(pos, ops[o].length) === ops[o]) { found = ops[o]; break; }
+        if (c === '{' || c === '}') throw notHere('curly brackets { }', ln);
+        if (c === ';') throw notHere('the sign ; between two statements', ln, 'Write each statement on a line of its own');
+        // Curly quotes come with text copied from Word or from a web page.
+        if (/[\u2018\u2019\u201C\u201D]/.test(c)) throw new PyError('SyntaxError', 'the quote ' + c + ' is a curly one. Python needs straight quotes: " or \'. Delete it and type it again here.', ln);
+        if (c === '&' || c === '|') throw new PyError('SyntaxError', 'unexpected character "' + c + '". Python uses the words "and" and "or".', ln);
+        if (c === '\\') throw notHere('a \\ to go on in the next line', ln, 'Write it on one line, or put brackets round it');
+        if (/[\u00C0-\u024F]/.test(c)) throw notHere('letters such as ' + c + ' in a name', ln, 'Use the letters a to z');
         // No symbol fits: this character is not part of MiniPy's Python.
         if (!found) throw new PyError('SyntaxError', 'unexpected character "' + c + '"', ln);
         // Count the brackets that are open.
@@ -220,6 +240,8 @@ var MiniPy = (function () {
 
     // ----- after the last line -----
 
+    // A string in triple quotes is still open.
+    if (inTriple) throw new PyError('SyntaxError', 'the ' + inTriple + ' that opens this text is never closed', tripleLine);
     // A bracket is still open.
     if (depth > 0) throw new PyError('SyntaxError', 'a bracket "(" was opened but never closed', lines.length);
     // Close every block that is still open, then mark the end of the
@@ -314,7 +336,11 @@ var MiniPy = (function () {
         this.expect('OP', '(', '"(" after the function name');
         var params = [];
         // The names between the brackets, with a comma after each but the last.
-        while (!this.is('OP', ')')) { params.push(this.expect('NAME').v); if (this.is('OP', ',')) this.next(); }
+        while (!this.is('OP', ')')) {
+          params.push(this.expect('NAME').v);
+          if (this.is('OP', '=')) throw notHere('default values, as in def jump(height=2)', p.line, 'Give the value in the call: jump(2)');
+          if (this.is('OP', ',')) this.next();
+        }
         this.expect('OP', ')');
         var body = this.block();
         return { k: 'def', name: name.v, params: params, body: body, line: p.line };
@@ -347,6 +373,7 @@ var MiniPy = (function () {
     // Not one of the four: a one-line statement. Nothing may follow it
     // on its line.
     var s = this.simple();
+    if (this.is('OP', ',')) throw notHere('several values with commas between them, as in a, b = 1, 2', p.line, 'Write one line for each variable');
     if (!this.is('EOF')) this.expect('NEWLINE', undefined, 'the end of the line');
     return s;
   };
@@ -368,8 +395,10 @@ var MiniPy = (function () {
     // An assignment: a name, then = or += -= *= /= //=, then a value.
     // The parser has to look two tokens ahead here, because the name
     // alone does not say whether this is  steps = 3  or  steps().
-    if (p.t === 'NAME' && this.peek(1).t === 'OP' && ['=', '+=', '-=', '*=', '/=', '//='].indexOf(this.peek(1).v) >= 0) {
-      this.next(); var op = this.next().v; var value = this.expr();
+    if (p.t === 'NAME' && this.peek(1).t === 'OP' && ['=', '+=', '-=', '*=', '/=', '//=', '%='].indexOf(this.peek(1).v) >= 0) {
+      this.next(); var op = this.next().v;
+      if (this.is('NAME') && this.peek(1).t === 'OP' && this.peek(1).v === '=') throw notHere('two = signs on one line, as in a = b = 3', p.line, 'Write one line for each variable');
+      var value = this.expr();
       return { k: 'assign', name: p.v, op: op, value: value, line: p.line };
     }
     // Anything else is a value on a line of its own. Most often it is a
@@ -402,7 +431,11 @@ var MiniPy = (function () {
   // Most of these functions make a node { k: 'bin', op, l, r }: a symbol
   // with a left side and a right side. The while loop is for  1 + 2 + 3:
   // the node made so far becomes the left side of the next one.
-  Parser.prototype.expr = function () { return this.orExpr(); };
+  Parser.prototype.expr = function () {
+    var value = this.orExpr();
+    if (this.is('KW', 'if')) throw notHere('if and else inside one line', this.peek().line, 'Write an if block with an else block');
+    return value;
+  };
   Parser.prototype.orExpr = function () { var l = this.andExpr(); while (this.is('KW', 'or')) { var t = this.next(); l = { k: 'bool', op: 'or', l: l, r: this.andExpr(), line: t.line }; } return l; };
   Parser.prototype.andExpr = function () { var l = this.notExpr(); while (this.is('KW', 'and')) { var t = this.next(); l = { k: 'bool', op: 'and', l: l, r: this.notExpr(), line: t.line }; } return l; };
   Parser.prototype.notExpr = function () { if (this.is('KW', 'not')) { var t = this.next(); return { k: 'not', e: this.notExpr(), line: t.line }; } return this.compare(); };
@@ -416,6 +449,7 @@ var MiniPy = (function () {
       if (++count > 1) throw notHere('two comparisons in a row, as in 0 <= mark <= 100', t.line, 'Join two comparisons with and: mark >= 0 and mark <= 100');
       l = { k: 'bin', op: t.v, l: l, r: this.arith(), line: t.line };
     }
+    if (this.is('KW', 'in') || (this.is('KW', 'not') && this.peek(1).v === 'in')) throw notHere('the word "in" as a question, as in "a" in name', this.peek().line);
     // A single = here is the classic slip:  if steps = 3:
     if (this.is('OP', '=')) throw new PyError('SyntaxError', 'a single "=" assigns a value. To compare two values use "==" (two equals signs).', this.peek().line);
     return l;
@@ -490,13 +524,23 @@ var MiniPy = (function () {
     return 'object';
   }
 
+  // A decimal number as Python writes it: always with a point or an e.
+  // JavaScript changes to the short form (1e-7) later than Python does.
+  function floatText(n) {
+    var size = Math.abs(n), s = String(n);
+    if (n !== 0 && (size < 0.0001 || size >= 1e16)) {
+      s = n.toExponential().replace(/e([+-])(\d)$/, 'e$10$2');
+    }
+    return /^-?\d+$/.test(s) ? s + '.0' : s;
+  }
+
   // A value as print() shows it: None, True, 7, 4.0, hello.
   // A float always shows a decimal point, so 8 / 2 prints as 4.0.
   function repr(v, line) {
     if (v === null || v === undefined) return 'None';
     if (typeof v === 'boolean') return v ? 'True' : 'False';
     if (typeof v === 'number') return String(v);
-    if (v instanceof PyFloat) { var s = String(v.v); if (/^-?\d+$/.test(s)) s += '.0'; return s; }
+    if (v instanceof PyFloat) { return floatText(v.v); }
     if (typeof v === 'string') return v;
     if (v && v.fn) return '<function ' + v.name + '>';
     return String(v);
@@ -510,12 +554,18 @@ var MiniPy = (function () {
   // None count as false, like False itself. Everything else is true.
   function truthy(v) { if (v instanceof PyFloat) return v.v !== 0; return !!v; }
 
+  // Text that doubles in a loop would soon fill the computer's memory.
+  var MAX_TEXT = 100000;
+  function checkLength(length, line) {
+    if (length > MAX_TEXT) throw new PyError('RuntimeError', 'this text would have more than ' + MAX_TEXT + ' characters, so the program was stopped.', line);
+  }
+
   // Work out  a op b  for one symbol: + - * / // % == != < > <= >=.
   function binop(op, a, b, line) {
     // + joins two pieces of text. Text + a number is the mistake every
     // beginner makes, so it gets Python's message and a sentence of advice.
     if (op === '+') {
-      if (typeof a === 'string' && typeof b === 'string') return a + b;
+      if (typeof a === 'string' && typeof b === 'string') { checkLength(a.length + b.length, line); return a + b; }
       if (typeof a === 'string' || typeof b === 'string') {
         var other = typeof a === 'string' ? b : a;
         throw new PyError('TypeError', 'can only concatenate str (not "' + typeName(other) + '") to str. Python cannot add text and a number together - wrap the number in str( ) first.', line);
@@ -524,7 +574,7 @@ var MiniPy = (function () {
     // "ab" * 3 repeats the text.
     if (op === '*' && (typeof a === 'string' || typeof b === 'string')) {
       var s = typeof a === 'string' ? a : b, n = typeof a === 'string' ? b : a;
-      if (typeof n === 'number') { var out = ''; for (var i = 0; i < n; i++) out += s; return out; }
+      if (typeof n === 'number') { checkLength(s.length * n, line); var out = ''; for (var i = 0; i < n; i++) out += s; return out; }
     }
     // == and !=. Two numbers are equal when their values are, so 3 == 3.0.
     if (['==', '!='].indexOf(op) >= 0) {
@@ -555,9 +605,14 @@ var MiniPy = (function () {
       // Python. JavaScript on its own would cut it to -3.
       case '//': if (y2 === 0) throw new PyError('ZeroDivisionError', 'division by zero', line); r = Math.floor(x2 / y2); break;
       // % is the remainder, with Python's sign rule: -7 % 3 is 2.
-      case '%': if (y2 === 0) throw new PyError('ZeroDivisionError', 'division by zero', line); r = ((x2 % y2) + y2) % y2; break;
+      case '%': if (y2 === 0) throw new PyError('ZeroDivisionError', 'division by zero', line); r = x2 % y2; if (r !== 0 && (r < 0) !== (y2 < 0)) r += y2; break;
     }
-    return fa ? new PyFloat(r) : r;
+    if (fa) return new PyFloat(r);
+    // JavaScript keeps whole numbers exact only up to about 9 thousand
+    // million million. Python has no limit, so say so: a number that is
+    // nearly right would be worse than a message.
+    if (Math.abs(r) > Number.MAX_SAFE_INTEGER) throw notHere('whole numbers with more than 15 digits', line);
+    return r;
   }
   /* ---------------- interpreter ---------------- */
   // How many letters must be added, taken out or changed to turn one word
@@ -606,8 +661,11 @@ var MiniPy = (function () {
     //             now, one inside the other: see MAX_CALL_DEPTH
     this.out = '';
     this.inputs = (opts.inputs || []).slice();
-    this.builtins = {};
-    this.globals = { '__name__': '__main__' };
+    // Object.create(null) makes an object with no names of its own. In {}
+    // a name such as toString would seem to be there already.
+    this.builtins = Object.create(null);
+    this.globals = Object.create(null);
+    this.globals['__name__'] = '__main__';
     this.stepCount = 0;
     this.callDepth = 0;
     this.maxSteps = opts.maxSteps || 20000;
@@ -652,13 +710,23 @@ var MiniPy = (function () {
       if (v instanceof PyFloat) return v;
       if (typeof v === 'string') { var t = v.trim(); if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return new PyFloat(parseFloat(t)); throw new PyError('ValueError', "could not convert string to float: '" + v + "'", line); }
       throw new PyError('TypeError', 'float() cannot convert ' + typeName(v), line); } };
-    // str(), len(), abs(), round() and type(). round() sends a half
-    // upwards, so round(2.5) is 3. Python gives 2: it sends a half to
-    // the nearest even number.
+    // str(), len(), abs(), round() and type(). round() sends a half to
+    // the nearest even number, as Python does: round(2.5) is 2.
+    function needNumber(v, name, line) { if (!isNum(v)) throw new PyError('TypeError', name + '() needs a number, but it was given a value of type ' + typeName(v), line); }
     B['str'] = { fn: function (a) { return a.length ? repr(a[0]) : ''; } };
     B['len'] = { fn: function (a, kw, line) { if (typeof a[0] === 'string') return a[0].length; throw new PyError('TypeError', "object of type '" + typeName(a[0]) + "' has no len()", line); } };
-    B['abs'] = { fn: function (a) { return a[0] instanceof PyFloat ? new PyFloat(Math.abs(a[0].v)) : Math.abs(a[0]); } };
-    B['round'] = { fn: function (a) { var n = num(a[0]); if (a.length > 1) { var d = Math.pow(10, a[1]); return new PyFloat(Math.round(n * d) / d); } return Math.round(n); } };
+    B['abs'] = { fn: function (a, kw, line) { needNumber(a[0], 'abs', line); return a[0] instanceof PyFloat ? new PyFloat(Math.abs(a[0].v)) : Math.abs(a[0]); } };
+    B['round'] = { fn: function (a, kw, line) {
+      needNumber(a[0], 'round', line);
+      var n = num(a[0]);
+      if (a.length > 1) {
+        if (a[1] < 0) throw notHere('round() with a negative second number', line);
+        return a[0] instanceof PyFloat ? new PyFloat(Number(n.toFixed(a[1]))) : a[0];
+      }
+      var down = Math.floor(n);
+      if (n - down === 0.5) return down % 2 === 0 ? down : down + 1;
+      return Math.round(n);
+    } };
     B['type'] = { fn: function (a) { return "<class '" + typeName(a[0]) + "'>"; } };
     // range(): the whole numbers to go through in a for loop, as a list
     // inside an object. range(4) is 0 1 2 3. range(1, 4) is 1 2 3.
@@ -666,6 +734,8 @@ var MiniPy = (function () {
       for (var i = 0; i < a.length; i++) if (typeof a[i] !== 'number') throw new PyError('TypeError', "'" + typeName(a[i]) + "' object cannot be interpreted as an integer. range( ) needs a whole number (an int).", line);
       var start = a.length > 1 ? a[0] : 0, stop = a.length > 1 ? a[1] : a[0], step = a.length > 2 ? a[2] : 1;
       if (stop === undefined) throw new PyError('TypeError', 'range() needs a number, e.g. range(4)', line);
+      if (step === 0) throw new PyError('ValueError', 'range() arg 3 must not be zero', line);
+      if ((stop - start) / step > self.maxSteps) throw new PyError('RuntimeError', 'range() was asked for more than ' + self.maxSteps + ' numbers, and this site stops a program after that many steps.', line);
       var out = []; if (step > 0) for (var x = start; x < stop; x += step) out.push(x); else if (step < 0) for (var y = start; y > stop; y += step) out.push(y);
       return { list: out }; } };
 
@@ -809,6 +879,7 @@ var MiniPy = (function () {
     if (name in env) return env[name];
     if (name in this.globals) return this.globals[name];
     if (name in this.builtins) return this.builtins[name];
+    if (FUNCTIONS_NOT_HERE.hasOwnProperty(name)) throw notHere('the function ' + name + '()', line);
     var hint = '', best = null, bestD = 3;
     var candidates = Object.keys(this.builtins).concat(Object.keys(this.globals), Object.keys(env));
     for (var i = 0; i < candidates.length; i++) {
@@ -853,10 +924,10 @@ var MiniPy = (function () {
         // variable made in one function cannot be seen in another. The
         // value of the call is whatever return hands back, or None.
         if (f && f.def) {
+          if (Object.keys(kw).length > 0) throw notHere('names in a call, as in ' + e.name + '(' + Object.keys(kw)[0] + '=...)', e.line, 'Give the values in order, without their names');
           if (args.length !== f.def.params.length) throw new PyError('TypeError', e.name + '() takes ' + f.def.params.length + ' argument(s) but ' + args.length + ' were given', e.line);
-          var local = {};
+          var local = Object.create(null);
           for (var p = 0; p < f.def.params.length; p++) local[f.def.params[p]] = args[p];
-          this.tick(e.line);
           this.tick(e.line);
           // One more function is running. With more than MAX_CALL_DEPTH
           // of them, a function is almost certainly calling itself for
@@ -865,8 +936,6 @@ var MiniPy = (function () {
           var sig = yield* this.execBlock(f.def.body, local);
           // The function has finished: one fewer is running.
           this.callDepth--;
-          return sig && sig.type === 'return' ? sig.value : null;
-          var sig = yield* this.execBlock(f.def.body, local);
           return sig && sig.type === 'return' ? sig.value : null;
         }
         // A built-in command. arity is the number of values it must get.

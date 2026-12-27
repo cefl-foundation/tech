@@ -1,0 +1,74 @@
+{
+  "id": "ai-14",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Stop before you send",
+  "brief": "What you send to an AI leaves your computer. So a good program stops and asks first.\n\nYour program reads a question and asks if there is anything private in it: a name, an address, a password. If the answer is `yes`, nothing may be sent, and the person writes the question again. Only when the answer is `no` does the question go to the AI.\n\nThe tests look at what you sent, not only at what you printed.\n\n```\nYour question: my password is tiger22 how do I change it\nAnything private in it? (yes/no): yes\nNothing was sent. Write it again.\nYour question: how do I change my password\nAnything private in it? (yes/no): no\nAI: Open Settings, choose Account, then Change password. Pick a long one that you use nowhere else.\n```",
+  "vocabulary": [
+    {
+      "term": "personal data",
+      "gloss": "anything that says who somebody is or lets others reach them"
+    },
+    {
+      "term": "consent",
+      "gloss": "saying yes before something happens, not after"
+    },
+    {
+      "term": "prompt",
+      "gloss": "the text you send to an AI"
+    }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: before_you_send.py\n# ------------------------\n# Asks the AI a question, but only when nothing private is in it.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+    "replies": [
+      {
+        "when": [
+          "password"
+        ],
+        "reply": "Open Settings, choose Account, then Change password. Pick a long one that you use nowhere else."
+      },
+      {
+        "when": [
+          "phone|screen"
+        ],
+        "reply": "Put it in rice? No. Switch it off, leave it off, and take it to a repair shop."
+      }
+    ],
+    "otherwise": "I am not sure what you mean. Can you say it in another way?"
+  },
+  "tests": [
+    {
+      "name": "private, then clean",
+      "stdin": [
+        "my password is tiger22 how do I change it",
+        "yes",
+        "how do I change my password",
+        "no"
+      ],
+      "expectedStdout": "Your question: my password is tiger22 how do I change it\nAnything private in it? (yes/no): yes\nNothing was sent. Write it again.\nYour question: how do I change my password\nAnything private in it? (yes/no): no\nAI: Open Settings, choose Account, then Change password. Pick a long one that you use nowhere else.\n",
+      "neverSent": "tiger22"
+    },
+    {
+      "name": "clean at once",
+      "stdin": [
+        "my phone fell into the sink what now",
+        "no"
+      ],
+      "expectedStdout": "Your question: my phone fell into the sink what now\nAnything private in it? (yes/no): no\nAI: Put it in rice? No. Switch it off, leave it off, and take it to a repair shop.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "ask_ai\\s*\\(",
+      "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+    }
+  ],
+  "reflect": "The person decides what is private. Could the program help them to notice it?",
+  "solution": "from practice_ai import ask_ai\n\n# File: before_you_send.py\n# ------------------------\n# Asks the AI a question, but only when nothing private is in it.\n\n\ndef main():\n    question = input(\"Your question: \")\n    private = input(\"Anything private in it? (yes/no): \")\n    while private == \"yes\":\n        print(\"Nothing was sent. Write it again.\")\n        question = input(\"Your question: \")\n        private = input(\"Anything private in it? (yes/no): \")\n    print(\"AI: \" + ask_ai(question))\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "Where does `ask_ai()` belong: before the check, or after it?",
+    "Ask both questions once before the loop. Then: `while private == \"yes\":` print the message and ask both questions again.",
+    "`ask_ai(question)` comes after the loop. When the program gets there, the answer was no."
+  ]
+}

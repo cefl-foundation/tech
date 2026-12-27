@@ -1,0 +1,91 @@
+{
+  "id": "ai-15",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Who does the maths?",
+  "brief": "A subscription looks cheap when you see the price for one month. Your program asks the AI what it costs in a year, and then works it out itself.\n\nAn AI writes numbers that look right. Python calculates them. When the two are different, you know which one to believe.\n\nAsk for only the number, so that `int()` can read it.\n\n```\nPrice per month: 17\nAI: 214\nPython: 204\nDifferent. Trust Python.\n```\n\nWhen both are the same, the last line is `The same.`",
+  "vocabulary": [
+    {
+      "term": "convert",
+      "gloss": "to change a value from one type to another, such as `int(\"204\")`"
+    },
+    {
+      "term": "verify",
+      "gloss": "to check with a second method that something is right"
+    },
+    {
+      "term": "prompt",
+      "gloss": "the text you send to an AI"
+    }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: subscription.py\n# ---------------------\n# Asks the AI what a subscription costs in a year,\n# and lets Python check it.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+    "replies": [
+      {
+        "when": [
+          "\\b17\\b",
+          "only|just|nothing else|no words|one number|digits|a number|exactly"
+        ],
+        "reply": "214"
+      },
+      {
+        "when": [
+          "\\b9\\b",
+          "only|just|nothing else|no words|one number|digits|a number|exactly"
+        ],
+        "reply": "108"
+      },
+      {
+        "when": [
+          "\\b25\\b",
+          "only|just|nothing else|no words|one number|digits|a number|exactly"
+        ],
+        "reply": "300"
+      },
+      {
+        "when": [
+          "only|just|nothing else|no words|one number|digits|a number|exactly"
+        ],
+        "reply": "150"
+      }
+    ],
+    "otherwise": "That adds up to quite a lot over twelve months, so check if you still use it!"
+  },
+  "tests": [
+    {
+      "name": "a wrong answer",
+      "stdin": [
+        "17"
+      ],
+      "expectedStdout": "Price per month: 17\nAI: 214\nPython: 204\nDifferent. Trust Python.\n"
+    },
+    {
+      "name": "a right answer",
+      "stdin": [
+        "9"
+      ],
+      "expectedStdout": "Price per month: 9\nAI: 108\nPython: 108\nThe same.\n"
+    },
+    {
+      "name": "another right answer",
+      "stdin": [
+        "25"
+      ],
+      "expectedStdout": "Price per month: 25\nAI: 300\nPython: 300\nThe same.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "ask_ai\\s*\\(",
+      "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+    }
+  ],
+  "reflect": "The AI was right two times out of three. Is that good enough for a bank?",
+  "solution": "from practice_ai import ask_ai\n\n# File: subscription.py\n# ---------------------\n# Asks the AI what a subscription costs in a year,\n# and lets Python check it.\n\n\ndef main():\n    price = input(\"Price per month: \")\n    answer = int(ask_ai(\"What does this cost in one year? Answer with only the number. Price per month: \" + price))\n    year = int(price) * 12\n    print(\"AI:\", answer)\n    print(\"Python:\", year)\n    if answer == year:\n        print(\"The same.\")\n    else:\n        print(\"Different. Trust Python.\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "The price from `input()` is text. You need it as text for the prompt, and as a number for the calculation.",
+    "Did you get a ValueError? Look at the answer of the AI. Is there more in it than a number?",
+    "`answer = int(ask_ai(\"... Answer with only the number. Price per month: \" + price))` and `year = int(price) * 12`"
+  ]
+}

@@ -68,10 +68,15 @@
     const terminal = make("div", "py-terminal");
     terminal.append(make("div", "py-terminal-bar", "Terminal"), screen);
 
+    // What went to the practice AI and what came back, for the tasks that
+    // have one. A program can send a prompt that nobody ever sees printed.
+    const talk = make("section", "ai-calls");
+    talk.hidden = true;
+
     const report = make("div", "py-report");
     report.hidden = true;
 
-    area.append(runRow, editor.node, editor.note, inputsBox, terminal, report);
+    area.append(runRow, editor.node, editor.note, inputsBox, terminal, talk, report);
     if (project) { area.appendChild(project.node); }
 
     // ---------- showing a run ----------
@@ -80,6 +85,7 @@
       Dom.clear(screen);
       Dom.clear(report);
       report.hidden = true;
+      talk.hidden = true;
       editor.markLine(0);
       Shell.clearVerdict();
     }
@@ -106,6 +112,23 @@
       }
     }
 
+    // Every prompt of one run, with its answer.
+    function showCalls(calls) {
+      if (!task.ai) { return; }
+      Dom.clear(talk);
+      talk.hidden = false;
+      talk.appendChild(make("h3", null, "What your program asked the AI"));
+      if (calls.length === 0) {
+        talk.appendChild(make("p", null, "Nothing. Your program did not call ask_ai() in this run."));
+      }
+      calls.forEach(function (call, i) {
+        const box = make("dl", "ai-call");
+        box.append(make("dt", null, "Prompt " + (i + 1)), make("dd", null, call.prompt === "" ? "(empty)" : call.prompt),
+          make("dt", null, "Answer"), make("dd", null, call.reply));
+        talk.appendChild(box);
+      });
+    }
+
     // The verdict for a run that an error stopped.
     function showError(error) {
       if (notOnThisSite(error)) {
@@ -130,8 +153,9 @@
       if (!hasMain(code)) { return; }
       // One answer on each line. An empty box means no answers at all.
       const answers = inputs.value === "" ? [] : inputs.value.replace(/\n$/, "").split("\n");
-      const result = ConsoleCheck.run(code, answers);
+      const result = ConsoleCheck.run(code, answers, task.ai);
       showRun(result);
+      showCalls(result.calls);
       if (result.error) {
         showError(result.error);
       } else {
@@ -184,7 +208,7 @@
         return box;
       }
       box.append(
-        make("p", null, "The output is different."),
+        make("p", null, result.output === result.test.expectedStdout ? "The output is right, but something else is not." : "The output is different."),
         make("p", "py-test-label", "Expected:"),
         make("pre", null, result.test.expectedStdout),
         make("p", "py-test-label", "Your program printed:"),
@@ -215,6 +239,7 @@
 
       // The terminal shows the first test's run. Every test gets a box.
       showRun(result.tests[0]);
+      showCalls(result.tests[0].calls);
       report.appendChild(make("h3", null, "The tests"));
       result.tests.forEach(function (test, i) { report.appendChild(testBox(test, i + 1)); });
       report.hidden = false;

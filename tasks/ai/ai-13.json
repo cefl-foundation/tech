@@ -1,0 +1,98 @@
+{
+  "id": "ai-13",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "When the AI ignores your rules",
+  "brief": "A climbing wall gets messages about bookings. Your program asks the AI: does this message cancel a booking, yes or no?\n\nYou ask for exactly `yes` or `no`. Sometimes you get `Yes, I think so!` instead. A person understands that. Your `if` does not. So check the answer, and ask again when it is not one of the two words. After three tries, stop and give the message to a person.\n\n```\nMessage: sorry we can not come on friday\nTries: 2\nCancel: yes\n```\n\nWhen three tries were not enough:\n\n```\nMessage: maybe we come maybe not\nTries: 3\nA person must read this.\n```",
+  "vocabulary": [
+    {
+      "term": "validate",
+      "gloss": "to check that a value is one you can use"
+    },
+    {
+      "term": "retry",
+      "gloss": "to try the same thing again after it went wrong"
+    },
+    {
+      "term": "fallback",
+      "gloss": "what a program does when nothing else worked"
+    }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: bookings.py\n# -----------------\n# Asks the AI if a message cancels a booking.\n# It never trusts an answer that is not exactly yes or no.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+    "replies": [
+      {
+        "when": [
+          "yes",
+          "no",
+          "maybe"
+        ],
+        "reply": [
+          "It is hard to say.",
+          "Perhaps.",
+          "It could be yes, it could be no."
+        ]
+      },
+      {
+        "when": [
+          "yes",
+          "no",
+          "not come|cannot come"
+        ],
+        "reply": [
+          "Yes, I think so!",
+          "yes"
+        ]
+      },
+      {
+        "when": [
+          "yes",
+          "no"
+        ],
+        "reply": "no"
+      }
+    ],
+    "otherwise": "That is a message about a booking at a climbing wall."
+  },
+  "tests": [
+    {
+      "name": "second try",
+      "stdin": [
+        "sorry we can not come on friday"
+      ],
+      "expectedStdout": "Message: sorry we can not come on friday\nTries: 2\nCancel: yes\n"
+    },
+    {
+      "name": "first try",
+      "stdin": [
+        "can we bring a friend"
+      ],
+      "expectedStdout": "Message: can we bring a friend\nTries: 1\nCancel: no\n"
+    },
+    {
+      "name": "never clear",
+      "stdin": [
+        "maybe we come maybe not"
+      ],
+      "expectedStdout": "Message: maybe we come maybe not\nTries: 3\nA person must read this.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "ask_ai\\s*\\(",
+      "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+    },
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a `while` loop to ask again."
+    }
+  ],
+  "reflect": "Why is it a good idea to stop after three tries, and not to ask for ever?",
+  "solution": "from practice_ai import ask_ai\n\n# File: bookings.py\n# -----------------\n# Asks the AI if a message cancels a booking.\n# It never trusts an answer that is not exactly yes or no.\n\n\ndef main():\n    message = input(\"Message: \")\n    prompt = \"Does this message cancel a booking? Answer only yes or no. Message: \" + message\n    answer = ask_ai(prompt)\n    tries = 1\n    while answer != \"yes\" and answer != \"no\" and tries < 3:\n        answer = ask_ai(prompt)\n        tries += 1\n    print(\"Tries:\", tries)\n    if answer == \"yes\" or answer == \"no\":\n        print(\"Cancel: \" + answer)\n    else:\n        print(\"A person must read this.\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "Ask once and print the answer. Run it with the message about Friday. What comes back?",
+    "You need a loop that goes on while the answer is not `\"yes\"` and not `\"no\"`, and while there were fewer than 3 tries.",
+    "`while answer != \"yes\" and answer != \"no\" and tries < 3:` In the loop, ask again and add 1 to `tries`. Before the loop, ask once and set `tries = 1`."
+  ]
+}
