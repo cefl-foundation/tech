@@ -1,0 +1,80 @@
+{
+  "id": "web-w6-12",
+  "week": 6,
+  "type": "html-editor",
+  "title": "Give the page landmarks",
+  "concepts": [
+    "semantic HTML",
+    "landmark",
+    "header",
+    "nav",
+    "main",
+    "footer"
+  ],
+  "brief": "Sighted visitors see at once where the menu is and where the content starts. A screen reader can jump between those areas too, but only if the HTML says what they are. This page uses a <div> for everything, and a <div> says nothing.\n\nThe page of the halls laundry room has four areas. Change each <div> into the element that names its job: header, nav, main and footer. Change the closing tags too.\n\nIf you do it right, the page looks exactly the same. That is the point: you are improving it for someone who cannot see it.",
+  "vocabulary": [
+    {
+      "term": "landmark",
+      "gloss": "a named area of a page that a screen reader can jump to, such as the menu or the main content"
+    },
+    {
+      "term": "semantic HTML",
+      "gloss": "using the element that says what the content is, not only how it looks"
+    },
+    {
+      "term": "main",
+      "gloss": "the element for the most important content; a page shows only one"
+    },
+    {
+      "term": "nav",
+      "gloss": "the element for a group of links that helps people move around"
+    }
+  ],
+  "starterHtml": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Halls laundry room</title>\n</head>\n<body>\n  <div class=\"top\">\n    <h1>Halls laundry room</h1>\n    <p>Six washers, four dryers, one missing sock.</p>\n  </div>\n\n  <div class=\"links\">\n    <a href=\"#prices\">Prices</a>\n    <a href=\"#rules\">Rules</a>\n  </div>\n\n  <div class=\"content\">\n    <h2 id=\"prices\">Prices</h2>\n    <p>A wash is £2.50. A dryer is £1.20 for 45 minutes.</p>\n    <h2 id=\"rules\">Rules</h2>\n    <p>Take your clothes out within 10 minutes. Other people are waiting.</p>\n  </div>\n\n  <div class=\"bottom\">\n    <p>Broken machine? Tell reception.</p>\n  </div>\n</body>\n</html>\n",
+  "starterCss": "body { font-family: Georgia, serif; margin: 0; color: #222; background: #FFF8EC; }\n.top, header { background: #7A3E12; color: #fff; padding: 1rem; }\n.links, nav { padding: .6rem 1rem; background: #F1DFC4; }\n.content, main { padding: 1rem; }\n.bottom, footer { padding: 1rem; border-top: 2px solid #7A3E12; }\n",
+  "checks": [
+    {
+      "label": "The top area is a header, with the h1 inside it",
+      "kind": "count",
+      "selector": "header h1",
+      "exact": 1
+    },
+    {
+      "label": "The two links are inside a nav",
+      "kind": "count",
+      "selector": "nav a",
+      "exact": 2
+    },
+    {
+      "label": "There is exactly one main",
+      "kind": "count",
+      "selector": "main",
+      "exact": 1
+    },
+    {
+      "label": "The prices and the rules are inside main",
+      "kind": "count",
+      "selector": "main h2",
+      "exact": 2
+    },
+    {
+      "label": "The bottom area is a footer, with its paragraph inside",
+      "kind": "count",
+      "selector": "footer p",
+      "exact": 1
+    },
+    {
+      "label": "No <div> is left",
+      "kind": "count",
+      "selector": "div",
+      "exact": 0
+    }
+  ],
+  "hints": [
+    "Ask of each area: what is its job? The one with links is for navigation. The one with the prices is what people came for.",
+    "The first area changes like this: <div class=\"top\"> becomes <header>, and its closing </div> becomes </header>.",
+    "Work from top to bottom and fix the opening and closing tag of one area before you start the next. The four elements are header, nav, main, footer."
+  ],
+  "solutionHtml": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Halls laundry room</title>\n</head>\n<body>\n  <header>\n    <h1>Halls laundry room</h1>\n    <p>Six washers, four dryers, one missing sock.</p>\n  </header>\n\n  <nav>\n    <a href=\"#prices\">Prices</a>\n    <a href=\"#rules\">Rules</a>\n  </nav>\n\n  <main>\n    <h2 id=\"prices\">Prices</h2>\n    <p>A wash is £2.50. A dryer is £1.20 for 45 minutes.</p>\n    <h2 id=\"rules\">Rules</h2>\n    <p>Take your clothes out within 10 minutes. Other people are waiting.</p>\n  </main>\n\n  <footer>\n    <p>Broken machine? Tell reception.</p>\n  </footer>\n</body>\n</html>\n",
+  "solutionCss": "body { font-family: Georgia, serif; margin: 0; color: #222; background: #FFF8EC; }\n.top, header { background: #7A3E12; color: #fff; padding: 1rem; }\n.links, nav { padding: .6rem 1rem; background: #F1DFC4; }\n.content, main { padding: 1rem; }\n.bottom, footer { padding: 1rem; border-top: 2px solid #7A3E12; }\n"
+}

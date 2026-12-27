@@ -1,0 +1,88 @@
+{
+  "id": "challenge-w2",
+  "set": "challenge",
+  "week": 2,
+  "type": "robot",
+  "title": "Search every shaft",
+  "world": "ocean",
+  "brief": "The seabed under the drone has five shafts, side by side. Each one goes up from the bottom row and is closed at the top by reef. Some are tall and some are short. Bottles float inside them, and nobody has counted how many.\n\nStart in the bottom-left corner. Go up each shaft to the reef, collect every bottle you pass, come back down, and move on to the next shaft. Finish in the bottom-right corner.\n\nThe drone must find the top of each shaft with its sensors, not by counting. Write at least two functions of your own, so that `main()` reads like a plan.",
+  "vocabulary": [
+    {
+      "term": "sensor",
+      "gloss": "a function that answers `True` or `False`, such as `front_is_clear()`"
+    },
+    {
+      "term": "decomposition",
+      "gloss": "splitting a big problem into small functions, each with one job"
+    },
+    {
+      "term": "while loop",
+      "gloss": "a loop that repeats as long as its condition is true"
+    }
+  ],
+  "map": {
+    "cols": 5,
+    "rows": 4,
+    "robot": {
+      "x": 1,
+      "y": 1,
+      "dir": "E"
+    },
+    "items": {
+      "1,2": 1,
+      "1,3": 1,
+      "2,2": 1,
+      "3,4": 1,
+      "3,2": 1,
+      "4,1": 1,
+      "5,3": 1
+    },
+    "walls": [
+      [
+        1,
+        3,
+        "N"
+      ],
+      [
+        2,
+        2,
+        "N"
+      ],
+      [
+        4,
+        1,
+        "N"
+      ],
+      [
+        5,
+        3,
+        "N"
+      ]
+    ]
+  },
+  "goal": {
+    "items": {},
+    "robot": {
+      "x": 5,
+      "y": 1
+    }
+  },
+  "starterCode": "\"\"\"\nFile: search_shafts.py\n----------------------\nGo up every shaft, collect every bottle, finish bottom right.\n\"\"\"\n\nfrom drone.oceandrone import *\n\n\ndef main():\n    # one shaft at a time\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "requires": [
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a `while` loop with a sensor to find the top of each shaft."
+    },
+    {
+      "pattern": "def\\s+(?!main\\b)\\w+[\\s\\S]*def\\s+(?!main\\b)\\w+",
+      "message": "Write at least two functions of your own, as well as `main()`."
+    }
+  ],
+  "hints": [
+    "Begin with one shaft. Turn to face up, then: while the front is clear, move. When does the drone have to check for a bottle: before it moves, after it moves, or both?",
+    "Useful functions: `clean_shaft()` goes up, collects and comes back down facing east. `collect()` picks up a bottle only if there is one. One of the shafts is just one square tall: does your function still work there?",
+    "The plan for `main()`: clean the first shaft. Then, while the front is clear, move and clean the next one. The first shaft is outside the loop, just like the first post of a fence."
+  ],
+  "reflect": "Which shaft did you test first, and which one broke your program?",
+  "solution": "\"\"\"\nFile: search_shafts.py\n----------------------\nGo up every shaft, collect every bottle, finish bottom right.\n\"\"\"\n\nfrom drone.oceandrone import *\n\n\ndef main():\n    clean_shaft()\n    while front_is_clear():\n        move()\n        clean_shaft()\n\n\ndef clean_shaft():\n    turn_left()\n    collect()\n    while front_is_clear():\n        move()\n        collect()\n    turn_around()\n    while front_is_clear():\n        move()\n    turn_left()\n\n\ndef collect():\n    if bottle_present():\n        pick_bottle()\n\n\ndef turn_around():\n    turn_left()\n    turn_left()\n\n\nif __name__ == '__main__':\n    main()\n"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "console-w4-06",
+  "week": 4,
+  "type": "console",
+  "title": "Take the register",
+  "brief": "A teacher takes the register by typing one code for each student: `P` for present or `A` for absent. When the class is finished, the teacher types `end`. Then the program prints the two totals.\n\nIf the teacher types anything else, print `Not a code.` and carry on. It must not change either total.\n\n```\nType P, A or end: P\nType P, A or end: X\nNot a code.\nType P, A or end: A\nType P, A or end: end\nPresent: 1\nAbsent: 1\n```",
+  "vocabulary": [
+    {
+      "term": "counter",
+      "gloss": "a variable that starts at 0 and goes up by 1 each time something happens."
+    },
+    {
+      "term": "initialise",
+      "gloss": "give a variable its first value, before the loop starts."
+    },
+    {
+      "term": "stop word",
+      "gloss": "a special input, such as `end`, that means there is no more data. Programmers also call it a sentinel."
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: register.py\n-----------------\nCount the students who are present and absent.\n\"\"\"\n\n\ndef main():\n    present = 0\n    absent = 0\n    code = input(\"Type P, A or end: \")\n    # repeat until the teacher types end\n    # then print the two totals\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "a small class",
+      "stdin": [
+        "P",
+        "P",
+        "A",
+        "P",
+        "end"
+      ],
+      "expectedStdout": "Type P, A or end: P\nType P, A or end: P\nType P, A or end: A\nType P, A or end: P\nType P, A or end: end\nPresent: 3\nAbsent: 1\n"
+    },
+    {
+      "name": "an empty class",
+      "stdin": [
+        "end"
+      ],
+      "expectedStdout": "Type P, A or end: end\nPresent: 0\nAbsent: 0\n"
+    },
+    {
+      "name": "one wrong code",
+      "stdin": [
+        "P",
+        "X",
+        "A",
+        "end"
+      ],
+      "expectedStdout": "Type P, A or end: P\nType P, A or end: X\nNot a code.\nType P, A or end: A\nType P, A or end: end\nPresent: 1\nAbsent: 1\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a `while` loop: you do not know how many students there are."
+    }
+  ],
+  "hints": [
+    "The loop goes on while the code is not the word `end`. In Python, “is not equal to” is written `!=`.",
+    "Inside the loop there are three cases, so use `if`, `elif` and `else`.",
+    "The last line of the loop body asks for the next code. It lines up with `if`, so it runs in all three cases."
+  ],
+  "reflect": "Why do both counters have to start at 0 before the loop, and not inside it?",
+  "solution": "\"\"\"\nFile: register.py\n-----------------\nCount the students who are present and absent.\n\"\"\"\n\n\ndef main():\n    present = 0\n    absent = 0\n    code = input(\"Type P, A or end: \")\n    while code != \"end\":\n        if code == \"P\":\n            present = present + 1\n        elif code == \"A\":\n            absent = absent + 1\n        else:\n            print(\"Not a code.\")\n        code = input(\"Type P, A or end: \")\n    print(\"Present:\", present)\n    print(\"Absent:\", absent)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ai-02",
+  "week": 9,
+  "set": "ai-check",
+  "type": "work",
+  "title": "Find the invented fact",
+  "brief": "You are writing a short text about Python and ask an AI for some facts. You get four. Three are true. One was invented, and it does not look different from the others.\n\nFind it, and decide how you would check each kind of fact. You may use the web for this.",
+  "vocabulary": [
+    {
+      "term": "claim",
+      "gloss": "a sentence that says something is true"
+    },
+    {
+      "term": "source",
+      "gloss": "where a fact comes from: a page, a book or a person you can check"
+    },
+    {
+      "term": "hallucination",
+      "gloss": "the usual word for something an AI made up"
+    }
+  ],
+  "exhibit": {
+    "kind": "chat",
+    "title": "A chat with an AI assistant",
+    "turns": [
+      {
+        "who": "you",
+        "text": "Give me four interesting facts about Python for my text."
+      },
+      {
+        "who": "ai",
+        "text": "Here are four facts you can use:\n\n1. Python was created by Guido van Rossum and first released in 1991.\n\n2. The name comes from the British comedy group Monty Python, not from the snake.\n\n3. Support for Python 2 ended on 1 January 2020.\n\n4. In 2019 Dr Helen Marsh showed in the Journal of Beginner Programming that students who start with Python finish their first project 43% faster."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "kind": "one",
+      "q": "Which fact is invented?",
+      "options": [
+        "Fact 1",
+        "Fact 2",
+        "Fact 3",
+        "Fact 4"
+      ],
+      "answer": 3,
+      "why": "The doctor, the journal and the 43% were made up for this task.",
+      "look": "Try to find each fact on a website you trust. One of them is not anywhere."
+    },
+    {
+      "kind": "many",
+      "q": "What makes the invented fact sound true? Tick every answer that fits.",
+      "options": [
+        "It has an exact number",
+        "It names a person and a journal",
+        "It is shorter than the others",
+        "It has a year in it"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "why": "Exact details feel like proof. They are only proof when you can find them.",
+      "look": "Look at the details in it. Which ones would you believe in a newspaper?"
+    },
+    {
+      "kind": "one",
+      "q": "Where would you check when support for Python 2 ended?",
+      "options": [
+        "Ask the same AI again",
+        "python.org, the website of the people who make Python",
+        "A comment under a video",
+        "Nowhere: everybody knows it"
+      ],
+      "answer": 1,
+      "why": "Go to the people who are responsible for the thing itself.",
+      "look": "Who decides when support for Python ends?"
+    },
+    {
+      "kind": "one",
+      "q": "You ask the AI \"Are you sure?\" and it says \"Yes, I am sure.\" What now?",
+      "options": [
+        "The fact is confirmed",
+        "You know no more than before",
+        "The fact is certainly wrong"
+      ],
+      "answer": 1,
+      "why": "Its second answer is made in the same way as the first. You need a different source.",
+      "look": "Does the second answer come from a new place?"
+    }
+  ],
+  "write": {
+    "heading": "Your rule",
+    "label": "A classmate wants to use all four facts. Write two or three sentences: which one must go, why, and how to check the others.",
+    "minWords": 25,
+    "model": "Leave out number four. I could not find Dr Helen Marsh or the journal anywhere, so I think the AI invented them. The other three are true: you can check them on python.org or Wikipedia, and you should name the page you used.",
+    "done": "You found it. Now compare your advice with the one above."
+  },
+  "hints": [
+    "Three of the facts are easy to find on python.org or on Wikipedia. Look for them first.",
+    "An exact number and a name make a sentence sound true. They are also the easiest thing to look up.",
+    "Search for the name of the journal in fact 4. What do you find?"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "fix-5",
+  "set": "fix-page",
+  "week": 6,
+  "type": "html-editor",
+  "title": "The page that fell apart",
+  "concepts": [
+    "HTML",
+    "debugging"
+  ],
+  "brief": "The page of the repair café looks wrong. The first sentence is even bigger than the heading, one item of the list has no bullet, and the link does nothing when you click it.\n\nA browser never shows an error message for HTML. It guesses what you meant and carries on, so you have to find the mistakes with your own eyes. There are three. Read the HTML from the top, one tag at a time.",
+  "vocabulary": [
+    {
+      "term": "closing tag",
+      "gloss": "the tag that ends an element, with a slash: `</h1>`"
+    },
+    {
+      "term": "attribute",
+      "gloss": "extra information inside a tag, such as `href=\"…\"`"
+    },
+    {
+      "term": "element",
+      "gloss": "an opening tag, its content and its closing tag"
+    }
+  ],
+  "starterHtml": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Repair café</title>\n</head>\n<body>\n  <h1>Repair café<h1>\n  <p>Bring it broken. Take it home working.</p>\n  <h2>This Saturday</h2>\n  <ul>\n    <li>Phones and tablets</li>\n    <il>Headphones</il>\n    <li>Laptops</li>\n  </ul>\n  <a herf=\"https://example.com/book\">Book a table</a>\n</body>\n</html>\n",
+  "starterCss": "body {\n  font-family: sans-serif;\n  font-size: 18px;\n}\n",
+  "checks": [
+    {
+      "label": "There is exactly one h1",
+      "kind": "count",
+      "selector": "h1",
+      "exact": 1
+    },
+    {
+      "label": "No paragraph is inside a heading",
+      "kind": "count",
+      "selector": "h1 p",
+      "exact": 0
+    },
+    {
+      "label": "The list has three items",
+      "kind": "count",
+      "selector": "ul > li",
+      "exact": 3
+    },
+    {
+      "label": "No unknown tag is left",
+      "kind": "count",
+      "selector": "il",
+      "exact": 0
+    },
+    {
+      "label": "The link leads somewhere",
+      "kind": "count",
+      "selector": "a[href^=\"http\"]",
+      "exact": 1
+    }
+  ],
+  "hints": [
+    "Why is the first sentence so big? The browser thinks the heading never ends. Compare the two h1 tags with the two h2 tags.",
+    "Each item of a list is an `li`: list item. One of them has its letters the wrong way round.",
+    "The link needs the attribute `href`. A browser ignores an attribute that it does not know, and says nothing."
+  ],
+  "solutionHtml": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Repair café</title>\n</head>\n<body>\n  <h1>Repair café</h1>\n  <p>Bring it broken. Take it home working.</p>\n  <h2>This Saturday</h2>\n  <ul>\n    <li>Phones and tablets</li>\n    <li>Headphones</li>\n    <li>Laptops</li>\n  </ul>\n  <a href=\"https://example.com/book\">Book a table</a>\n</body>\n</html>\n",
+  "solutionCss": "body {\n  font-family: sans-serif;\n  font-size: 18px;\n}\n"
+}

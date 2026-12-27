@@ -1,0 +1,97 @@
+{
+  "id": "work-1",
+  "set": "work",
+  "week": 3,
+  "type": "work",
+  "title": "Read the error message",
+  "brief": "It is Friday afternoon. Dana in the pay office runs a small Python program that works out wages, and it has stopped. Dana sends you a copy of the screen above and asks: \"Is it broken?\"\n\nPython's report is called a traceback. Read the last line first: it says what went wrong. The lines above it say where.\n\nAnswer the questions, then write back to Dana. Dana is good at the job, but does not write code.",
+  "vocabulary": [
+    {
+      "term": "traceback",
+      "gloss": "Python's report about an error: the last line says what, the lines above say where"
+    },
+    {
+      "term": "ValueError",
+      "gloss": "the type is right but the value makes no sense, such as `int(\"ten\")`"
+    },
+    {
+      "term": "input",
+      "gloss": "what the user types into a program"
+    }
+  ],
+  "exhibit": {
+    "kind": "terminal",
+    "title": "Dana's terminal",
+    "text": "> python payslip.py\nName: Marek\nPay per hour: 13.40\nHours this week: 37,5\nTraceback (most recent call last):\n  File \"payslip.py\", line 18, in <module>\n    main()\n    ~~~~^^\n  File \"payslip.py\", line 13, in main\n    hours = ask_number(\"Hours this week: \")\n  File \"payslip.py\", line 7, in ask_number\n    return float(input(question))\nValueError: could not convert string to float: '37,5'\n"
+  },
+  "questions": [
+    {
+      "kind": "type",
+      "q": "Which kind of error is it? Type its name.",
+      "accept": [
+        "ValueError"
+      ],
+      "why": "The last line begins with the kind of error.",
+      "look": "The name is the first word of the last line."
+    },
+    {
+      "kind": "type",
+      "q": "On which line of `payslip.py` did the program stop? Type the number.",
+      "accept": [
+        "7",
+        "line 7"
+      ],
+      "why": "The last \"line\" in the report is where it stopped. Lines 18 and 13 only show how the program got there.",
+      "look": "There are three line numbers. The one nearest the bottom is where it stopped."
+    },
+    {
+      "kind": "one",
+      "q": "What did Dana type for the hours?",
+      "options": [
+        "37.5",
+        "37,5",
+        "375",
+        "Nothing"
+      ],
+      "answer": 1,
+      "why": "The message shows the exact text: `'37,5'`, with a comma.",
+      "look": "The last line shows the text between quote marks."
+    },
+    {
+      "kind": "one",
+      "q": "Why did the program stop?",
+      "options": [
+        "The computer was too slow",
+        "`float()` needs a full stop in a number, not a comma",
+        "The hourly rate was missing",
+        "37 hours is too many"
+      ],
+      "answer": 1,
+      "why": "Many countries write 37,5. Python only understands 37.5.",
+      "look": "Read what the last line says it could not do."
+    },
+    {
+      "kind": "one",
+      "q": "What should Dana do now?",
+      "options": [
+        "Install Python again",
+        "Delete the program",
+        "Run it again and type 37.5",
+        "Wait until Monday"
+      ],
+      "answer": 2,
+      "why": "Nothing is broken. A better program would also explain the format, but that can wait.",
+      "look": "Is the program broken, or was it only one character?"
+    }
+  ],
+  "write": {
+    "label": "Write to Dana in two or three sentences. Say if it is broken, what happened, and what to type.",
+    "minWords": 20,
+    "model": "Hi Dana, nothing is broken. The program stopped because the hours had a comma in them: 37,5. It only understands a full stop, so please run it again and type 37.5. I will add a note to the question so that it does not happen to anybody else."
+  },
+  "hints": [
+    "Tracebacks look long, but you only need two things: the last line, and the line number nearest to it.",
+    "The message is `could not convert string to float`. Which character in `'37,5'` is unusual for Python?",
+    "Dana wants to know three things: is it broken, what happened, what now. Leave out words such as ValueError."
+  ]
+}

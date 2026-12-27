@@ -1,0 +1,113 @@
+{
+  "id": "challenge-w6",
+  "set": "challenge",
+  "week": 6,
+  "type": "html-editor",
+  "title": "From an empty file",
+  "concepts": [
+    "HTML",
+    "CSS",
+    "landmarks",
+    "forms"
+  ],
+  "brief": "No starter code this time. A small team has built an app called Quiet Hours. It mutes your phone while you study. They need one page before Friday, and they gave you a list, not a design.\n\nThe page needs a header with a menu of three links. The main part needs one big heading, the picture `samples/img/clock.svg`, a paragraph about the app, and a form to join the waiting list with one email box and one button. Put the team's name in a footer.\n\nThen make it look like somebody cared: choose a background colour for the header, and text that is easy to read. The checklist tests the structure. The design is up to you.",
+  "vocabulary": [
+    {
+      "term": "landmark",
+      "gloss": "an element that names a part of the page: `header`, `nav`, `main` or `footer`"
+    },
+    {
+      "term": "label",
+      "gloss": "the words that belong to a form box, joined to it with `for` and `id`"
+    },
+    {
+      "term": "contrast ratio",
+      "gloss": "a number for how different two colours are; text needs at least 4.5"
+    }
+  ],
+  "starterHtml": "",
+  "starterCss": "",
+  "checks": [
+    {
+      "label": "The page has a title",
+      "kind": "title"
+    },
+    {
+      "label": "A header with a nav of three links or more",
+      "kind": "count",
+      "selector": "header nav a[href]",
+      "min": 3
+    },
+    {
+      "label": "One h1, inside main",
+      "kind": "count",
+      "selector": "main h1",
+      "exact": 1
+    },
+    {
+      "label": "A picture with alt text",
+      "kind": "every",
+      "selector": "img",
+      "matches": "[alt]:not([alt=''])"
+    },
+    {
+      "label": "A paragraph about the app, inside main",
+      "kind": "count",
+      "selector": "main p",
+      "min": 1
+    },
+    {
+      "label": "A form with an email box",
+      "kind": "count",
+      "selector": "form input[type=\"email\"]",
+      "exact": 1
+    },
+    {
+      "label": "The email box has a label",
+      "kind": "labelled",
+      "selector": "input"
+    },
+    {
+      "label": "A real button in the form",
+      "kind": "count",
+      "selector": "form button",
+      "min": 1
+    },
+    {
+      "label": "A footer",
+      "kind": "count",
+      "selector": "footer",
+      "exact": 1
+    },
+    {
+      "label": "The header has its own background colour",
+      "kind": "style",
+      "selector": "header",
+      "property": "background-color",
+      "notIn": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)"
+      ]
+    },
+    {
+      "label": "The menu links have enough contrast",
+      "kind": "contrast",
+      "selector": "header nav a",
+      "min": 4.5
+    },
+    {
+      "label": "Paragraph text is at least 16px",
+      "kind": "style",
+      "selector": "main p",
+      "property": "font-size",
+      "min": 16
+    }
+  ],
+  "hints": [
+    "Every HTML page has the same skeleton: `<!DOCTYPE html>`, then `html` with a `head` and a `body` inside it. The `title` goes in the head. Write that first.",
+    "In the body, write three empty boxes: `<header>`, `<main>` and `<footer>`. Then fill them one at a time and watch the checklist.",
+    "The form is the hardest part:\n\n```\n<form>\n  <label for=\"email\">Your email</label>\n  <input type=\"email\" id=\"email\">\n  <button>Join the waiting list</button>\n</form>\n```"
+  ],
+  "solutionHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Quiet Hours</title>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#about\">About</a>\n      <a href=\"#join\">Join</a>\n      <a href=\"#team\">Team</a>\n    </nav>\n  </header>\n  <main>\n    <h1>Study. Your phone can wait.</h1>\n    <img src=\"samples/img/clock.svg\" width=\"160\" height=\"120\" alt=\"A clock\">\n    <p id=\"about\">Quiet Hours mutes your phone while you study, and gives it back when you finish.</p>\n    <form id=\"join\">\n      <label for=\"email\">Your email</label>\n      <input type=\"email\" id=\"email\">\n      <button>Join the waiting list</button>\n    </form>\n  </main>\n  <footer id=\"team\">Made by the Quiet Hours team</footer>\n</body>\n</html>\n",
+  "solutionCss": "body { margin: 0; font-family: sans-serif; }\nheader { padding: 16px; background: #1B1B1B; }\nheader a { margin-right: 16px; color: #FFFFFF; }\nmain { padding: 24px; }\nmain p { font-size: 18px; }\n"
+}

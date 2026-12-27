@@ -1,0 +1,53 @@
+{
+  "id": "fix-3",
+  "set": "fix",
+  "week": 4,
+  "type": "console",
+  "title": "We are live. We are live.",
+  "brief": "Before a live stream starts, the screen counts down. With 3 seconds it should look like this:\n\n```\nSeconds: 3\n3\n2\n1\nWe are live!\n```\n\nAt the moment there is no countdown at all. When you have repaired that, look again: the last line has a problem of its own.",
+  "vocabulary": [
+    {
+      "term": "range",
+      "gloss": "`range(start, stop, step)` gives the numbers for a loop; it never reaches `stop`"
+    },
+    {
+      "term": "indentation",
+      "gloss": "the spaces at the start of a line, which tell Python what is inside a loop"
+    },
+    {
+      "term": "body",
+      "gloss": "the indented lines that a loop repeats"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: countdown.py\n------------------\nCount down, then go live once.\n\"\"\"\n\n\ndef main():\n    seconds = int(input(\"Seconds: \"))\n    for n in range(seconds, 1):\n        print(n)\n        print(\"We are live!\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "three seconds",
+      "stdin": [
+        "3"
+      ],
+      "expectedStdout": "Seconds: 3\n3\n2\n1\nWe are live!\n"
+    },
+    {
+      "name": "five seconds",
+      "stdin": [
+        "5"
+      ],
+      "expectedStdout": "Seconds: 5\n5\n4\n3\n2\n1\nWe are live!\n"
+    },
+    {
+      "name": "one second",
+      "stdin": [
+        "1"
+      ],
+      "expectedStdout": "Seconds: 1\n1\nWe are live!\n"
+    }
+  ],
+  "hints": [
+    "Without a third number, `range()` counts up. Can you count up from 3 to 1? Neither can Python, so the loop runs zero times.",
+    "The third number is the step: -1 counts down. And remember that `range()` stops before it reaches the second number.",
+    "`range(seconds, 0, -1)` gives 3, 2, 1. Now look at the last line: is it inside the loop or after it?"
+  ],
+  "reflect": "Why did the broken program print nothing, and not an error message?",
+  "solution": "\"\"\"\nFile: countdown.py\n------------------\nCount down, then go live once.\n\"\"\"\n\n\ndef main():\n    seconds = int(input(\"Seconds: \"))\n    for n in range(seconds, 0, -1):\n        print(n)\n    print(\"We are live!\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

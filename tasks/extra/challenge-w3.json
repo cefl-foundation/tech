@@ -1,0 +1,64 @@
+{
+  "id": "challenge-w3",
+  "set": "challenge",
+  "week": 3,
+  "type": "console",
+  "title": "How long is the export?",
+  "brief": "Your video editor says: 5000 frames, 1 second per frame. Is that a coffee break or a night's sleep?\n\nAsk for the number of frames and the seconds per frame. Both are whole numbers. Then print the total time in hours, minutes and seconds.\n\n```\nFrames: 5000\nSeconds per frame: 1\nExport time: 1 h 23 min 20 s\n```\n\nTwo operators do the work. `//` divides and throws the rest away. `%` gives you the remainder: the part that was thrown away.",
+  "vocabulary": [
+    {
+      "term": "remainder",
+      "gloss": "what is left after a whole-number division: 17 % 5 is 2"
+    },
+    {
+      "term": "integer",
+      "gloss": "a whole number, `int` in Python"
+    },
+    {
+      "term": "operator",
+      "gloss": "a sign that does something to values, such as `+` or `//`"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: export_time.py\n--------------------\nWork out how long a video takes to export.\n\"\"\"\n\n\ndef main():\n    # ask for two whole numbers, then work out the time\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "more than an hour",
+      "stdin": [
+        "5000",
+        "1"
+      ],
+      "expectedStdout": "Frames: 5000\nSeconds per frame: 1\nExport time: 1 h 23 min 20 s\n"
+    },
+    {
+      "name": "less than a minute",
+      "stdin": [
+        "45",
+        "1"
+      ],
+      "expectedStdout": "Frames: 45\nSeconds per frame: 1\nExport time: 0 h 0 min 45 s\n"
+    },
+    {
+      "name": "exactly one hour",
+      "stdin": [
+        "1800",
+        "2"
+      ],
+      "expectedStdout": "Frames: 1800\nSeconds per frame: 2\nExport time: 1 h 0 min 0 s\n"
+    },
+    {
+      "name": "a long one",
+      "stdin": [
+        "7323",
+        "3"
+      ],
+      "expectedStdout": "Frames: 7323\nSeconds per frame: 3\nExport time: 6 h 6 min 9 s\n"
+    }
+  ],
+  "hints": [
+    "First find the total number of seconds. How many whole hours fit into it, if an hour has 3600 seconds?",
+    "`total // 3600` gives the hours. `total % 3600` gives the seconds that are left. Do the same again with 60.",
+    "The four calculations: `total = frames * per_frame`, `hours = total // 3600`, `minutes = total % 3600 // 60`, `seconds = total % 60`."
+  ],
+  "reflect": "Why is 60 used twice, once with // and once with %?",
+  "solution": "\"\"\"\nFile: export_time.py\n--------------------\nWork out how long a video takes to export.\n\"\"\"\n\n\ndef main():\n    frames = int(input(\"Frames: \"))\n    per_frame = int(input(\"Seconds per frame: \"))\n    total = frames * per_frame\n    hours = total // 3600\n    minutes = total % 3600 // 60\n    seconds = total % 60\n    print(\"Export time:\", hours, \"h\", minutes, \"min\", seconds, \"s\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

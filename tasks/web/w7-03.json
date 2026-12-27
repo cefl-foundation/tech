@@ -1,0 +1,105 @@
+{
+  "id": "web-w7-03",
+  "week": 7,
+  "type": "walkthrough",
+  "title": "What happens when you ask a chatbot",
+  "concepts": [
+    "prompt",
+    "request",
+    "token",
+    "language model",
+    "context"
+  ],
+  "brief": "You type a question to an AI chatbot and an answer appears word by word. It feels like a conversation, but underneath it is the request and response that you already know, plus a program that is very good at one thing: working out what text is likely to come next.\n\nType a question in the box, press Send, and step through what happens. Then match the terms to their meanings, and explain one idea in your own words. This is a simplified story: no question is really sent to an AI.",
+  "vocabulary": [
+    {
+      "term": "prompt",
+      "gloss": "the text you give to an AI model, such as a question or an instruction"
+    },
+    {
+      "term": "language model",
+      "gloss": "a program that has learned from a very large amount of text and can produce new text"
+    },
+    {
+      "term": "token",
+      "gloss": "a small piece of text, often a word or a part of a word"
+    },
+    {
+      "term": "hallucination",
+      "gloss": "something an AI says that sounds right but is false or invented"
+    }
+  ],
+  "urlLabel": "Type a question and press Send",
+  "urlPlaceholder": "Why is the sky blue?",
+  "goLabel": "Send",
+  "steps": [
+    {
+      "term": "prompt",
+      "title": "You write a prompt",
+      "text": "Your question is the prompt. A clear prompt says what you want, who it is for and how long the answer should be."
+    },
+    {
+      "term": "request",
+      "title": "The app sends a request",
+      "text": "The app puts your prompt in a request and sends it to a server, exactly as a web form does. This is why you should not type anything private."
+    },
+    {
+      "term": "context",
+      "title": "The earlier messages go too",
+      "text": "The app usually sends the earlier messages of the chat as well. This is the context. Without it, the model would not know what you said a minute ago."
+    },
+    {
+      "term": "token",
+      "title": "The text is cut into tokens",
+      "text": "The model does not read letters or whole sentences. The text is cut into small pieces, and each piece is called a token."
+    },
+    {
+      "term": "language model",
+      "title": "The model predicts the next piece",
+      "text": "The language model works out which token is likely to come next, adds it, and does the same again and again. That is why the answer can appear a little at a time."
+    },
+    {
+      "term": "response",
+      "title": "The response comes back",
+      "text": "The server sends the text back to your app in a response, and the app shows it on your screen."
+    },
+    {
+      "term": "hallucination",
+      "title": "You check the answer",
+      "text": "The model produces likely text, and likely is not the same as true. A confident answer that is false is called a hallucination. Checking is your job."
+    }
+  ],
+  "matching": [
+    {
+      "term": "prompt",
+      "definition": "the question or instruction you give to an AI model"
+    },
+    {
+      "term": "context",
+      "definition": "the earlier messages that are sent with your question"
+    },
+    {
+      "term": "token",
+      "definition": "a small piece of text, often a word or part of a word"
+    },
+    {
+      "term": "language model",
+      "definition": "a program that predicts which text is likely to come next"
+    },
+    {
+      "term": "request",
+      "definition": "the message that carries your question to the server"
+    },
+    {
+      "term": "hallucination",
+      "definition": "an answer that sounds right but is false"
+    }
+  ],
+  "writingPrompt": "In two sentences, explain to a new student why they must check what a chatbot tells them.",
+  "writingHint": "Say what the model really does, then say why that can go wrong.",
+  "hints": [
+    "Each step has one key word in bold. Read the step, then find that word in the matching exercise.",
+    "Prompt and context are easy to mix up: the prompt is what you ask now, and the context is what came before.",
+    "For the writing: start with “A chatbot predicts…”, then use the word “because” or “so”."
+  ]
+}

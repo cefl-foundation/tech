@@ -11,6 +11,7 @@ tasks/
   console/      type "console": Python programs that print text, week 3
   robot/        type "robot": Python programs that drive a robot, week 2
   web/          types "html-editor", "inspect" and "walkthrough", weeks 6 and 7
+  extra/        the extra practice (practice-extra.html), see below
   quiz.json     the questions of the quick vocabulary practice
 ```
 
@@ -53,6 +54,91 @@ A robot task has one more key here, `"world"`: `"mars"`, `"warehouse"` or
 `"ocean"`. The robot tasks share one type, so the task list reads `world`
 to put each task in its group. It must be the same as `world` in the
 task's own file.
+
+## After every change: all-tasks.js
+
+So that the site also works when a page is opened with a double click, every
+task is copied into one script, `tasks/all-tasks.js`. Add or change a task,
+then run this from the site's folder:
+
+```
+node tasks/make-all-tasks.js
+```
+
+A test fails if you forget. The online site does not use this file.
+
+## The extra practice
+
+The tasks of `practice-extra.html` are not in `weeks`. They have a list of
+their own in `index.json`, called `extra`, so they never change the "3 of 20
+done" on the weekly cards:
+
+```json
+"extra": [
+  {
+    "id": "fix-1",
+    "type": "console",
+    "set": "fix",
+    "week": 3,
+    "file": "extra/fix-1.json",
+    "title": "The battery that never dies",
+    "concept": "Week 3 · Types and names: three small mistakes"
+  }
+]
+```
+
+| `set` | the group on the page | task types it uses |
+|---|---|---|
+| `challenge` | Challenge of the week | `robot`, `console`, `html-editor` |
+| `fix` | Fix the bug | `console`: the starter code is the broken code |
+| `fix-page` | Fix the web page | `html-editor`: the starter code is the broken page |
+| `predict` | Predict the output | `predict` |
+| `project` | Mini projects | `project`, `html-editor` with a `download` name |
+| `work` | Tech at work | `work` |
+
+On the home page every set except `work` has a card. The `work` tasks have a
+place each, in the black band. A new `work` task needs a new `<a class="job">`
+in `index.html`.
+
+To add one, put its file in `extra/` and its entry in the list. Keep the
+entries of one set together: that is the order of the page. Three task types
+exist only here:
+
+- **`predict`** has `programs`, each with `code` and `why`. There is no
+  answer in the file: the page runs the program in MiniPy to get it. The
+  programs take no `input()`.
+- **`project`** has `starterCode`, `inputs` (what the keyboard box starts
+  with), `checklist` (what the student ticks), `solution` (one example) and
+  `download` (the name of the file the student keeps).
+- **`work`** has `exhibit` (`{ "kind": "terminal", "title", "text" }` or
+  `{ "kind": "page", "title", "sample", "url" }`), `questions` and `write`
+  (`label`, `minWords`, `model`, and if you like a `sample` of code). A question is `"kind": "one"` (`options`
+  and the number of the right one, from 0), `"many"` (`options` and a list of
+  numbers) or `"type"` (`accept`, a list of right answers). `why` is shown
+  when the answer is right, `look` when it is wrong.
+
+`tests/extra.test.js` checks all three.
+
+## Working with AI
+
+The tasks of `practice-ai.html` are in week 9 of `weeks`, and their files are
+in `ai/`. Each entry has a `set`: `ai-check`, `ai-ask`, `ai-code` or `ai-fair`.
+That is its group on the page. No AI is connected: every answer of "the AI" is
+in the task's file.
+
+They are `console` tasks or `work` tasks. In a `work` task here:
+
+- `exhibit` can be left out. Its `kind` can also be `chat` (`turns`, each with
+  `who`, `text` and, if you like, `code`, `inputs` and `after`), `program`
+  (`code`, `inputs`), `answers` (`question` and two `answers`) or `prompts`
+  (`tries`, each with a `prompt` and its `answer`).
+- a question can be `"kind": "order"`: `options` as they first stand, and
+  `answer`, the numbers of the options in the right order.
+- `write` can have a `heading`, a `done` message, and `avoid`: words in small
+  letters that the student must not use.
+
+To take a task off the page, delete its file and its entry in `index.json`,
+then run `node tasks/make-all-tasks.js`.
 
 ## quiz.json
 

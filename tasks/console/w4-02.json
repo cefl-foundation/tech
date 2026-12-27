@@ -1,0 +1,59 @@
+{
+  "id": "console-w4-02",
+  "week": 4,
+  "type": "console",
+  "title": "The lab that was too hot",
+  "brief": "A colleague's program works out the average temperature in a computer lab. It runs without any error message. But for 18, 20 and 22 degrees it says the average is 45.33, and nobody in the lab is on fire.\n\nThis is a logic error: Python understands every line, but the program does the wrong thing. Run it, find the line that is wrong, and fix it. You only need to change one line.\n\n```\nMorning: 18\nNoon: 20\nEvening: 22\nAverage: 20.0\n```",
+  "vocabulary": [
+    {
+      "term": "logic error",
+      "gloss": "a mistake in the thinking, not in the grammar. The program runs but gives a wrong result."
+    },
+    {
+      "term": "syntax error",
+      "gloss": "a mistake in the grammar of the code. Python cannot start the program."
+    },
+    {
+      "term": "order of operations",
+      "gloss": "the rule that `*` and `/` happen before `+` and `-`, unless brackets say otherwise."
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: lab_average.py\n--------------------\nPrint the average of three temperatures. There is a bug!\n\"\"\"\n\n\ndef main():\n    morning = int(input(\"Morning: \"))\n    noon = int(input(\"Noon: \"))\n    evening = int(input(\"Evening: \"))\n    average = morning + noon + evening / 3\n    print(\"Average:\", average)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "18, 20 and 22",
+      "stdin": [
+        "18",
+        "20",
+        "22"
+      ],
+      "expectedStdout": "Morning: 18\nNoon: 20\nEvening: 22\nAverage: 20.0\n"
+    },
+    {
+      "name": "3, 3 and 3",
+      "stdin": [
+        "3",
+        "3",
+        "3"
+      ],
+      "expectedStdout": "Morning: 3\nNoon: 3\nEvening: 3\nAverage: 3.0\n"
+    },
+    {
+      "name": "-2, 0 and 5",
+      "stdin": [
+        "-2",
+        "0",
+        "5"
+      ],
+      "expectedStdout": "Morning: -2\nNoon: 0\nEvening: 5\nAverage: 1.0\n"
+    }
+  ],
+  "requires": [],
+  "hints": [
+    "Do the sum by hand for 18, 20 and 22. Then do exactly what the line of code says. Where do the two differ?",
+    "Division happens before addition. So which number is divided by 3 in the starter code?",
+    "Put brackets around the part that must happen first."
+  ],
+  "reflect": "What is the difference between a syntax error and a logic error? Which one is easier to find, and why?",
+  "solution": "\"\"\"\nFile: lab_average.py\n--------------------\nPrint the average of three temperatures. There is a bug!\n\"\"\"\n\n\ndef main():\n    morning = int(input(\"Morning: \"))\n    noon = int(input(\"Noon: \"))\n    evening = int(input(\"Evening: \"))\n    average = (morning + noon + evening) / 3\n    print(\"Average:\", average)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

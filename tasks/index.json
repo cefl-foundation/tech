@@ -1,6 +1,6 @@
 {
   "weeks": [
-        {
+    {
       "week": 2,
       "title": "Robots: functions, loops and if-statements",
       "tasks": [
@@ -27,6 +27,14 @@
           "file": "robot/mars-3.json",
           "title": "Around the crater",
           "concept": "Decomposition"
+        },
+        {
+          "id": "mars-4",
+          "type": "robot",
+          "world": "mars",
+          "file": "robot/mars-4.json",
+          "title": "Mission gone wrong",
+          "concept": "Reading code and debugging"
         },
         {
           "id": "wh-1",
@@ -60,7 +68,7 @@
           "title": "Fix the fence post",
           "concept": "The while loop and off-by-one errors"
         },
-                {
+        {
           "id": "sea-1",
           "type": "robot",
           "world": "ocean",
@@ -93,6 +101,14 @@
           "concept": "if-else and decomposition"
         },
         {
+          "id": "sea-6",
+          "type": "robot",
+          "world": "ocean",
+          "file": "robot/sea-6.json",
+          "title": "Follow the channel",
+          "concept": "Letting the sensors decide"
+        },
+        {
           "id": "sea-5",
           "type": "robot",
           "world": "ocean",
@@ -112,8 +128,8 @@
           "file": "console/w3-01.json",
           "title": "Hello, world",
           "concept": "The print function"
-        }, 
-                {
+        },
+        {
           "id": "console-w3-02",
           "type": "console",
           "file": "console/w3-02.json",
@@ -165,6 +181,61 @@
       ]
     },
     {
+      "week": 4,
+      "title": "Python: decisions, loops and functions",
+      "tasks": [
+        {
+          "id": "console-w4-01",
+          "type": "console",
+          "file": "console/w4-01.json",
+          "title": "The next shuttle",
+          "concept": "elif and boundary values"
+        },
+        {
+          "id": "console-w4-02",
+          "type": "console",
+          "file": "console/w4-02.json",
+          "title": "The lab that was too hot",
+          "concept": "Logic errors: it runs, but it is wrong"
+        },
+        {
+          "id": "console-w4-03",
+          "type": "console",
+          "file": "console/w4-03.json",
+          "title": "Book a study room",
+          "concept": "Repeat until the answer is valid"
+        },
+        {
+          "id": "console-w4-04",
+          "type": "console",
+          "file": "console/w4-04.json",
+          "title": "Printer credit",
+          "concept": "A while loop that changes two variables"
+        },
+        {
+          "id": "console-w4-05",
+          "type": "console",
+          "file": "console/w4-05.json",
+          "title": "Late book fee",
+          "concept": "Parameters and return"
+        },
+        {
+          "id": "console-w4-06",
+          "type": "console",
+          "file": "console/w4-06.json",
+          "title": "Take the register",
+          "concept": "Two counters and a stop word"
+        },
+        {
+          "id": "console-w4-07",
+          "type": "console",
+          "file": "console/w4-07.json",
+          "title": "Is my title too long?",
+          "concept": "Looping over a string"
+        }
+      ]
+    },
+    {
       "week": 6,
       "title": "The frontend: HTML, CSS and accessibility",
       "tasks": [
@@ -209,6 +280,13 @@
           "file": "web/w6-09.json",
           "title": "Make it readable: contrast and size",
           "concept": "Contrast ratio, font-size, line-height: CSS only"
+        },
+        {
+          "id": "web-w6-12",
+          "type": "html-editor",
+          "file": "web/w6-12.json",
+          "title": "Give the page landmarks",
+          "concept": "header, nav, main, footer"
         },
         {
           "id": "web-w6-04",
@@ -264,8 +342,329 @@
           "file": "web/w7-02.json",
           "title": "What happens when you log in",
           "concept": "Form, POST, hash, database, cookie"
+        },
+        {
+          "id": "web-w7-03",
+          "type": "walkthrough",
+          "file": "web/w7-03.json",
+          "title": "What happens when you ask a chatbot",
+          "concept": "Prompt, tokens, prediction, checking"
         }
       ]
+    },
+    {
+      "week": 9,
+      "title": "Working with AI",
+      "tasks": [
+        {
+          "id": "ai-01",
+          "type": "work",
+          "set": "ai-check",
+          "file": "ai/ai-01.json",
+          "title": "Does this code work?",
+          "concept": "Testing code that somebody else wrote"
+        },
+        {
+          "id": "ai-02",
+          "type": "work",
+          "set": "ai-check",
+          "file": "ai/ai-02.json",
+          "title": "Find the invented fact",
+          "concept": "Checking claims before you use them"
+        },
+        {
+          "id": "ai-03",
+          "type": "work",
+          "set": "ai-check",
+          "file": "ai/ai-03.json",
+          "title": "Which answer would you trust?",
+          "concept": "Judging two answers to one question"
+        },
+        {
+          "id": "ai-04",
+          "type": "work",
+          "set": "ai-ask",
+          "file": "ai/ai-04.json",
+          "title": "A better prompt",
+          "concept": "What to put in a question, and why"
+        },
+        {
+          "id": "ai-05",
+          "type": "work",
+          "set": "ai-ask",
+          "file": "ai/ai-05.json",
+          "title": "Ask in steps",
+          "concept": "One big task, five small prompts"
+        },
+        {
+          "id": "ai-06",
+          "type": "work",
+          "set": "ai-ask",
+          "file": "ai/ai-06.json",
+          "title": "Safe to paste?",
+          "concept": "Private data, passwords and other people"
+        },
+        {
+          "id": "ai-07",
+          "type": "work",
+          "set": "ai-code",
+          "file": "ai/ai-07.json",
+          "title": "Code to English",
+          "concept": "Explaining a program in plain words"
+        },
+        {
+          "id": "ai-08",
+          "type": "console",
+          "set": "ai-code",
+          "file": "ai/ai-08.json",
+          "title": "English to code",
+          "concept": "From a description to a program"
+        },
+        {
+          "id": "ai-09",
+          "type": "console",
+          "set": "ai-code",
+          "file": "ai/ai-09.json",
+          "title": "Fix what the AI broke",
+          "concept": "Finding a mistake in tidy code"
+        },
+        {
+          "id": "ai-10",
+          "type": "work",
+          "set": "ai-fair",
+          "file": "ai/ai-10.json",
+          "title": "Yours, the AI's, or both?",
+          "concept": "Using AI fairly in your own work"
+        }
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "id": "challenge-w2",
+      "type": "robot",
+      "world": "ocean",
+      "set": "challenge",
+      "week": 2,
+      "file": "extra/challenge-w2.json",
+      "title": "Search every shaft",
+      "concept": "Week 2 · while, sensors and helper functions"
+    },
+    {
+      "id": "challenge-w3",
+      "type": "console",
+      "set": "challenge",
+      "week": 3,
+      "file": "extra/challenge-w3.json",
+      "title": "How long is the export?",
+      "concept": "Week 3 · // and % in a real calculation"
+    },
+    {
+      "id": "challenge-w4",
+      "type": "console",
+      "set": "challenge",
+      "week": 4,
+      "file": "extra/challenge-w4.json",
+      "title": "Three tries",
+      "concept": "Week 4 · A while loop with two reasons to stop"
+    },
+    {
+      "id": "challenge-w6",
+      "type": "html-editor",
+      "set": "challenge",
+      "week": 6,
+      "file": "extra/challenge-w6.json",
+      "title": "From an empty file",
+      "concept": "Week 6 · A whole page, with no starter code"
+    },
+    {
+      "id": "challenge-w7",
+      "type": "console",
+      "set": "challenge",
+      "week": 7,
+      "file": "extra/challenge-w7.json",
+      "title": "You are the server",
+      "concept": "Week 7 · Status codes in a loop"
+    },
+    {
+      "id": "challenge-w9",
+      "type": "console",
+      "set": "challenge",
+      "week": 9,
+      "file": "extra/challenge-w9.json",
+      "title": "Mark the AI",
+      "concept": "Week 9 · Accuracy: counting what is true"
+    },
+    {
+      "id": "fix-1",
+      "type": "console",
+      "set": "fix",
+      "week": 3,
+      "file": "extra/fix-1.json",
+      "title": "The battery that never dies",
+      "concept": "Week 3 · Types and names: three small mistakes"
+    },
+    {
+      "id": "fix-2",
+      "type": "console",
+      "set": "fix",
+      "week": 4,
+      "file": "extra/fix-2.json",
+      "title": "Free delivery, or not",
+      "concept": "Week 4 · The order of if and elif"
+    },
+    {
+      "id": "fix-3",
+      "type": "console",
+      "set": "fix",
+      "week": 4,
+      "file": "extra/fix-3.json",
+      "title": "We are live. We are live.",
+      "concept": "Week 4 · range() and indentation"
+    },
+    {
+      "id": "fix-4",
+      "type": "console",
+      "set": "fix",
+      "week": 4,
+      "file": "extra/fix-4.json",
+      "title": "None photos left",
+      "concept": "Week 4 · return, and the order of parameters"
+    },
+    {
+      "id": "fix-5",
+      "type": "html-editor",
+      "set": "fix-page",
+      "week": 6,
+      "file": "extra/fix-5.json",
+      "title": "The page that fell apart",
+      "concept": "Week 6 · Tags that do not close, words that are misspelt"
+    },
+    {
+      "id": "fix-6",
+      "type": "html-editor",
+      "set": "fix-page",
+      "week": 6,
+      "file": "extra/fix-6.json",
+      "title": "The CSS that does nothing",
+      "concept": "Week 6 · A semicolon, a unit and a selector"
+    },
+    {
+      "id": "predict-1",
+      "type": "predict",
+      "set": "predict",
+      "week": 3,
+      "file": "extra/predict-1.json",
+      "title": "Text or number?",
+      "concept": "Week 3 · Strings, integers and division"
+    },
+    {
+      "id": "predict-2",
+      "type": "predict",
+      "set": "predict",
+      "week": 4,
+      "file": "extra/predict-2.json",
+      "title": "Which way does it go?",
+      "concept": "Week 4 · if, elif and else; and, or, not"
+    },
+    {
+      "id": "predict-3",
+      "type": "predict",
+      "set": "predict",
+      "week": 4,
+      "file": "extra/predict-3.json",
+      "title": "Round and round",
+      "concept": "Week 4 · for, while and range"
+    },
+    {
+      "id": "predict-4",
+      "type": "predict",
+      "set": "predict",
+      "week": 4,
+      "file": "extra/predict-4.json",
+      "title": "Who calls whom?",
+      "concept": "Week 4 · Functions, parameters and return"
+    },
+    {
+      "id": "project-1",
+      "type": "project",
+      "set": "project",
+      "week": 3,
+      "file": "extra/project-1.json",
+      "title": "Split the bill",
+      "concept": "Week 3 · input, arithmetic and clear output"
+    },
+    {
+      "id": "project-2",
+      "type": "project",
+      "set": "project",
+      "week": 4,
+      "file": "extra/project-2.json",
+      "title": "A quiz only you could write",
+      "concept": "Week 4 · A score, functions and if"
+    },
+    {
+      "id": "project-3",
+      "type": "project",
+      "set": "project",
+      "week": 4,
+      "file": "extra/project-3.json",
+      "title": "The honest adviser",
+      "concept": "Week 4 · Decisions that depend on each other"
+    },
+    {
+      "id": "project-4",
+      "type": "html-editor",
+      "set": "project",
+      "week": 6,
+      "file": "extra/project-4.json",
+      "title": "A page about you",
+      "concept": "Week 6 · HTML and CSS you can really use"
+    },
+    {
+      "id": "work-1",
+      "type": "work",
+      "set": "work",
+      "week": 3,
+      "file": "extra/work-1.json",
+      "title": "Read the error message",
+      "concept": "Week 3 · A traceback, from the last line up"
+    },
+    {
+      "id": "work-2",
+      "type": "work",
+      "set": "work",
+      "week": 4,
+      "file": "extra/work-2.json",
+      "title": "Read a job advert",
+      "concept": "Week 4 · What they need, and what you already have"
+    },
+    {
+      "id": "work-3",
+      "type": "work",
+      "set": "work",
+      "week": 7,
+      "file": "extra/work-3.json",
+      "title": "Real or fake?",
+      "concept": "Week 7 · Email addresses, links and pressure"
+    },
+    {
+      "id": "work-4",
+      "type": "work",
+      "set": "work",
+      "week": 7,
+      "file": "extra/work-4.json",
+      "title": "Read an API page",
+      "concept": "Week 7 · A request, a response and an error 400"
+    },
+    {
+      "id": "work-5",
+      "type": "work",
+      "set": "work",
+      "week": 7,
+      "file": "extra/work-5.json",
+      "title": "Is it down?",
+      "concept": "Week 7 · A status page and a calm reply"
     }
   ]
 }

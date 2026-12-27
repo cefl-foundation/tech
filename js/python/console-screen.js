@@ -38,19 +38,23 @@
 
     const runButton = make("button", "button primary", "Run");
     runButton.type = "button";
-    const testButton = make("button", "button black", "Run the tests");
+    const project = task.type === "project" ? ProjectList.create(task) : null;
+    const testButton = make("button", "button black", project ? "Finish my project" : "Run the tests");
     testButton.type = "button";
     const runRow = make("div", "py-runrow");
     runRow.append(runButton, testButton);
+    if (project) {
+      runRow.appendChild(SaveFile.button("Download my program", task.download, "text/x-python", function () { return editor.getCode(); }));
+    }
 
     // The answers for input(), one on each line. It starts with the
-    // answers of the first test.
+    // answers of the first test, or with the ones a project suggests.
     const inputs = make("textarea");
     inputs.id = "py-inputs";
     inputs.rows = 3;
     inputs.spellcheck = false;
-    inputs.value = ((task.tests[0] || {}).stdin || []).join("\n");
-    const inputsLabel = make("label", null, "Keyboard input - what the user types, one answer per line (the tests use their own values)");
+    inputs.value = (project ? task.inputs : (task.tests[0] || {}).stdin || []).join("\n");
+    const inputsLabel = make("label", null, "Keyboard input - what the user types, one answer per line" + (project ? "" : " (the tests use their own values)"));
     inputsLabel.htmlFor = "py-inputs";
     const inputsBox = make("div", "py-inputs");
     inputsBox.append(inputsLabel, inputs);
@@ -68,6 +72,7 @@
     report.hidden = true;
 
     area.append(runRow, editor.node, editor.note, inputsBox, terminal, report);
+    if (project) { area.appendChild(project.node); }
 
     // ---------- showing a run ----------
 
@@ -130,7 +135,35 @@
       if (result.error) {
         showError(result.error);
       } else {
-        Shell.showVerdict("neutral", "The program ran to the end. Use Run the tests to check its output against what the brief asks for.");
+        Shell.showVerdict("neutral", project
+          ? "The program ran to the end. Tick what it can do in the checklist, then press Finish my project."
+          : "The program ran to the end. Use Run the tests to check its output against what the brief asks for.");
+      }
+    }
+
+    // ---------- Finish my project ----------
+
+    // A project has no single right output. It is finished when it runs to
+    // the end, it is no longer the starter code, and every item is ticked.
+    function finishProject() {
+      const code = editor.getCode();
+      clearAll();
+      if (!hasMain(code)) { return; }
+      const answers = inputs.value === "" ? [] : inputs.value.replace(/\n$/, "").split("\n");
+      const result = ConsoleCheck.run(code, answers);
+      showRun(result);
+      if (result.error) {
+        if (!notOnThisSite(result.error)) { Progress.recordAttempt(task.id, task); }
+        showError(result.error);
+        return;
+      }
+      Progress.recordAttempt(task.id, task);
+      if (code.trim() === task.starterCode.trim()) {
+        Shell.showVerdict("bad", "This is still the starter code. Build your own program first.");
+      } else if (project.left() > 0) {
+        Shell.showVerdict("bad", "The program runs. " + project.left() + " of " + task.checklist.length + " items in the checklist are not ticked yet.");
+      } else {
+        Shell.taskPassed("Your project runs and does everything on the list. Download it and keep it: it runs in real Python too.");
       }
     }
 
@@ -206,18 +239,23 @@
     }
 
     runButton.addEventListener("click", runOnce);
-    testButton.addEventListener("click", runTests);
+    const finish = project ? finishProject : runTests;
+    testButton.addEventListener("click", finish);
 
     // Ctrl+Enter (Cmd+Enter on a Mac) in the code box or the input box
-    // runs the tests.
+    // does the same as the black button.
     area.addEventListener("keydown", function (event) {
       if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
         event.preventDefault();
-        runTests();
+        finish();
       }
-      QuickPractice.add(task, area);
     });
+
+    // The two vocabulary questions belong to the weekly tasks only.
+    if (!task.set) { QuickPractice.add(task, area); }
   }
 
   Shell.addType("console", draw);
+  // A mini project uses the same screen, with a checklist in place of tests.
+  Shell.addType("project", draw);
 })();

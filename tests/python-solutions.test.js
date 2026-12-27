@@ -12,8 +12,9 @@ const RobotWorld = require("../js/python/robot-world.js");
 
 const TASKS = path.join(__dirname, "..", "tasks");
 const index = JSON.parse(fs.readFileSync(path.join(TASKS, "index.json"), "utf8"));
-const entries = index.weeks.flatMap((week) => week.tasks).filter((entry) => entry.type === "console");
-const robots = index.weeks.flatMap((week) => week.tasks).filter((entry) => entry.type === "robot");
+const all = index.weeks.flatMap((week) => week.tasks).concat(index.extra);
+const entries = all.filter((entry) => entry.type === "console");
+const robots = all.filter((entry) => entry.type === "robot");
 
 // Is real Python on this computer?
 const hasPython = spawnSync("python3", ["--version"]).status === 0;

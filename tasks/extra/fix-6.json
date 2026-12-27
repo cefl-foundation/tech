@@ -1,0 +1,71 @@
+{
+  "id": "fix-6",
+  "set": "fix-page",
+  "week": 6,
+  "type": "html-editor",
+  "title": "The CSS that does nothing",
+  "concepts": [
+    "CSS",
+    "debugging"
+  ],
+  "brief": "The designer asked for a black card with white text, a price in large letters, and a yellow button. The CSS is all there, and almost none of it works.\n\nThe HTML is right. Find the three mistakes in the CSS box. When CSS has a mistake, the browser skips that rule without a word, so look closely at the line that fails and at the line above it.",
+  "vocabulary": [
+    {
+      "term": "selector",
+      "gloss": "the part of a CSS rule that says which elements it is for"
+    },
+    {
+      "term": "class",
+      "gloss": "a name for a group of elements: `.card` in CSS, `class=\"card\"` in HTML"
+    },
+    {
+      "term": "unit",
+      "gloss": "what a number is measured in, such as `px`"
+    }
+  ],
+  "starterHtml": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Halden One headphones</title>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>Halden One</h1>\n    <p class=\"price\">£229</p>\n    <p>50 hours of music on one charge.</p>\n    <button class=\"buy\">Buy now</button>\n  </div>\n</body>\n</html>\n",
+  "starterCss": ".card {\n  background-color: #1B1B1B\n  color: #FFFFFF;\n  padding: 24px;\n}\n\n.price {\n  font-size: 40;\n}\n\n#buy {\n  background-color: #FFB81C;\n  padding: 12px 20px;\n}\n",
+  "checks": [
+    {
+      "label": "The card has a black background",
+      "kind": "style",
+      "selector": ".card",
+      "property": "background-color",
+      "equals": "rgb(27, 27, 27)"
+    },
+    {
+      "label": "The text on the card is white",
+      "kind": "style",
+      "selector": ".card",
+      "property": "color",
+      "equals": "rgb(255, 255, 255)"
+    },
+    {
+      "label": "The price is 40px",
+      "kind": "style",
+      "selector": ".price",
+      "property": "font-size",
+      "equals": "40px"
+    },
+    {
+      "label": "The button is yellow",
+      "kind": "style",
+      "selector": "button",
+      "property": "background-color",
+      "equals": "rgb(255, 184, 28)"
+    },
+    {
+      "label": "The button still has its class",
+      "kind": "count",
+      "selector": "button.buy",
+      "exact": 1
+    }
+  ],
+  "hints": [
+    "Every line of CSS inside the curly brackets ends with the same sign. One line has lost it, and it takes the next line down with it.",
+    "40 what? Apples? A size in CSS needs a unit straight after the number.",
+    "`#` looks for an id and `.` looks for a class. Which of the two does the button have?"
+  ],
+  "solutionHtml": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Halden One headphones</title>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>Halden One</h1>\n    <p class=\"price\">£229</p>\n    <p>50 hours of music on one charge.</p>\n    <button class=\"buy\">Buy now</button>\n  </div>\n</body>\n</html>\n",
+  "solutionCss": ".card {\n  background-color: #1B1B1B;\n  color: #FFFFFF;\n  padding: 24px;\n}\n\n.price {\n  font-size: 40px;\n}\n\n.buy {\n  background-color: #FFB81C;\n  padding: 12px 20px;\n}\n"
+}

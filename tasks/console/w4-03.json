@@ -1,0 +1,68 @@
+{
+  "id": "console-w4-03",
+  "week": 4,
+  "type": "console",
+  "title": "Book a study room",
+  "brief": "Study rooms in the library are for groups of 2 to 6 people. Ask how many people are coming. If the number is outside the limits, explain the rule and ask again. Keep asking until the number is allowed, and then confirm the booking.\n\n```\nHow many people? 1\nRooms are for 2 to 6 people.\nHow many people? 9\nRooms are for 2 to 6 people.\nHow many people? 4\nRoom booked for 4 people.\n```\n\nWebsites do this every time a form says “please check this box”.",
+  "vocabulary": [
+    {
+      "term": "valid",
+      "gloss": "allowed by the rules. The opposite is invalid."
+    },
+    {
+      "term": "validation",
+      "gloss": "checking that what the user typed is allowed, before using it."
+    },
+    {
+      "term": "or (in a condition)",
+      "gloss": "joins two conditions. The result is `True` when at least one of them is true."
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: study_room.py\n-------------------\nAsk for a group size until it is between 2 and 6.\n\"\"\"\n\n\ndef main():\n    people = int(input(\"How many people? \"))\n    # while it is not allowed: explain the rule, ask again\n    # then confirm the booking\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "right first time",
+      "stdin": [
+        "2"
+      ],
+      "expectedStdout": "How many people? 2\nRoom booked for 2 people.\n"
+    },
+    {
+      "name": "the largest group",
+      "stdin": [
+        "6"
+      ],
+      "expectedStdout": "How many people? 6\nRoom booked for 6 people.\n"
+    },
+    {
+      "name": "two wrong answers first",
+      "stdin": [
+        "1",
+        "9",
+        "4"
+      ],
+      "expectedStdout": "How many people? 1\nRooms are for 2 to 6 people.\nHow many people? 9\nRooms are for 2 to 6 people.\nHow many people? 4\nRoom booked for 4 people.\n"
+    },
+    {
+      "name": "one more than the limit",
+      "stdin": [
+        "7",
+        "3"
+      ],
+      "expectedStdout": "How many people? 7\nRooms are for 2 to 6 people.\nHow many people? 3\nRoom booked for 3 people.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a `while` loop, because you do not know how many times the user will get it wrong."
+    }
+  ],
+  "hints": [
+    "Say the rule in English: the number is NOT allowed when it is less than 2, or when it is more than 6.",
+    "That sentence becomes the condition of the loop: `while people < 2 or people > 6:`",
+    "Inside the loop you need two lines: print the rule, then ask again and store the new answer in `people`. If you forget the second one, the loop never ends."
+  ],
+  "reflect": "Why does the program ask for the number in two different places?",
+  "solution": "\"\"\"\nFile: study_room.py\n-------------------\nAsk for a group size until it is between 2 and 6.\n\"\"\"\n\n\ndef main():\n    people = int(input(\"How many people? \"))\n    while people < 2 or people > 6:\n        print(\"Rooms are for 2 to 6 people.\")\n        people = int(input(\"How many people? \"))\n    print(\"Room booked for\", people, \"people.\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

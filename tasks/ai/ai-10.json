@@ -1,0 +1,96 @@
+{
+  "id": "ai-10",
+  "week": 9,
+  "set": "ai-fair",
+  "type": "work",
+  "title": "Yours, the AI's, or both?",
+  "brief": "When is it still your work? Every course has its own rules, so always read the ones for your assignment.\n\nHere, use the rules of an invented course. You may use AI to explain things, to give you ideas and to comment on your work, but you must say how you used it. You may not hand in text or code that an AI wrote. A normal spell checker does not count as AI.\n\nDecide for each situation.",
+  "vocabulary": [
+    {
+      "term": "declare",
+      "gloss": "to say openly that you did something"
+    },
+    {
+      "term": "academic integrity",
+      "gloss": "being honest about which work is yours"
+    },
+    {
+      "term": "assessed work",
+      "gloss": "work that you get a mark for"
+    }
+  ],
+  "questions": [
+    {
+      "kind": "one",
+      "q": "You write a report yourself. Your word processor underlines spelling mistakes, and you correct them.",
+      "options": [
+        "Allowed, nothing to say",
+        "Allowed, but you must say so",
+        "Not allowed"
+      ],
+      "answer": 0,
+      "why": "The rules say that a normal spell checker does not count.",
+      "look": "Read the last sentence of the rules."
+    },
+    {
+      "kind": "one",
+      "q": "You ask an AI what a while loop is. Then you close it and write your own program.",
+      "options": [
+        "Allowed, nothing to say",
+        "Allowed, but you must say so",
+        "Not allowed"
+      ],
+      "answer": 1,
+      "why": "It explained something to you. That is allowed, and one sentence is enough to say so.",
+      "look": "The AI explained something. What do the rules say about that?"
+    },
+    {
+      "kind": "one",
+      "q": "You paste the assignment into an AI, change the names of the variables, and hand the program in.",
+      "options": [
+        "Allowed, nothing to say",
+        "Allowed, but you must say so",
+        "Not allowed"
+      ],
+      "answer": 2,
+      "why": "The AI wrote the program. New names do not make it yours.",
+      "look": "Who wrote the code?"
+    },
+    {
+      "kind": "one",
+      "q": "You write an essay. An AI tells you which three sentences are hard to understand. You rewrite them yourself.",
+      "options": [
+        "Allowed, nothing to say",
+        "Allowed, but you must say so",
+        "Not allowed"
+      ],
+      "answer": 1,
+      "why": "It commented on your work, and the words are still yours. Say so.",
+      "look": "Who wrote the final sentences?"
+    },
+    {
+      "kind": "one",
+      "q": "A friend sends you a text that an AI wrote. You translate it into English and hand it in.",
+      "options": [
+        "Allowed, nothing to say",
+        "Allowed, but you must say so",
+        "Not allowed"
+      ],
+      "answer": 2,
+      "why": "Translating does not make it your text. It is an AI's text, and your friend's too.",
+      "look": "Whose ideas are in the text?"
+    }
+  ],
+  "write": {
+    "heading": "Your declaration",
+    "label": "Write the declaration for the essay with the three hard sentences. Say which tool, what for, and what you did yourself.",
+    "minWords": 25,
+    "model": "I wrote this essay myself. I used an AI chat assistant once, to find sentences that were hard to understand. It named three, and I rewrote them in my own words. No text in this essay was written by the AI.",
+    "done": "All the questions are right. Now compare your declaration with the one above, and look up the real rules of your own course."
+  },
+  "hints": [
+    "Ask first: who wrote the words or the code that are handed in?",
+    "Changing the names in a program does not change who had the idea.",
+    "A good declaration says which tool, what for, and what you did yourself."
+  ]
+}

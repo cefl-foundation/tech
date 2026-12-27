@@ -1,0 +1,65 @@
+{
+  "id": "console-w4-07",
+  "week": 4,
+  "type": "console",
+  "title": "Is my title too long?",
+  "brief": "The title of your presentation may have 8 words at most. Write a program that counts the words in a title and says whether it fits.\n\nPython can go through a string one character at a time: `for character in title:`. You cannot see a word directly, but you can count the spaces. Three words have two spaces between them, so think carefully about the last step.\n\n```\nTitle: Why robots need good maps\nWords: 5\nGood length.\n```\n\nIf there are more than 8 words, the last line is `Too long. The limit is 8 words.` You may assume that there is exactly one space between words.",
+  "vocabulary": [
+    {
+      "term": "character",
+      "gloss": "one letter, digit, space or punctuation mark in a string."
+    },
+    {
+      "term": "loop over",
+      "gloss": "go through every item, one after another."
+    },
+    {
+      "term": "assumption",
+      "gloss": "something you decide is true so that the problem is simpler. Good programmers write it down."
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: title_length.py\n---------------------\nCount the words in a title. The limit is 8.\n\"\"\"\n\n\ndef main():\n    title = input(\"Title: \")\n    spaces = 0\n    # look at every character and count the spaces\n    # work out the number of words, print it, then say if the title fits\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "five words",
+      "stdin": [
+        "Why robots need good maps"
+      ],
+      "expectedStdout": "Title: Why robots need good maps\nWords: 5\nGood length.\n"
+    },
+    {
+      "name": "one word",
+      "stdin": [
+        "Drones"
+      ],
+      "expectedStdout": "Title: Drones\nWords: 1\nGood length.\n"
+    },
+    {
+      "name": "exactly eight",
+      "stdin": [
+        "How a small warehouse robot finds its way"
+      ],
+      "expectedStdout": "Title: How a small warehouse robot finds its way\nWords: 8\nGood length.\n"
+    },
+    {
+      "name": "nine words",
+      "stdin": [
+        "How a very small warehouse robot finds its way"
+      ],
+      "expectedStdout": "Title: How a very small warehouse robot finds its way\nWords: 9\nToo long. The limit is 8 words.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "\\bfor\\b",
+      "message": "Use a `for` loop to look at every character."
+    }
+  ],
+  "hints": [
+    "A space is a character too. You compare it in the same way as a letter: `character == \" \"`.",
+    "Inside the loop, add 1 to `spaces` only when the character is a space.",
+    "This is the fence post problem again: there is one more word than there are spaces."
+  ],
+  "reflect": "Where else on this site did you meet the fence post problem? What is the same here?",
+  "solution": "\"\"\"\nFile: title_length.py\n---------------------\nCount the words in a title. The limit is 8.\n\"\"\"\n\n\ndef main():\n    title = input(\"Title: \")\n    spaces = 0\n    for character in title:\n        if character == \" \":\n            spaces = spaces + 1\n    words = spaces + 1\n    print(\"Words:\", words)\n    if words <= 8:\n        print(\"Good length.\")\n    else:\n        print(\"Too long. The limit is 8 words.\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

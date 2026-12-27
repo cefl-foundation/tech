@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox - Kingsmere Mail</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;src:url("fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;src:url("fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url("fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;src:url("fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url("fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2")}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,h4,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}svg,img{display:block}a{color:inherit}button,input,select{font:inherit;color:inherit}
+body{font:16px/1.55 "Plus Jakarta Sans",sans-serif;color:#10242e;background:#ffd9cc}
+h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.03em}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 32px}h1{font-size:26px}header span{font-weight:600}
+.mail{margin:0 32px 32px;background:#fff;border:2px solid #10242e;border-radius:18px;display:grid;grid-template-columns:330px 1fr;overflow:hidden;min-height:500px}
+.li{border-right:1px solid #b9c5ca}.li h2{font-size:20px;padding:20px 22px}
+.item{display:block;width:100%;border:0;border-top:1px solid #dbe3e6;background:#fff;text-align:left;padding:15px 22px;cursor:pointer}.item:hover{background:#eef3f5}.item b{display:flex;justify-content:space-between}.item b span{font-weight:500;font-size:14px;color:#47606b}
+.item[aria-pressed=true]{background:#10242e;color:#fff}.item[aria-pressed=true] b span{color:#c3d2d9}.item:focus-visible{outline:3px solid #e8380d;outline-offset:-4px}
+.ms{padding:28px 34px 34px}.ms h2{font-size:28px;margin-bottom:18px}.fr{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid #dbe3e6;margin-bottom:20px;overflow-wrap:anywhere}.fr i{flex:none;width:46px;height:46px;border-radius:50%;color:#fff;font:800 20px/46px "Plus Jakarta Sans";text-align:center}
+.ms p{margin-bottom:14px;max-width:60ch}.fk{display:inline-block;color:#fff;font-weight:700;border-radius:8px;padding:13px 24px;text-decoration:none}
+.ms .tip{display:table;background:#10242e;color:#fff;border-radius:6px;font-size:15px;padding:7px 12px;margin-bottom:22px;overflow-wrap:anywhere}.tip span{font-weight:700}
+@media (max-width:800px){header{padding:16px}.mail{margin:0 12px 16px;grid-template-columns:1fr}.li{border-right:0;border-bottom:2px solid #10242e}.ms{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header><h1>Kingsmere Mail</h1><span>Sam</span></header>
+<main class="mail">
+<div class="li"><h2>Inbox</h2>
+<button type="button" class="item" data-mail="0" aria-pressed="false"><b>Parcel Desk<span>09:12</span></b>Your parcel is waiting</button>
+<button type="button" class="item" data-mail="1" aria-pressed="true"><b>Course office<span>08:47</span></b>Room change for Thursday</button>
+<button type="button" class="item" data-mail="2" aria-pressed="false"><b>IT Support<span>08:30</span></b>Your mailbox is 99% full</button>
+<button type="button" class="item" data-mail="3" aria-pressed="false"><b>Library<span>Yesterday</span></b>Two books are due on Monday</button>
+</div>
+<div>
+<article class="ms" id="mail-0" hidden>
+<h2>Your parcel is waiting</h2>
+<div class="fr"><i style="background:#7a2ff2" aria-hidden="true">P</i><div><b>Parcel Desk</b><br>help@parce1-desk.example</div></div>
+<p>Dear customer,</p>
+<p>We tried to deliver your parcel, but there is a fee of £1.99. Pay in 2 hours or we destroy it.</p>
+<p><a class="fk" style="background:#7a2ff2" href="#mail-0">Pay £1.99 now</a></p>
+<p class="tip">The button goes to: <span>http://pay-now.example/x9</span></p>
+<p>Thank you,<br>The Parcel Desk Team</p>
+</article>
+<article class="ms" id="mail-1">
+<h2>Room change for Thursday</h2>
+<div class="fr"><i style="background:#0f6b52" aria-hidden="true">C</i><div><b>Course office</b><br>course.office@kingsmere.example</div></div>
+<p>Hello everybody,</p>
+<p>This Thursday we meet in room B204, not B110. The time is the same: 10:00. The new room is on your timetable too.</p>
+<p><a class="fk" style="background:#0f6b52" href="#mail-1">Open my timetable</a></p>
+<p class="tip">The button goes to: <span>https://kingsmere.example/timetable</span></p>
+<p>See you there,<br>Ines, Course office</p>
+</article>
+<article class="ms" id="mail-2" hidden>
+<h2>Your mailbox is 99% full</h2>
+<div class="fr"><i style="background:#c23a0b" aria-hidden="true">I</i><div><b>IT Support</b><br>it-support@keep-mail.example</div></div>
+<p>Dear user,</p>
+<p>Your mailbox is 99% full!! You will lose every message tonight. Sign in with your college password to keep your mailbox.</p>
+<p><a class="fk" style="background:#c23a0b" href="#mail-2">Keep my mailbox</a></p>
+<p class="tip">The button goes to: <span>http://kingsmere.example.keep-mail.example/login</span></p>
+<p>IT Support Team</p>
+</article>
+<article class="ms" id="mail-3" hidden>
+<h2>Two books are due on Monday</h2>
+<div class="fr"><i style="background:#1d4fa8" aria-hidden="true">L</i><div><b>Library</b><br>library@kingsmere.example</div></div>
+<p>Hello Sam,</p>
+<p>Two of your books are due back on Monday: "Web Design in Practice" and "Python for Curious People". You can renew them online or at the desk.</p>
+<p><a class="fk" style="background:#1d4fa8" href="#mail-3">See my loans</a></p>
+<p class="tip">The button goes to: <span>https://library.kingsmere.example/loans</span></p>
+<p>Kingsmere Library</p>
+</article>
+</div>
+</main>
+<script>
+// Show the email whose button was pressed, and hide the others.
+const items = document.querySelectorAll(".item");
+for (const item of items) {
+  item.addEventListener("click", function () {
+    for (const other of items) {
+      other.setAttribute("aria-pressed", String(other === item));
+      document.getElementById("mail-" + other.dataset.mail).hidden = other !== item;
+    }
+  });
+}
+</script>
+</body>
+</html>

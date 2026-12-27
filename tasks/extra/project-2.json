@@ -1,0 +1,44 @@
+{
+  "id": "project-2",
+  "set": "project",
+  "week": 4,
+  "type": "project",
+  "title": "A quiz only you could write",
+  "brief": "Write a quiz about something you know better than anybody else in the room: your city, a game, your job before university, how to make proper coffee.\n\nYour quiz asks at least four questions, keeps the score, and says something different at the end for a good score and a bad one.\n\nThe starter code has a function that asks one question and gives back 1 point or 0. Use it again and again. That is what functions are for.",
+  "vocabulary": [
+    {
+      "term": "function",
+      "gloss": "a named piece of code that you can use many times"
+    },
+    {
+      "term": "parameter",
+      "gloss": "a value that you give to a function"
+    },
+    {
+      "term": "score",
+      "gloss": "a counter that goes up when an answer is right"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: my_quiz.py\n----------------\nA quiz about something I know well.\n\"\"\"\n\n\ndef main():\n    score = 0\n    score = score + ask(\"What is the capital of Poland? \", \"Warsaw\")\n    print(\"Your score:\", score)\n\n\ndef ask(question, right_answer):\n    answer = input(question)\n    if answer == right_answer:\n        print(\"Correct!\")\n        return 1\n    print(\"No, it is \" + right_answer + \".\")\n    return 0\n\n\nif __name__ == '__main__':\n    main()\n",
+  "inputs": [
+    "Warsaw",
+    "no idea",
+    "no idea",
+    "no idea"
+  ],
+  "checklist": [
+    "It has at least four questions, and I wrote them myself",
+    "It keeps the score and shows it at the end",
+    "A good score and a bad score get different messages",
+    "The player is told how to answer before the first question",
+    "Somebody else played it, and I changed one thing after I watched them",
+    "I added one idea of my own"
+  ],
+  "hints": [
+    "To add a question, copy the line with `ask(` and change the two strings.",
+    "The last message is a decision: `if score >= 3:` and an `else`.",
+    "Ideas of your own: a hard question that is worth 2 points, a rank such as Beginner or Legend, or a second chance."
+  ],
+  "solution": "\"\"\"\nFile: my_quiz.py\n----------------\nA quiz about something I know well.\n\"\"\"\n\n\ndef main():\n    print(\"Coffee quiz. Type one word for each answer.\")\n    score = 0\n    score = score + ask(\"Is espresso from Italy or Norway? \", \"Italy\")\n    score = score + ask(\"Espresso with a lot of milk foam is a...? \", \"cappuccino\")\n    score = score + ask(\"Beans are roasted or fried? \", \"roasted\")\n    score = score + ask(\"Which is smaller, a lungo or a ristretto? \", \"ristretto\")\n    print(\"Your score:\", score)\n    if score >= 3:\n        print(\"You could open a cafe.\")\n    else:\n        print(\"Have another cup and try again.\")\n\n\ndef ask(question, right_answer):\n    answer = input(question)\n    if answer == right_answer:\n        print(\"Correct!\")\n        return 1\n    print(\"No, it is \" + right_answer + \".\")\n    return 0\n\n\nif __name__ == '__main__':\n    main()\n",
+  "download": "my_quiz.py"
+}

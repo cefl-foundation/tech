@@ -1,0 +1,119 @@
+{
+  "id": "ai-01",
+  "week": 9,
+  "set": "ai-check",
+  "type": "work",
+  "title": "Does this code work?",
+  "brief": "A student asked an AI for a small program. The code looks clean, and the AI sounds very sure.\n\nRun it a few times. Change the number in the keyboard box and try marks that are high, low and right on the edge. Then decide: is the program right, wrong, or nearly right?",
+  "vocabulary": [
+    {
+      "term": "boundary value",
+      "gloss": "a value right on the edge of a rule, such as exactly 40"
+    },
+    {
+      "term": "test",
+      "gloss": "to run a program with a value when you already know the right answer"
+    },
+    {
+      "term": "condition",
+      "gloss": "the question after `if`: it is either True or False"
+    }
+  ],
+  "exhibit": {
+    "kind": "chat",
+    "title": "A chat with an AI assistant",
+    "turns": [
+      {
+        "who": "you",
+        "text": "Write a Python program that asks for a mark from 0 to 100. If the mark is 40 or more, print Pass. If not, print Fail."
+      },
+      {
+        "who": "ai",
+        "text": "Of course! Here is a complete program that does exactly what you asked:",
+        "code": "def main():\n    mark = int(input(\"Mark: \"))\n    if mark > 40:\n        print(\"Pass\")\n    else:\n        print(\"Fail\")\n\n\nmain()\n",
+        "inputs": [
+          "75"
+        ],
+        "after": "I have checked it and it works for every mark."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "kind": "one",
+      "q": "What does the program print for the mark 40?",
+      "options": [
+        "Pass",
+        "Fail",
+        "Nothing",
+        "An error"
+      ],
+      "answer": 1,
+      "why": "40 is not more than 40, so the program goes to `else`.",
+      "look": "Type 40 in the keyboard box and press Run."
+    },
+    {
+      "kind": "one",
+      "q": "What should it print for 40?",
+      "options": [
+        "Pass",
+        "Fail"
+      ],
+      "answer": 0,
+      "why": "The request says \"40 or more\", so 40 is a pass.",
+      "look": "Read the request again, word by word."
+    },
+    {
+      "kind": "one",
+      "q": "What do you say about the program?",
+      "options": [
+        "It is right",
+        "It is nearly right: one mark gives the wrong answer",
+        "It is completely wrong"
+      ],
+      "answer": 1,
+      "why": "100 of the 101 marks are right. That is why the mistake is easy to miss.",
+      "look": "How many marks give the wrong answer? Try 39, 40 and 41."
+    },
+    {
+      "kind": "type",
+      "q": "How should the `if` line begin? Type the condition only.",
+      "accept": [
+        "mark >= 40",
+        "mark>=40",
+        "if mark >= 40",
+        "if mark >= 40:",
+        "if mark>=40:",
+        "mark > 39",
+        "mark>39",
+        "40 <= mark"
+      ],
+      "why": "`>=` means \"more than, or equal to\".",
+      "look": "Change the sign so that 40 is let in: `mark ?? 40`."
+    },
+    {
+      "kind": "one",
+      "q": "The AI wrote: \"I have checked it.\" What does that sentence prove?",
+      "options": [
+        "The program was run with every mark",
+        "Nothing: it is only more text",
+        "The program was tested by a person"
+      ],
+      "answer": 1,
+      "why": "An AI writes text that sounds right. A test you run yourself is proof.",
+      "look": "Could you see any test in the chat?"
+    }
+  ],
+  "write": {
+    "heading": "Your reply",
+    "label": "Write back to the AI in one or two sentences. Say which mark goes wrong, what happens and what should happen.",
+    "minWords": 15,
+    "model": "Your program prints Fail for the mark 40, but it should print Pass, because the pass mark is \"40 or more\". Please change > to >= and explain the difference.",
+    "done": "All the questions are right, and you found the mistake by testing. Now compare your reply with the one above."
+  },
+  "hints": [
+    "The request has one exact number in it. Which marks are close to that number?",
+    "Run the program with 39, then 40, then 41. Which result does not match the request?",
+    "`>` means \"more than\". Which sign means \"this number or more\"?"
+  ]
+}

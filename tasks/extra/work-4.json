@@ -1,0 +1,104 @@
+{
+  "id": "work-4",
+  "set": "work",
+  "week": 7,
+  "type": "work",
+  "title": "Read an API page",
+  "brief": "Your team builds a small shop, and Hopper delivers the parcels. When a customer orders something, your code sends a request to Hopper's API and gets a price and a tracking number back.\n\nA page like this is how programmers learn to use a service they have never seen. Nobody reads it from top to bottom. You go in with a question and look for the answer. Here are five questions.",
+  "vocabulary": [
+    {
+      "term": "API",
+      "gloss": "a way for one program to ask another program for something"
+    },
+    {
+      "term": "required",
+      "gloss": "it must be there, or the request fails"
+    },
+    {
+      "term": "optional",
+      "gloss": "you may leave it out"
+    }
+  ],
+  "exhibit": {
+    "kind": "page",
+    "title": "The API page of Hopper",
+    "sample": "samples/work/api.html",
+    "url": "docs.hopper.example/parcels/create"
+  },
+  "questions": [
+    {
+      "kind": "type",
+      "q": "Which HTTP method creates a parcel?",
+      "accept": [
+        "POST"
+      ],
+      "why": "POST sends new information to a server. GET only asks for something.",
+      "look": "It is in front of the address, near the top."
+    },
+    {
+      "kind": "many",
+      "q": "Which fields are required? Tick every one.",
+      "options": [
+        "`to`",
+        "`weight_g`",
+        "`service`",
+        "`reference`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": "The page says \"required\" or \"optional\" under each name.",
+      "look": "Look under each name in \"What you send\"."
+    },
+    {
+      "kind": "type",
+      "q": "A parcel weighs 2 kg. Which number do you send as `weight_g`?",
+      "accept": [
+        "2000",
+        "2,000",
+        "2000g",
+        "2000 g"
+      ],
+      "why": "The `g` in the name means grams. Mixing up units is one of the most common bugs there is.",
+      "look": "The name ends in `_g`. What does the page say about it?"
+    },
+    {
+      "kind": "one",
+      "q": "You leave out `service`. What happens?",
+      "options": [
+        "The request fails",
+        "The parcel goes with standard delivery",
+        "The parcel goes the next day",
+        "Hopper asks you again"
+      ],
+      "answer": 1,
+      "why": "It is optional, and the page says what they use when you leave it out.",
+      "look": "Read the row for `service` to the end."
+    },
+    {
+      "kind": "one",
+      "q": "Your program gets the answer 429. What should it do?",
+      "options": [
+        "Send the request again at once",
+        "Ask for a new API key",
+        "Wait for the time in `Retry-After`, then try again",
+        "Give up"
+      ],
+      "answer": 2,
+      "why": "429 means you ask too often. Asking again at once makes it worse.",
+      "look": "Look under \"When it goes wrong\"."
+    }
+  ],
+  "write": {
+    "label": "Your teammate Ravi sent this request and got a 400. Two things are wrong. Write to Ravi and explain both.",
+    "sample": "{\n  \"to\": \"MK42 9JB\",\n  \"service\": \"next_day\"\n}",
+    "minWords": 20,
+    "model": "Hi Ravi, a 400 means that something is missing. Two things: the weight is not there, and weight_g is required (in grams, so 850 for 850 g). Also, \"to\" is only a postcode, and Hopper needs the full address with a name, a street and a city. The service is fine."
+  },
+  "hints": [
+    "Use the headings: \"What you send\" for the fields, \"When it goes wrong\" for the numbers.",
+    "Compare Ravi's request with the example on the right, or at the bottom on a phone. What does the example have that Ravi's does not?",
+    "There is one missing field, and one field that is there but not complete."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "ai-06",
+  "week": 9,
+  "set": "ai-ask",
+  "type": "work",
+  "title": "Safe to paste?",
+  "brief": "What you type into an AI tool leaves your computer. You do not always know who can read it, or how long it is kept.\n\nUse three rules. Other people's private information and work secrets: do not paste them. Your own private information and passwords: take them out first, the question works without them. Everything else is fine.\n\nDecide for each message. The people and the numbers are invented.",
+  "vocabulary": [
+    {
+      "term": "personal data",
+      "gloss": "information about a person: name, address, phone number, student number"
+    },
+    {
+      "term": "confidential",
+      "gloss": "only for the people it was sent to"
+    },
+    {
+      "term": "placeholder",
+      "gloss": "a word in place of the real thing, such as NAME or PASSWORD"
+    }
+  ],
+  "questions": [
+    {
+      "kind": "one",
+      "q": "\"What is the difference between = and == in Python?\"",
+      "options": [
+        "Fine to paste",
+        "Take something out first",
+        "Do not paste it"
+      ],
+      "answer": 0,
+      "why": "There is nothing private in it.",
+      "look": "Whose information is in this message?"
+    },
+    {
+      "kind": "one",
+      "q": "\"Why does this not work? `password = \"Blue-Kite-88\"` and then `if pasword == typed:`\"",
+      "options": [
+        "Fine to paste",
+        "Take something out first",
+        "Do not paste it"
+      ],
+      "answer": 1,
+      "why": "Replace the real password with `\"PASSWORD\"`. The spelling mistake is still there to find.",
+      "look": "Look at the first piece of code. Would you show it to a stranger?"
+    },
+    {
+      "kind": "one",
+      "q": "\"Here are the names, student numbers and phone numbers of everyone in my group. Sort them by name.\"",
+      "options": [
+        "Fine to paste",
+        "Take something out first",
+        "Do not paste it"
+      ],
+      "answer": 2,
+      "why": "They are other people's data, and nobody asked them. A spreadsheet sorts a list in one click.",
+      "look": "Did the people in the group agree to this?"
+    },
+    {
+      "kind": "one",
+      "q": "\"Make my CV better. Daniel Okoro, 14 Mill Road, born 3 May 2004. I worked in a café for two years.\"",
+      "options": [
+        "Fine to paste",
+        "Take something out first",
+        "Do not paste it"
+      ],
+      "answer": 1,
+      "why": "Take out the name, the address and the date of birth. The sentence about the café is all the AI needs.",
+      "look": "Which parts does the AI need to improve the text?"
+    },
+    {
+      "kind": "one",
+      "q": "\"What does this mean? `NameError: name 'totl' is not defined`\"",
+      "options": [
+        "Fine to paste",
+        "Take something out first",
+        "Do not paste it"
+      ],
+      "answer": 0,
+      "why": "An error message like this one has nothing private in it.",
+      "look": "Is there a person, a password or a secret in it?"
+    },
+    {
+      "kind": "one",
+      "q": "\"My manager sent us next year's prices. They are secret until March. Make a short summary.\"",
+      "options": [
+        "Fine to paste",
+        "Take something out first",
+        "Do not paste it"
+      ],
+      "answer": 2,
+      "why": "It belongs to the company, and it is confidential. Ask your manager which tools you may use at work.",
+      "look": "Who decides who may see these prices?"
+    },
+    {
+      "kind": "one",
+      "q": "\"This is a private message from my friend Lea. Is she angry with me?\"",
+      "options": [
+        "Fine to paste",
+        "Take something out first",
+        "Do not paste it"
+      ],
+      "answer": 2,
+      "why": "Lea wrote to you, not to a company. Ask Lea.",
+      "look": "Who wrote it, and for whom?"
+    }
+  ],
+  "write": {
+    "heading": "A safe version",
+    "label": "Write the message about the CV again, so that it is safe to paste and the AI can still help.",
+    "minWords": 15,
+    "model": "Please make this part of my CV better. I worked in a café for two years. I served customers, used the till and trained two new people. I am applying for a job on an IT help desk.",
+    "done": "All right. Now check your own version once more: is there a name, an address or a date in it?"
+  },
+  "hints": [
+    "Ask two questions about each message: whose information is it, and does the AI need it to help?",
+    "A password in your code is easy to forget, because you are looking for the bug and not at the first line.",
+    "In your own message, keep the job and the skills. The AI does not need to know where you live."
+  ]
+}

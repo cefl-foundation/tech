@@ -1,0 +1,67 @@
+{
+  "id": "challenge-w7",
+  "set": "challenge",
+  "week": 7,
+  "type": "console",
+  "title": "You are the server",
+  "brief": "A server spends its life doing one thing: a request comes in, it looks at the path, and it sends back a status code. Today you are the server.\n\nKeep asking for a path. For `/` and `/courses` answer `200 OK`. The page `/timetable` has moved, so answer `301 Moved to /courses`. For any other path answer `404 Not Found`.\n\nWhen the path is `stop`, print how many requests you answered and how many were not found. `stop` is not a request.\n\n```\nPath: /courses\n200 OK\nPath: /cuorses\n404 Not Found\nPath: stop\nRequests: 2\nNot found: 1\n```",
+  "vocabulary": [
+    {
+      "term": "path",
+      "gloss": "the part of a web address after the name of the site, such as `/courses`"
+    },
+    {
+      "term": "status code",
+      "gloss": "the number that says how a request went: 200 is fine, 301 has moved, 404 is not found"
+    },
+    {
+      "term": "request",
+      "gloss": "the message a browser sends to ask for something"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: server.py\n---------------\nAnswer requests with the right status code until the server stops.\n\"\"\"\n\n\ndef main():\n    requests = 0\n    not_found = 0\n    path = input(\"Path: \")\n    # answer requests until the path is stop\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "one good, one typing mistake",
+      "stdin": [
+        "/courses",
+        "/cuorses",
+        "stop"
+      ],
+      "expectedStdout": "Path: /courses\n200 OK\nPath: /cuorses\n404 Not Found\nPath: stop\nRequests: 2\nNot found: 1\n"
+    },
+    {
+      "name": "a page that moved",
+      "stdin": [
+        "/",
+        "/timetable",
+        "/courses",
+        "stop"
+      ],
+      "expectedStdout": "Path: /\n200 OK\nPath: /timetable\n301 Moved to /courses\nPath: /courses\n200 OK\nPath: stop\nRequests: 3\nNot found: 0\n"
+    },
+    {
+      "name": "a very quiet day",
+      "stdin": [
+        "stop"
+      ],
+      "expectedStdout": "Path: stop\nRequests: 0\nNot found: 0\n"
+    },
+    {
+      "name": "somebody is looking around",
+      "stdin": [
+        "/admin",
+        "/login",
+        "stop"
+      ],
+      "expectedStdout": "Path: /admin\n404 Not Found\nPath: /login\n404 Not Found\nPath: stop\nRequests: 2\nNot found: 2\n"
+    }
+  ],
+  "hints": [
+    "The starter code asks for the first path before the loop. So the loop is `while path != \"stop\":`, and its last line asks for the next path.",
+    "Inside the loop, count the request first. Then use `if`, `elif` and `else` to choose the answer. Which of the three branches also adds 1 to `not_found`?",
+    "Two paths give the same answer: `if path == \"/\" or path == \"/courses\":`. You need the whole comparison on both sides of `or`."
+  ],
+  "reflect": "What would happen if you forgot to ask for the next path at the end of the loop?",
+  "solution": "\"\"\"\nFile: server.py\n---------------\nAnswer requests with the right status code until the server stops.\n\"\"\"\n\n\ndef main():\n    requests = 0\n    not_found = 0\n    path = input(\"Path: \")\n    while path != \"stop\":\n        requests = requests + 1\n        if path == \"/\" or path == \"/courses\":\n            print(\"200 OK\")\n        elif path == \"/timetable\":\n            print(\"301 Moved to /courses\")\n        else:\n            print(\"404 Not Found\")\n            not_found = not_found + 1\n        path = input(\"Path: \")\n    print(\"Requests:\", requests)\n    print(\"Not found:\", not_found)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

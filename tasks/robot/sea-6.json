@@ -1,0 +1,134 @@
+{
+  "id": "sea-6",
+  "week": 2,
+  "type": "robot",
+  "world": "ocean",
+  "title": "Follow the channel",
+  "concepts": [
+    "Letting the sensors decide"
+  ],
+  "brief": "A bottle is at the end of a narrow channel in the reef. The channel bends several times. You can see the map, but write your program as if you could not: the drone should find its way with its sensors, so that the same program would work in any channel.\n\nOn every square there are three cases. If the way ahead is clear, move. If it is not, but the left side is clear, turn left. In any other case, turn right. Repeat this until the drone is on the bottle, and then pick it up.",
+  "vocabulary": [
+    {
+      "term": "sensor",
+      "gloss": "a command that asks a question about the world and gives back `True` or `False`."
+    },
+    {
+      "term": "general solution",
+      "gloss": "a program that works for every problem of the same kind, not only for one map."
+    },
+    {
+      "term": "elif",
+      "gloss": "another condition, checked only when the conditions above it were false."
+    }
+  ],
+  "starterCode": "from ocean.drone import *\n\n# File: channel.py\n# ----------------\n# Follow the channel to the bottle, whatever its shape.\n\n\ndef turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "map": {
+    "cols": 8,
+    "rows": 3,
+    "robot": {
+      "x": 1,
+      "y": 1,
+      "dir": "E"
+    },
+    "items": {
+      "8,1": 1
+    },
+    "walls": [
+      [
+        1,
+        1,
+        "N"
+      ],
+      [
+        2,
+        1,
+        "N"
+      ],
+      [
+        3,
+        1,
+        "N"
+      ],
+      [
+        4,
+        1,
+        "E"
+      ],
+      [
+        4,
+        2,
+        "E"
+      ],
+      [
+        4,
+        2,
+        "W"
+      ],
+      [
+        4,
+        3,
+        "W"
+      ],
+      [
+        5,
+        3,
+        "S"
+      ],
+      [
+        6,
+        3,
+        "E"
+      ],
+      [
+        6,
+        2,
+        "E"
+      ],
+      [
+        6,
+        2,
+        "W"
+      ],
+      [
+        6,
+        1,
+        "W"
+      ],
+      [
+        7,
+        1,
+        "N"
+      ],
+      [
+        8,
+        1,
+        "N"
+      ]
+    ]
+  },
+  "goal": {
+    "items": {},
+    "robot": {
+      "x": 8,
+      "y": 1
+    }
+  },
+  "requires": [
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a `while` loop: the drone does not know how long the channel is."
+    },
+    {
+      "pattern": "(left|right)_is_(clear|blocked)",
+      "message": "Use a side sensor to choose which way to turn."
+    }
+  ],
+  "hints": [
+    "Which question tells you that the journey is over? You used it in the task “Find the bottle”.",
+    "Inside the loop, write the three cases as `if`, `elif` and `else`. Each case has only one command.",
+    "The first case is `if front_is_clear():` and the second is `elif left_is_clear():`. The `else` needs no question: if the drone cannot go ahead or left, only right is left."
+  ],
+  "reflect": "Imagine a channel that splits in two. What would your program do there?",
+  "solution": "from ocean.drone import *\n\n# File: channel.py\n# ----------------\n# Follow the channel to the bottle, whatever its shape.\n\n\ndef turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\n\ndef main():\n    while no_bottle_present():\n        if front_is_clear():\n            move()\n        elif left_is_clear():\n            turn_left()\n        else:\n            turn_right()\n    pick_bottle()\n\n\nif __name__ == '__main__':\n    main()\n"
+}

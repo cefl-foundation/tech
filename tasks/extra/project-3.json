@@ -1,0 +1,43 @@
+{
+  "id": "project-3",
+  "set": "project",
+  "week": 4,
+  "type": "project",
+  "title": "The honest adviser",
+  "brief": "Shops have product finders that ask three questions and always recommend something expensive. Build an honest one.\n\nChoose something people find hard to decide: which laptop, which phone plan, which gym, which course. Ask at least three questions. Then recommend one thing and say why. One of the possible answers must be: do not buy anything.\n\nDraw it on paper first, as a tree of questions. Every end of the tree is one recommendation.",
+  "vocabulary": [
+    {
+      "term": "recommendation",
+      "gloss": "what the program advises, with a reason"
+    },
+    {
+      "term": "branch",
+      "gloss": "one of the paths a program can take"
+    },
+    {
+      "term": "nested",
+      "gloss": "one decision inside another"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: adviser.py\n----------------\nAsk a few questions, then give honest advice.\n\"\"\"\n\n\ndef main():\n    budget = int(input(\"Your budget in pounds: \"))\n    print(\"You can spend\", budget)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "inputs": [
+    "300",
+    "y",
+    "n"
+  ],
+  "checklist": [
+    "It asks at least three questions",
+    "It can give at least four different recommendations",
+    "One of them is: do not buy anything",
+    "Every recommendation says why",
+    "I ran it once for every recommendation, and each one appeared",
+    "I added one idea of my own"
+  ],
+  "hints": [
+    "Begin with the question that rules out the most. If the old laptop still works, do you need the others?",
+    "Combine two answers with `and`: `if budget < 400 and games == \"n\":`.",
+    "Put the advice in a function: `advise(what, why)` prints both lines in the same way every time."
+  ],
+  "solution": "\"\"\"\nFile: adviser.py\n----------------\nAsk a few questions, then give honest advice.\n\"\"\"\n\n\ndef main():\n    budget = int(input(\"Your budget in pounds: \"))\n    works = input(\"Does your old laptop still work (y/n)? \")\n    games = input(\"Do you play big games (y/n)? \")\n    if works == \"y\" and games == \"n\":\n        advise(\"Do not buy anything\", \"it works, and new ones are not much faster for essays\")\n    elif games == \"y\" and budget >= 900:\n        advise(\"A laptop with its own graphics card\", \"big games need one\")\n    elif games == \"y\":\n        advise(\"Keep saving\", \"a cheap gaming laptop is a bad laptop\")\n    elif budget >= 400:\n        advise(\"A new light laptop\", \"you will carry it every day\")\n    else:\n        advise(\"A refurbished laptop\", \"you get more for your money\")\n\n\ndef advise(what, why):\n    print(\"My advice: \" + what + \".\")\n    print(\"The reason: \" + why + \".\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "download": "adviser.py"
+}

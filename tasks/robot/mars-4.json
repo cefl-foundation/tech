@@ -1,0 +1,55 @@
+{
+  "id": "mars-4",
+  "week": 2,
+  "type": "robot",
+  "world": "mars",
+  "title": "Mission gone wrong",
+  "concepts": [
+    "Reading code and debugging"
+  ],
+  "brief": "Mission control sent this program to the rover last night, and the rock never arrived. The rover should collect the rock two squares ahead, turn right, drive down to the base in the bottom row, and put the rock there.\n\nAll the right ideas are in the program, but it has two bugs. Do not rewrite it. First read it and predict where the rover will stop. Then run it, watch where it really stops, and fix one bug at a time.\n\nTip: run the program again after every change. If you change two things at once, you will not know which change helped.",
+  "vocabulary": [
+    {
+      "term": "debug",
+      "gloss": "find the mistakes in a program and fix them."
+    },
+    {
+      "term": "predict",
+      "gloss": "say what will happen before you run the program."
+    },
+    {
+      "term": "trace",
+      "gloss": "follow a program line by line, as if you were the computer."
+    }
+  ],
+  "starterCode": "from rover.marsrover import *\n\n# File: wrong_order.py\n# --------------------\n# Take the rock to the base. The program has two bugs.\n\n\ndef turn_right():\n    turn_left()\n    turn_left()\n\n\ndef main():\n    move()\n    pick_rock()\n    move()\n    turn_right()\n    move()\n    move()\n    move()\n    put_rock()\n\n\nif __name__ == '__main__':\n    main()\n",
+  "map": {
+    "cols": 4,
+    "rows": 4,
+    "robot": {
+      "x": 1,
+      "y": 4,
+      "dir": "E"
+    },
+    "items": {
+      "3,4": 1
+    }
+  },
+  "goal": {
+    "items": {
+      "3,1": 1
+    },
+    "robot": {
+      "x": 3,
+      "y": 1
+    }
+  },
+  "requires": [],
+  "hints": [
+    "The program stops with an error the first time. Which square is the rover on at that moment, and which square is the rock on?",
+    "After you fix the first bug, watch which way the rover faces after `turn_right()`. How many left turns make a right turn?",
+    "One bug is the order of two lines in `main()`. The other is a missing line in `turn_right()`."
+  ],
+  "reflect": "What did you predict, and what really happened? Describe one of the bugs in a full sentence.",
+  "solution": "from rover.marsrover import *\n\n# File: wrong_order.py\n# --------------------\n# Take the rock to the base. The program has two bugs.\n\n\ndef turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\n\ndef main():\n    move()\n    move()\n    pick_rock()\n    turn_right()\n    move()\n    move()\n    move()\n    put_rock()\n\n\nif __name__ == '__main__':\n    main()\n"
+}

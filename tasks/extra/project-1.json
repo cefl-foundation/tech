@@ -1,0 +1,43 @@
+{
+  "id": "project-1",
+  "set": "project",
+  "week": 3,
+  "type": "project",
+  "title": "Split the bill",
+  "brief": "Dinner for four, one bill, and nobody wants to do the maths. Build a small program that works out what each person pays.\n\nIt needs the bill, the tip and the number of people. Everything else is your decision: what it asks, what it says, and how friendly it is.\n\nBuild it in small steps. Make it work with only the bill first. Then add the tip, then the people, and run it after every step.",
+  "vocabulary": [
+    {
+      "term": "float",
+      "gloss": "a number with a decimal point, such as `48.50`"
+    },
+    {
+      "term": "round",
+      "gloss": "`round(12.345, 2)` keeps two decimal places"
+    },
+    {
+      "term": "percentage",
+      "gloss": "a part of a whole, counted out of 100"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: split_the_bill.py\n-----------------------\nWork out what each person pays.\n\"\"\"\n\n\ndef main():\n    bill = float(input(\"Bill: \"))\n    print(bill)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "inputs": [
+    "80.00",
+    "10",
+    "4"
+  ],
+  "checklist": [
+    "It asks for the bill, the tip as a percentage, and the number of people",
+    "It prints what each person pays, with the tip included",
+    "The amount has no more than two decimal places",
+    "Every question says clearly what to type",
+    "I tried it with one person and with no tip at all",
+    "I added one idea of my own"
+  ],
+  "hints": [
+    "The tip for 10% is `bill * 10 / 100`. Put the variable where the 10 is.",
+    "`round(amount, 2)` keeps two decimal places. Do it at the very end, just before you print.",
+    "Ideas of your own: a warning when the tip is 0, a choice of currency, or a line that says who should pay the odd penny."
+  ],
+  "solution": "\"\"\"\nFile: split_the_bill.py\n-----------------------\nWork out what each person pays.\n\"\"\"\n\n\ndef main():\n    bill = float(input(\"Bill: \"))\n    tip = float(input(\"Tip in %: \"))\n    people = int(input(\"How many people? \"))\n    total = bill + bill * tip / 100\n    each = round(total / people, 2)\n    print(\"Total with tip:\", round(total, 2))\n    print(\"Each person pays:\", each)\n    if tip == 0:\n        print(\"No tip? Was it that bad?\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "download": "split_the_bill.py"
+}

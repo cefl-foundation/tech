@@ -1,0 +1,69 @@
+{
+  "id": "console-w4-04",
+  "week": 4,
+  "type": "console",
+  "title": "Printer credit",
+  "brief": "Printing in the library costs 8p a page. Ask how much credit a student has, in pence. Then print page after page, and stop when there is not enough credit for the next one.\n\n```\nCredit in pence: 30\nPage 1 printed. Credit left: 22p\nPage 2 printed. Credit left: 14p\nPage 3 printed. Credit left: 6p\nNot enough credit for page 4.\n```\n\nTwo things change every time round the loop: the credit goes down and the page number goes up.",
+  "vocabulary": [
+    {
+      "term": "update",
+      "gloss": "give a variable a new value that is worked out from its old value."
+    },
+    {
+      "term": "increment",
+      "gloss": "increase a number, usually by 1."
+    },
+    {
+      "term": "decrement",
+      "gloss": "decrease a number."
+    },
+    {
+      "term": "infinite loop",
+      "gloss": "a loop that never stops, because nothing in its body makes the condition false."
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: printer_credit.py\n-----------------------\nPrint pages until the credit runs out. A page costs 8p.\n\"\"\"\n\n\nPRICE = 8\n\n\ndef main():\n    credit = int(input(\"Credit in pence: \"))\n    page = 1\n    # print pages while there is enough credit\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "30p",
+      "stdin": [
+        "30"
+      ],
+      "expectedStdout": "Credit in pence: 30\nPage 1 printed. Credit left: 22p\nPage 2 printed. Credit left: 14p\nPage 3 printed. Credit left: 6p\nNot enough credit for page 4.\n"
+    },
+    {
+      "name": "exactly one page",
+      "stdin": [
+        "8"
+      ],
+      "expectedStdout": "Credit in pence: 8\nPage 1 printed. Credit left: 0p\nNot enough credit for page 2.\n"
+    },
+    {
+      "name": "one penny short",
+      "stdin": [
+        "7"
+      ],
+      "expectedStdout": "Credit in pence: 7\nNot enough credit for page 1.\n"
+    },
+    {
+      "name": "40p",
+      "stdin": [
+        "40"
+      ],
+      "expectedStdout": "Credit in pence: 40\nPage 1 printed. Credit left: 32p\nPage 2 printed. Credit left: 24p\nPage 3 printed. Credit left: 16p\nPage 4 printed. Credit left: 8p\nPage 5 printed. Credit left: 0p\nNot enough credit for page 6.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a `while` loop: the number of pages depends on the credit."
+    }
+  ],
+  "hints": [
+    "When may the loop run? When the credit is at least the price of one page. Exactly 8p is enough.",
+    "The body has three jobs: take 8 away from the credit, print the line, add 1 to the page number. Think about the order: the line shows the credit after paying.",
+    "The letter p touches the number, so join the pieces with `+` and `str()`: `str(credit) + \"p\"`. A comma would put a space there."
+  ],
+  "reflect": "What would happen if you forgot the line that takes money away from the credit?",
+  "solution": "\"\"\"\nFile: printer_credit.py\n-----------------------\nPrint pages until the credit runs out. A page costs 8p.\n\"\"\"\n\n\nPRICE = 8\n\n\ndef main():\n    credit = int(input(\"Credit in pence: \"))\n    page = 1\n    while credit >= PRICE:\n        credit = credit - PRICE\n        print(\"Page \" + str(page) + \" printed. Credit left: \" + str(credit) + \"p\")\n        page = page + 1\n    print(\"Not enough credit for page \" + str(page) + \".\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

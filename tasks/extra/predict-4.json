@@ -1,0 +1,45 @@
+{
+  "id": "predict-4",
+  "set": "predict",
+  "week": 4,
+  "type": "predict",
+  "title": "Who calls whom?",
+  "brief": "A function does nothing until somebody calls it. Find the line that runs first, and follow the program from there as it jumps in and out of its functions.",
+  "vocabulary": [
+    {
+      "term": "call",
+      "gloss": "run a function by writing its name with brackets"
+    },
+    {
+      "term": "return",
+      "gloss": "send a value back to the line that made the call"
+    },
+    {
+      "term": "local variable",
+      "gloss": "a variable made inside a function, which nobody outside can see"
+    }
+  ],
+  "programs": [
+    {
+      "code": "def hello():\n    print(\"Hello\")\n\n\nprint(\"Start\")\nhello()\nhello()\nprint(\"End\")\n",
+      "why": "`def` only teaches Python the word. The first line that really runs is `print(\"Start\")`."
+    },
+    {
+      "code": "def double(n):\n    return n * 2\n\n\nprint(double(3) + 1)\nprint(double(double(3)))\n",
+      "why": "`double(3)` becomes 6 in both lines. In the second line, that 6 goes straight into `double` again."
+    },
+    {
+      "code": "def upgrade(level):\n    level = level + 1\n    print(level)\n\n\nlevel = 5\nupgrade(level)\nprint(level)\n",
+      "why": "The function has its own `level`. It changes that one, and the one outside stays 5."
+    },
+    {
+      "code": "def check(age):\n    if age < 18:\n        return \"Too young\"\n    return \"Welcome\"\n\n\nprint(check(17))\nprint(check(18))\n",
+      "why": "`return` leaves the function at once. For 17 the last line of the function is never reached."
+    }
+  ],
+  "hints": [
+    "Take a piece of paper. Write the name of each variable, and change its value every time the program does.",
+    "A new line of output starts after every `print()`. Count the prints that really run, then count your lines.",
+    "When a function returns a value, cross out the call on your paper and write the value there."
+  ]
+}

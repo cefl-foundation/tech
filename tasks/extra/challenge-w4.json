@@ -1,0 +1,65 @@
+{
+  "id": "challenge-w4",
+  "set": "challenge",
+  "week": 4,
+  "type": "console",
+  "title": "Three tries",
+  "brief": "Every login screen has this rule: get the code wrong three times and you are locked out.\n\nThe right code is `4071`. Ask for a code. If it is right, print `Welcome back.` and stop. If it is wrong, say how many tries are left. After the third wrong code, print `Account locked.` and stop.\n\n```\nCode: 1234\nWrong code. Tries left: 2\nCode: 4071\nWelcome back.\n```\n\nThe loop has two reasons to stop: the code is right, or there are no tries left.",
+  "vocabulary": [
+    {
+      "term": "while loop",
+      "gloss": "a loop that repeats as long as its condition is true"
+    },
+    {
+      "term": "counter",
+      "gloss": "a variable that counts, up or down"
+    },
+    {
+      "term": "condition",
+      "gloss": "a question that is `True` or `False`"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: three_tries.py\n--------------------\nLet a user try a code three times, then lock the account.\n\"\"\"\n\n\ndef main():\n    tries = 3\n    # keep asking while there are tries left\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "right the first time",
+      "stdin": [
+        "4071"
+      ],
+      "expectedStdout": "Code: 4071\nWelcome back.\n"
+    },
+    {
+      "name": "right the second time",
+      "stdin": [
+        "1234",
+        "4071"
+      ],
+      "expectedStdout": "Code: 1234\nWrong code. Tries left: 2\nCode: 4071\nWelcome back.\n"
+    },
+    {
+      "name": "right on the last try",
+      "stdin": [
+        "1",
+        "2",
+        "4071"
+      ],
+      "expectedStdout": "Code: 1\nWrong code. Tries left: 2\nCode: 2\nWrong code. Tries left: 1\nCode: 4071\nWelcome back.\n"
+    },
+    {
+      "name": "never right",
+      "stdin": [
+        "1",
+        "2",
+        "3"
+      ],
+      "expectedStdout": "Code: 1\nWrong code. Tries left: 2\nCode: 2\nWrong code. Tries left: 1\nCode: 3\nWrong code. Tries left: 0\nAccount locked.\n"
+    }
+  ],
+  "hints": [
+    "Write the loop first: while there are tries left, ask for a code. Leave the locked message until that works.",
+    "A code is text, not a number: compare it with `\"4071\"`. That way a code such as 0071 keeps its zeros. When the code is right, `return` leaves `main()` at once.",
+    "Inside the loop: ask, then `if code == \"4071\":` print the welcome and `return`. Otherwise take 1 away from `tries` and print how many are left. After the loop there is only one line."
+  ],
+  "reflect": "Why is a PIN stored as text and not as a number?",
+  "solution": "\"\"\"\nFile: three_tries.py\n--------------------\nLet a user try a code three times, then lock the account.\n\"\"\"\n\n\ndef main():\n    tries = 3\n    while tries > 0:\n        code = input(\"Code: \")\n        if code == \"4071\":\n            print(\"Welcome back.\")\n            return\n        tries = tries - 1\n        print(\"Wrong code. Tries left:\", tries)\n    print(\"Account locked.\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}
