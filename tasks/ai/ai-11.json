@@ -1,0 +1,77 @@
+{
+  "id": "ai-11",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Cool down, then send",
+  "brief": "It is midnight, the Wi-Fi is down again, and you are about to send your landlord something you will regret. Write a program that takes the angry version and prints a polite one.\n\nThe new command is `ask_ai()`. You give it a prompt, which is text, and it gives text back: `answer = ask_ai(\"...\")`. The AI sees only your prompt. If you send it the message and nothing else, it cannot know what you want.\n\nThe terminal must look like this:\n\n```\nAngry version: the wifi is broken AGAIN fix it\nSend this: Hello, the Wi-Fi in our flat has stopped working again. Could you please look at it this week? Thank you.\n```",
+  "vocabulary": [
+    {
+      "term": "prompt",
+      "gloss": "the text you send to an AI"
+    },
+    {
+      "term": "return value",
+      "gloss": "what a function hands back: here it is the answer of the AI"
+    },
+    {
+      "term": "concatenate",
+      "gloss": "to join pieces of text with `+`"
+    }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: cool_down.py\n# ------------------\n# Turns an angry message into one you can really send.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+    "replies": [
+      {
+        "when": [
+          "wi-?fi",
+          "polite|friendl|professional|formal|respect|nice|kind|calm|better|softer|courteous"
+        ],
+        "reply": "Hello, the Wi-Fi in our flat has stopped working again. Could you please look at it this week? Thank you."
+      },
+      {
+        "when": [
+          "refund|headphones",
+          "polite|friendl|professional|formal|respect|nice|kind|calm|better|softer|courteous"
+        ],
+        "reply": "Hello, I returned my headphones two weeks ago and have not seen the refund yet. Could you please check it for me? Thank you."
+      },
+      {
+        "when": [
+          "polite|friendl|professional|formal|respect|nice|kind|calm|better|softer|courteous"
+        ],
+        "reply": "Hello, there is something I would like to sort out with you. Could we talk about it this week? Thank you."
+      }
+    ],
+    "otherwise": "I have read this text. What would you like me to do with it?"
+  },
+  "tests": [
+    {
+      "name": "the landlord",
+      "stdin": [
+        "the wifi is broken AGAIN fix it"
+      ],
+      "expectedStdout": "Angry version: the wifi is broken AGAIN fix it\nSend this: Hello, the Wi-Fi in our flat has stopped working again. Could you please look at it this week? Thank you.\n"
+    },
+    {
+      "name": "the shop",
+      "stdin": [
+        "where is my refund for the headphones"
+      ],
+      "expectedStdout": "Angry version: where is my refund for the headphones\nSend this: Hello, I returned my headphones two weeks ago and have not seen the refund yet. Could you please check it for me? Thank you.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "ask_ai\\s*\\(",
+      "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+    }
+  ],
+  "reflect": "Would you send the new version without reading it? What could go wrong?",
+  "solution": "from practice_ai import ask_ai\n\n# File: cool_down.py\n# ------------------\n# Turns an angry message into one you can really send.\n\n\ndef main():\n    message = input(\"Angry version: \")\n    answer = ask_ai(\"Rewrite this message in a polite way: \" + message)\n    print(\"Send this: \" + answer)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "Three steps: ask the person for the message, build the prompt, print what comes back.",
+    "First run it with only the message as the prompt. Read the box \"What your program asked the AI\". What is missing?",
+    "Say what the AI should do, then add the message: `\"Rewrite this in a polite way: \" + message`"
+  ]
+}

@@ -7,6 +7,22 @@ const ConsoleCheck = (function () {
   const inNode = typeof module !== "undefined";
   const Engine = inNode ? require("./minipy.js") : MiniPy;
   const Rules = inNode ? require("../compare.js") : Compare;
+  // Only the page of the AI tasks loads the practice AI.
+  const Assistant = inNode ? require("../ai/practice-ai.js") : (typeof PracticeAI === "undefined" ? null : PracticeAI);
+
+  // The command ask_ai() for a task that has a practice AI. It takes one
+  // value, and that has to be text.
+  function aiCommands(ai) {
+    return {
+      ask_ai: {
+        fn: function (args, named, line) {
+          if (args.length !== 1) { throw new Engine.PyError("TypeError", "ask_ai() takes 1 argument, the prompt, but " + args.length + " were given", line); }
+          if (typeof args[0] !== "string") { throw new Engine.PyError("TypeError", "ask_ai() needs text. Put quotes round the prompt, or use str() on a number.", line); }
+          return ai.ask(args[0]);
+        }
+      }
+    };
+  }
 
   // Run a program to its end. `inputs` is a list of the answers that
   // input() will get, in order. Gives back:
@@ -15,19 +31,24 @@ const ConsoleCheck = (function () {
   //            true for an answer that came from `inputs`
   //   error    null, or the error that stopped the program (MiniPy's
   //            errors have a kind, a msg and a line)
-  function run(code, inputs) {
+  //   calls    what the program asked the practice AI: { prompt, reply }.
+  //            Empty for a task without one. `script` is the task's "ai".
+  function run(code, inputs, script) {
     const pieces = [];
+    const ai = script ? Assistant.create(script) : null;
+    const calls = ai ? ai.calls : [];
     let runner = null;
     try {
       runner = new Engine.Runner(code, {
         inputs: inputs,
+        builtins: ai ? aiCommands(ai) : null,
         onPrint: function (text, typed) { pieces.push({ text: text, typed: typed }); }
       });
       const steps = runner.run();
       while (!steps.next().done) { /* a console program has nothing to draw between steps */ }
-      return { output: runner.out, pieces: pieces, error: null };
+      return { output: runner.out, pieces: pieces, error: null, calls: calls };
     } catch (error) {
-      return { output: runner ? runner.out : "", pieces: pieces, error: error };
+      return { output: runner ? runner.out : "", pieces: pieces, error: error, calls: calls };
     }
   }
 
@@ -52,6 +73,13 @@ const ConsoleCheck = (function () {
     return messages;
   }
 
+  // A test can name something that must stay private: "neverSent". Gives
+  // back a sentence if a prompt has it in it, and "" if none has.
+  function leak(test, calls) {
+    const sent = test.neverSent && calls.some((call) => call.prompt.includes(test.neverSent));
+    return sent ? "Your program sent \"" + test.neverSent + "\" to the AI. That is private." : "";
+  }
+
   // Run the program once for each of the task's tests. Gives back:
   //   tests     one result for each test: { test, output, pieces, error,
   //             passed, hint }
@@ -60,14 +88,15 @@ const ConsoleCheck = (function () {
   function check(task, code) {
     const tests = [];
     for (const test of task.tests || []) {
-      const result = run(code, test.stdin || []);   // a test with no stdin types nothing
-      const passed = result.error === null && Rules.compare(test.match, test.expectedStdout, result.output);
+      const result = run(code, test.stdin || [], task.ai);   // a test with no stdin types nothing
+      const leaked = leak(test, result.calls);
+      const passed = result.error === null && leaked === "" && Rules.compare(test.match, test.expectedStdout, result.output);
       // The first difference is worth a sentence only for the hub's own
       // rule, which compares line by line.
-      const hint = !passed && result.error === null && test.match === undefined
+      const hint = leaked !== "" ? leaked : !passed && result.error === null && test.match === undefined
         ? Rules.diffHint(test.expectedStdout, result.output)
         : "";
-      tests.push({ test: test, output: result.output, pieces: result.pieces, error: result.error, passed: passed, hint: hint });
+      tests.push({ test: test, output: result.output, pieces: result.pieces, calls: result.calls, error: result.error, passed: passed, hint: hint });
     }
     const unmet = missing(task, code);
     const allPassed = tests.length > 0 && tests.every(function (result) { return result.passed; });

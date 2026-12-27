@@ -1,0 +1,95 @@
+{
+  "id": "ai-16",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "One answer feeds the next",
+  "brief": "Designers do not stop at the first idea. They look for the weak point, and then they make the idea better. Your program does the same with three calls.\n\n1. Ask for an app idea for a group of people. 2. Ask for the biggest problem of that idea. 3. Ask for a better version of the idea that solves the problem.\n\nEvery call starts from zero: this AI does not remember what it wrote a moment ago. If the second question is about the idea, the idea has to be in the second prompt.\n\n```\nWho is it for? night shift nurses\nIdea: An app that lets two nurses swap a shift with two taps.\nProblem: Phones are not allowed on the ward, so nobody sees the request in time.\nBetter: Put the swap list on the screen in the staff room, where everybody looks at the start of a shift.\n```",
+  "vocabulary": [
+    {
+      "term": "chain",
+      "gloss": "several calls, where each one uses the answer of the one before"
+    },
+    {
+      "term": "context",
+      "gloss": "what the AI cannot know unless you put it in the prompt"
+    },
+    {
+      "term": "iteration",
+      "gloss": "doing something again and making it a little better each time"
+    }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: idea_lab.py\n# -----------------\n# Asks for an idea, looks for its weak point, then improves it.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+    "replies": [
+      {
+        "when": [
+          "two taps",
+          "not allowed on the ward"
+        ],
+        "reply": "Put the swap list on the screen in the staff room, where everybody looks at the start of a shift."
+      },
+      {
+        "when": [
+          "two taps"
+        ],
+        "reply": "Phones are not allowed on the ward, so nobody sees the request in time."
+      },
+      {
+        "when": [
+          "live map",
+          "checking out"
+        ],
+        "reply": "Use the light sensors in the rooms, so that nobody has to check out."
+      },
+      {
+        "when": [
+          "live map"
+        ],
+        "reply": "People leave without checking out, so the map is soon wrong."
+      },
+      {
+        "when": [
+          "nurse"
+        ],
+        "reply": "An app that lets two nurses swap a shift with two taps."
+      },
+      {
+        "when": [
+          "student"
+        ],
+        "reply": "A live map that shows which study rooms are free."
+      }
+    ],
+    "otherwise": "Which idea do you mean? I can only see this one prompt, and there is no idea in it. For a first idea, tell me who it is for: night shift nurses, or new students."
+  },
+  "tests": [
+    {
+      "name": "nurses",
+      "stdin": [
+        "night shift nurses"
+      ],
+      "expectedStdout": "Who is it for? night shift nurses\nIdea: An app that lets two nurses swap a shift with two taps.\nProblem: Phones are not allowed on the ward, so nobody sees the request in time.\nBetter: Put the swap list on the screen in the staff room, where everybody looks at the start of a shift.\n"
+    },
+    {
+      "name": "students",
+      "stdin": [
+        "new students"
+      ],
+      "expectedStdout": "Who is it for? new students\nIdea: A live map that shows which study rooms are free.\nProblem: People leave without checking out, so the map is soon wrong.\nBetter: Use the light sensors in the rooms, so that nobody has to check out.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "ask_ai\\s*\\(",
+      "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+    }
+  ],
+  "reflect": "Which of the three answers would you check with a real person from the group, and why?",
+  "solution": "from practice_ai import ask_ai\n\n# File: idea_lab.py\n# -----------------\n# Asks for an idea, looks for its weak point, then improves it.\n\n\ndef main():\n    group = input(\"Who is it for? \")\n    idea = ask_ai(\"Give me one app idea for \" + group)\n    print(\"Idea: \" + idea)\n    problem = ask_ai(\"What is the biggest problem of this idea? \" + idea)\n    print(\"Problem: \" + problem)\n    better = ask_ai(\"Improve this idea: \" + idea + \" It has this problem: \" + problem)\n    print(\"Better: \" + better)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "Keep every answer in a variable of its own: `idea`, `problem`, `better`.",
+    "Does the AI say that it does not know which idea you mean? Then join the idea to your prompt.",
+    "The third prompt needs both: `\"Improve this idea: \" + idea + \" It has this problem: \" + problem`"
+  ]
+}

@@ -120,3 +120,17 @@
   .ai-prompts { grid-template-columns: 1fr; }
   .ai-turn.you { margin-left: 20px; }
 }
+
+/* ---------- what a program asked the practice AI ---------- */
+.ai-calls { margin-top: 18px; }
+.ai-calls h3 { margin: 0 0 10px; font-size: 20px; }
+
+.ai-call {
+  margin: 0 0 12px;
+  padding: 12px 16px 14px;
+  border: 2px solid var(--black);
+}
+
+.ai-call dt { color: var(--grey); font-size: 13px; font-weight: 700; }
+.ai-call dd { margin: 0 0 10px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ai-call dd:last-child { margin-bottom: 0; }

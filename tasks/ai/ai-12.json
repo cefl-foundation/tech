@@ -1,0 +1,82 @@
+{
+  "id": "ai-12",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Sort the help desk",
+  "brief": "You work at an IT help desk. Three messages are waiting. Your program lets the AI read each one, and then your program decides what happens.\n\nThat only works if the answer is something an `if` can use. A long, friendly paragraph is no help. So ask for exactly one word: urgent or normal.\n\nIf the answer is `urgent`, print `-> Call somebody now`. If not, print `-> Put it on the list`. At the end, print how many were urgent.\n\n```\nMessage: smoke is coming out of the server room\n-> Call somebody now\nMessage: can I have a second screen\n-> Put it on the list\nMessage: nobody can log in\n-> Call somebody now\nUrgent: 2\n```",
+  "vocabulary": [
+    {
+      "term": "classify",
+      "gloss": "to sort something into one of a few groups"
+    },
+    {
+      "term": "prompt",
+      "gloss": "the text you send to an AI"
+    },
+    {
+      "term": "counter",
+      "gloss": "a variable that goes up by one each time something happens"
+    }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: help_desk.py\n# ------------------\n# Sorts three messages for the IT help desk.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+    "replies": [
+      {
+        "when": [
+          "urgent",
+          "normal",
+          "one word|single word|only the word|just the word|1 word|only with|only urgent|just urgent|only say|only write|only answer|answer only|reply only|nothing else|exactly|(answer|reply|say|write|respond)( with)?:? (either )?\"?(urgent|normal)",
+          "smoke|fire|log ?in|flood|water|hack|stolen|server"
+        ],
+        "reply": "urgent"
+      },
+      {
+        "when": [
+          "urgent",
+          "normal",
+          "one word|single word|only the word|just the word|1 word|only with|only urgent|just urgent|only say|only write|only answer|answer only|reply only|nothing else|exactly|(answer|reply|say|write|respond)( with)?:? (either )?\"?(urgent|normal)"
+        ],
+        "reply": "normal"
+      }
+    ],
+    "otherwise": "This message sounds like something I would look at soon, but it depends on how many people are affected."
+  },
+  "tests": [
+    {
+      "name": "a bad morning",
+      "stdin": [
+        "smoke is coming out of the server room",
+        "can I have a second screen",
+        "nobody can log in"
+      ],
+      "expectedStdout": "Message: smoke is coming out of the server room\n-> Call somebody now\nMessage: can I have a second screen\n-> Put it on the list\nMessage: nobody can log in\n-> Call somebody now\nUrgent: 2\n"
+    },
+    {
+      "name": "a quiet day",
+      "stdin": [
+        "my chair is too low",
+        "the printer needs paper",
+        "which font do we use"
+      ],
+      "expectedStdout": "Message: my chair is too low\n-> Put it on the list\nMessage: the printer needs paper\n-> Put it on the list\nMessage: which font do we use\n-> Put it on the list\nUrgent: 0\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "ask_ai\\s*\\(",
+      "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+    },
+    {
+      "pattern": "\\b(for|while)\\b",
+      "message": "Use a loop for the three messages, so that you write the question only once."
+    }
+  ],
+  "reflect": "What happens to a really urgent message if the AI gets it wrong? Who should notice?",
+  "solution": "from practice_ai import ask_ai\n\n# File: help_desk.py\n# ------------------\n# Sorts three messages for the IT help desk.\n\n\ndef main():\n    urgent = 0\n    for i in range(3):\n        message = input(\"Message: \")\n        answer = ask_ai(\"Is this message urgent or normal? Answer with one word only. Message: \" + message)\n        if answer == \"urgent\":\n            print(\"-> Call somebody now\")\n            urgent += 1\n        else:\n            print(\"-> Put it on the list\")\n    print(\"Urgent:\", urgent)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "Do it for one message first. When that works, put it inside `for i in range(3):`.",
+    "Look at the box \"What your program asked the AI\". Is the answer one word, or a whole sentence? Say clearly in the prompt that you want only one word.",
+    "`answer = ask_ai(\"Is this urgent or normal? Answer with one word. \" + message)` and then `if answer == \"urgent\":`"
+  ]
+}

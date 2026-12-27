@@ -12,10 +12,9 @@ tasks/
   robot/        type "robot": Python programs that drive a robot, week 2
   web/          types "html-editor", "inspect" and "walkthrough", weeks 6 and 7
   extra/        the extra practice (practice-extra.html), see below
+  ai/           the AI tasks (practice-ai.html), see below
   quiz.json     the questions of the quick vocabulary practice
 ```
-
-The AI tasks get a folder of their own when they move in.
 
 `tests/tasks.test.js` checks that the index and the files agree, and
 `tests/python-solutions.test.js` checks the Python tasks themselves. Run
@@ -122,7 +121,8 @@ exist only here:
 ## Working with AI
 
 The tasks of `practice-ai.html` are in week 9 of `weeks`, and their files are
-in `ai/`. Each entry has a `set`: `ai-check`, `ai-ask`, `ai-code` or `ai-fair`.
+in `ai/`. Each entry has a `set`: `ai-check`, `ai-ask`, `ai-code`,
+`ai-call` or `ai-fair`.
 That is its group on the page. No AI is connected: every answer of "the AI" is
 in the task's file.
 
@@ -136,6 +136,13 @@ They are `console` tasks or `work` tasks. In a `work` task here:
   `answer`, the numbers of the options in the right order.
 - `write` can have a `heading`, a `done` message, and `avoid`: words in small
   letters that the student must not use.
+
+In the `ai-call` tasks the student's program calls `ask_ai(prompt)`. The
+answers come from the task's own `ai`: `replies`, each with `when` (patterns
+that must all be in the prompt) and `reply` (a text, or a list of texts given
+one after the other), and `otherwise`, for a prompt that fits none of them.
+The first reply that fits is used. A test can have `neverSent`, a text that
+must not be in any prompt. `js/ai/practice-ai.js` does the work.
 
 To take a task off the page, delete its file and its entry in `index.json`,
 then run `node tasks/make-all-tasks.js`.

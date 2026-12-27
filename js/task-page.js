@@ -37,6 +37,7 @@ const TaskPage = (function () {
         <div class="work">
           <div id="task-area"></div>
           <div class="result" id="task-result" aria-live="polite"></div>
+          ${reflectHtml(task.reflect)}
           ${pagerHtml(at)}
         </div>
       </div>`;
@@ -116,6 +117,12 @@ const TaskPage = (function () {
       html += `<details><summary>${Dom.esc(word.term)}</summary><p>${Dom.code(word.gloss)}</p></details>`;
     }
     return html + `</div>`;
+  }
+
+  // The question to think about after the task, if the task has one.
+  function reflectHtml(question) {
+    if (!question) { return ""; }
+    return `<section class="reflect"><h2>Think about it</h2><p>${Dom.code(question)}</p></section>`;
   }
 
   // One button per hint. Only the first shows at the start; each later one

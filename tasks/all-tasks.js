@@ -431,6 +431,54 @@ window.ALL_TASKS = {
       "concept": "Finding a mistake in tidy code"
      },
      {
+      "id": "ai-11",
+      "type": "console",
+      "set": "ai-call",
+      "file": "ai/ai-11.json",
+      "title": "Cool down, then send",
+      "concept": "Send text to an AI and use the answer"
+     },
+     {
+      "id": "ai-12",
+      "type": "console",
+      "set": "ai-call",
+      "file": "ai/ai-12.json",
+      "title": "Sort the help desk",
+      "concept": "Use the answer of an AI in an if"
+     },
+     {
+      "id": "ai-13",
+      "type": "console",
+      "set": "ai-call",
+      "file": "ai/ai-13.json",
+      "title": "When the AI ignores your rules",
+      "concept": "Check an answer before you use it"
+     },
+     {
+      "id": "ai-14",
+      "type": "console",
+      "set": "ai-call",
+      "file": "ai/ai-14.json",
+      "title": "Stop before you send",
+      "concept": "Keep private things out of a prompt"
+     },
+     {
+      "id": "ai-15",
+      "type": "console",
+      "set": "ai-call",
+      "file": "ai/ai-15.json",
+      "title": "Who does the maths?",
+      "concept": "Compare an answer with your own calculation"
+     },
+     {
+      "id": "ai-16",
+      "type": "console",
+      "set": "ai-call",
+      "file": "ai/ai-16.json",
+      "title": "One answer feeds the next",
+      "concept": "Use one answer in the next prompt"
+     },
+     {
       "id": "ai-10",
       "type": "work",
       "set": "ai-fair",
@@ -1155,7 +1203,7 @@ window.ALL_TASKS = {
   ],
   "hints": [
    "A `turn_around()` is two left turns.",
-   "The dark lines around the crater are walls. To go round: turn left (facing south), move, turn right (facing west), move twice, turn right (north), move, turn left (west) - but check the rover ends on the base square."
+   "The dark lines around the crater are walls. To go round: turn left (facing south), move, turn right (facing west), move four times, turn right (facing north) and move. Now the rover is on the base square."
   ],
   "reflect": "Explain the principle of decomposition using this task as your example. Which helper functions did you write and why?",
   "solution": "from rover.marsrover import *\n\n# File: crater.py\n# ---------------\n# Collect the rock, turn around and deliver it to the base at the\n# far left. The crater is in the way, so go round it.\n\n\ndef turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\n\ndef turn_around():\n    turn_left()\n    turn_left()\n\n\ndef collect_rock():\n    move()\n    move()\n    pick_rock()\n\n\ndef go_around_crater():\n    turn_left()\n    move()\n    turn_right()\n    move()\n    move()\n    move()\n    move()\n    turn_right()\n    move()\n    turn_left()\n\n\ndef main():\n    collect_rock()\n    turn_around()\n    go_around_crater()\n    put_rock()\n\n\nif __name__ == '__main__':\n    main()\n"
@@ -2877,7 +2925,7 @@ window.ALL_TASKS = {
    "paragraph",
    "title"
   ],
-  "brief": "A web page is text with tags around it. Tags tell the browser what each part is: a heading, a paragraph, a list.\n\nThe page on the right is about a student club, but its structure is wrong: it uses bold text instead of headings, and it has no title. Fix it. The checklist under the preview turns green as you go.\n\nEvery page needs exactly one h1 (the main heading). Use h2 for the sections under it.",
+  "brief": "A web page is text with tags around it. Tags tell the browser what each part is: a heading, a paragraph, a list.\n\nThe page in the preview is about a student club, but its structure is wrong: it uses bold text instead of headings, and it has no title. Fix it. The checklist under the code boxes turns green as you go.\n\nEvery page needs exactly one h1 (the main heading). Use h2 for the sections under it.",
   "vocabulary": [
    {
     "term": "element",
@@ -3396,7 +3444,7 @@ window.ALL_TASKS = {
    "contrast",
    "label"
   ],
-  "brief": "A small cafe has a website. It looks fine at first glance.\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: right-click anything on the sample page and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
+  "brief": "A small cafe has a website. It looks fine at first glance.\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: press \"Open in a new tab\" above the sample page, then right-click anything on it and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
   "vocabulary": [
    {
     "term": "accessibility",
@@ -3473,7 +3521,7 @@ window.ALL_TASKS = {
    "contrast",
    "label"
   ],
-  "brief": "A gym's website. Same five kinds of problem as the cafe — can you find them faster this time?\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: right-click anything on the sample page and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
+  "brief": "A gym's website. Same five kinds of problem as the cafe — can you find them faster this time?\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: press \"Open in a new tab\" above the sample page, then right-click anything on it and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
   "vocabulary": [
    {
     "term": "accessibility",
@@ -3550,7 +3598,7 @@ window.ALL_TASKS = {
    "contrast",
    "label"
   ],
-  "brief": "A library's website. Last one: find all five without using the hints.\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: right-click anything on the sample page and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
+  "brief": "A library's website. Last one: find all five without using the hints.\n\nFive things on this page make it hard for some people to use. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: press \"Open in a new tab\" above the sample page, then right-click anything on it and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
   "vocabulary": [
    {
     "term": "accessibility",
@@ -3627,7 +3675,7 @@ window.ALL_TASKS = {
    "small print",
    "label"
   ],
-  "brief": "The students' union has made a bright poster of a page for this week's events. It looks great. Five things on it make it hard for some people to use: two you have found before, three are new kinds of problem. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: right-click anything on the sample page and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
+  "brief": "The students' union has made a bright poster of a page for this week's events. It looks great. Five things on it make it hard for some people to use: two you have found before, three are new kinds of problem. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Not every item in the list is a real problem on this page, so look before you tick.\n\nTo look at the real HTML: press \"Open in a new tab\" above the sample page, then right-click anything on it and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
   "vocabulary": [
    {
     "term": "alt text",
@@ -3703,7 +3751,7 @@ window.ALL_TASKS = {
    "icon link",
    "button"
   ],
-  "brief": "A phone repair shop near the campus has a dark-mode website. Dark mode is fine, but it has to be done with care. Five things on this page make it hard for some people to use: two you know well, three are new, and one of them is inside a table. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Two items in the list are not true on this page.\n\nTo look at the real HTML: right-click anything on the sample page and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
+  "brief": "A phone repair shop near the campus has a dark-mode website. Dark mode is fine, but it has to be done with care. Five things on this page make it hard for some people to use: two you know well, three are new, and one of them is inside a table. Find them. Tick each one you find and write one sentence saying why it matters for a real user. Two items in the list are not true on this page.\n\nTo look at the real HTML: press \"Open in a new tab\" above the sample page, then right-click anything on it and choose Inspect. The browser's developer tools open and show the tag under your mouse.",
   "vocabulary": [
    {
     "term": "header cell",
@@ -4954,6 +5002,523 @@ window.ALL_TASKS = {
    "Count how many times the program asks for your steps when you say 3 days.",
    "`range(1, days)` stops before `days`. What must it say, so that the loop runs `days` times?",
    "Now look at the best day. When should `best` change: when the new number is smaller, or when it is bigger?"
+  ]
+ },
+ "ai/ai-11.json": {
+  "id": "ai-11",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Cool down, then send",
+  "brief": "It is midnight, the Wi-Fi is down again, and you are about to send your landlord something you will regret. Write a program that takes the angry version and prints a polite one.\n\nThe new command is `ask_ai()`. You give it a prompt, which is text, and it gives text back: `answer = ask_ai(\"...\")`. The AI sees only your prompt. If you send it the message and nothing else, it cannot know what you want.\n\nThe terminal must look like this:\n\n```\nAngry version: the wifi is broken AGAIN fix it\nSend this: Hello, the Wi-Fi in our flat has stopped working again. Could you please look at it this week? Thank you.\n```",
+  "vocabulary": [
+   {
+    "term": "prompt",
+    "gloss": "the text you send to an AI"
+   },
+   {
+    "term": "return value",
+    "gloss": "what a function hands back: here it is the answer of the AI"
+   },
+   {
+    "term": "concatenate",
+    "gloss": "to join pieces of text with `+`"
+   }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: cool_down.py\n# ------------------\n# Turns an angry message into one you can really send.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+   "replies": [
+    {
+     "when": [
+      "wi-?fi",
+      "polite|friendl|professional|formal|respect|nice|kind|calm|better|softer|courteous"
+     ],
+     "reply": "Hello, the Wi-Fi in our flat has stopped working again. Could you please look at it this week? Thank you."
+    },
+    {
+     "when": [
+      "refund|headphones",
+      "polite|friendl|professional|formal|respect|nice|kind|calm|better|softer|courteous"
+     ],
+     "reply": "Hello, I returned my headphones two weeks ago and have not seen the refund yet. Could you please check it for me? Thank you."
+    },
+    {
+     "when": [
+      "polite|friendl|professional|formal|respect|nice|kind|calm|better|softer|courteous"
+     ],
+     "reply": "Hello, there is something I would like to sort out with you. Could we talk about it this week? Thank you."
+    }
+   ],
+   "otherwise": "I have read this text. What would you like me to do with it?"
+  },
+  "tests": [
+   {
+    "name": "the landlord",
+    "stdin": [
+     "the wifi is broken AGAIN fix it"
+    ],
+    "expectedStdout": "Angry version: the wifi is broken AGAIN fix it\nSend this: Hello, the Wi-Fi in our flat has stopped working again. Could you please look at it this week? Thank you.\n"
+   },
+   {
+    "name": "the shop",
+    "stdin": [
+     "where is my refund for the headphones"
+    ],
+    "expectedStdout": "Angry version: where is my refund for the headphones\nSend this: Hello, I returned my headphones two weeks ago and have not seen the refund yet. Could you please check it for me? Thank you.\n"
+   }
+  ],
+  "requires": [
+   {
+    "pattern": "ask_ai\\s*\\(",
+    "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+   }
+  ],
+  "reflect": "Would you send the new version without reading it? What could go wrong?",
+  "solution": "from practice_ai import ask_ai\n\n# File: cool_down.py\n# ------------------\n# Turns an angry message into one you can really send.\n\n\ndef main():\n    message = input(\"Angry version: \")\n    answer = ask_ai(\"Rewrite this message in a polite way: \" + message)\n    print(\"Send this: \" + answer)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+   "Three steps: ask the person for the message, build the prompt, print what comes back.",
+   "First run it with only the message as the prompt. Read the box \"What your program asked the AI\". What is missing?",
+   "Say what the AI should do, then add the message: `\"Rewrite this in a polite way: \" + message`"
+  ]
+ },
+ "ai/ai-12.json": {
+  "id": "ai-12",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Sort the help desk",
+  "brief": "You work at an IT help desk. Three messages are waiting. Your program lets the AI read each one, and then your program decides what happens.\n\nThat only works if the answer is something an `if` can use. A long, friendly paragraph is no help. So ask for exactly one word: urgent or normal.\n\nIf the answer is `urgent`, print `-> Call somebody now`. If not, print `-> Put it on the list`. At the end, print how many were urgent.\n\n```\nMessage: smoke is coming out of the server room\n-> Call somebody now\nMessage: can I have a second screen\n-> Put it on the list\nMessage: nobody can log in\n-> Call somebody now\nUrgent: 2\n```",
+  "vocabulary": [
+   {
+    "term": "classify",
+    "gloss": "to sort something into one of a few groups"
+   },
+   {
+    "term": "prompt",
+    "gloss": "the text you send to an AI"
+   },
+   {
+    "term": "counter",
+    "gloss": "a variable that goes up by one each time something happens"
+   }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: help_desk.py\n# ------------------\n# Sorts three messages for the IT help desk.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+   "replies": [
+    {
+     "when": [
+      "urgent",
+      "normal",
+      "one word|single word|only the word|just the word|1 word|only with|only urgent|just urgent|only say|only write|only answer|answer only|reply only|nothing else|exactly|(answer|reply|say|write|respond)( with)?:? (either )?\"?(urgent|normal)",
+      "smoke|fire|log ?in|flood|water|hack|stolen|server"
+     ],
+     "reply": "urgent"
+    },
+    {
+     "when": [
+      "urgent",
+      "normal",
+      "one word|single word|only the word|just the word|1 word|only with|only urgent|just urgent|only say|only write|only answer|answer only|reply only|nothing else|exactly|(answer|reply|say|write|respond)( with)?:? (either )?\"?(urgent|normal)"
+     ],
+     "reply": "normal"
+    }
+   ],
+   "otherwise": "This message sounds like something I would look at soon, but it depends on how many people are affected."
+  },
+  "tests": [
+   {
+    "name": "a bad morning",
+    "stdin": [
+     "smoke is coming out of the server room",
+     "can I have a second screen",
+     "nobody can log in"
+    ],
+    "expectedStdout": "Message: smoke is coming out of the server room\n-> Call somebody now\nMessage: can I have a second screen\n-> Put it on the list\nMessage: nobody can log in\n-> Call somebody now\nUrgent: 2\n"
+   },
+   {
+    "name": "a quiet day",
+    "stdin": [
+     "my chair is too low",
+     "the printer needs paper",
+     "which font do we use"
+    ],
+    "expectedStdout": "Message: my chair is too low\n-> Put it on the list\nMessage: the printer needs paper\n-> Put it on the list\nMessage: which font do we use\n-> Put it on the list\nUrgent: 0\n"
+   }
+  ],
+  "requires": [
+   {
+    "pattern": "ask_ai\\s*\\(",
+    "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+   },
+   {
+    "pattern": "\\b(for|while)\\b",
+    "message": "Use a loop for the three messages, so that you write the question only once."
+   }
+  ],
+  "reflect": "What happens to a really urgent message if the AI gets it wrong? Who should notice?",
+  "solution": "from practice_ai import ask_ai\n\n# File: help_desk.py\n# ------------------\n# Sorts three messages for the IT help desk.\n\n\ndef main():\n    urgent = 0\n    for i in range(3):\n        message = input(\"Message: \")\n        answer = ask_ai(\"Is this message urgent or normal? Answer with one word only. Message: \" + message)\n        if answer == \"urgent\":\n            print(\"-> Call somebody now\")\n            urgent += 1\n        else:\n            print(\"-> Put it on the list\")\n    print(\"Urgent:\", urgent)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+   "Do it for one message first. When that works, put it inside `for i in range(3):`.",
+   "Look at the box \"What your program asked the AI\". Is the answer one word, or a whole sentence? Say clearly in the prompt that you want only one word.",
+   "`answer = ask_ai(\"Is this urgent or normal? Answer with one word. \" + message)` and then `if answer == \"urgent\":`"
+  ]
+ },
+ "ai/ai-13.json": {
+  "id": "ai-13",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "When the AI ignores your rules",
+  "brief": "A climbing wall gets messages about bookings. Your program asks the AI: does this message cancel a booking, yes or no?\n\nYou ask for exactly `yes` or `no`. Sometimes you get `Yes, I think so!` instead. A person understands that. Your `if` does not. So check the answer, and ask again when it is not one of the two words. After three tries, stop and give the message to a person.\n\n```\nMessage: sorry we can not come on friday\nTries: 2\nCancel: yes\n```\n\nWhen three tries were not enough:\n\n```\nMessage: maybe we come maybe not\nTries: 3\nA person must read this.\n```",
+  "vocabulary": [
+   {
+    "term": "validate",
+    "gloss": "to check that a value is one you can use"
+   },
+   {
+    "term": "retry",
+    "gloss": "to try the same thing again after it went wrong"
+   },
+   {
+    "term": "fallback",
+    "gloss": "what a program does when nothing else worked"
+   }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: bookings.py\n# -----------------\n# Asks the AI if a message cancels a booking.\n# It never trusts an answer that is not exactly yes or no.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+   "replies": [
+    {
+     "when": [
+      "yes",
+      "no",
+      "maybe"
+     ],
+     "reply": [
+      "It is hard to say.",
+      "Perhaps.",
+      "It could be yes, it could be no."
+     ]
+    },
+    {
+     "when": [
+      "yes",
+      "no",
+      "not come|cannot come"
+     ],
+     "reply": [
+      "Yes, I think so!",
+      "yes"
+     ]
+    },
+    {
+     "when": [
+      "yes",
+      "no"
+     ],
+     "reply": "no"
+    }
+   ],
+   "otherwise": "That is a message about a booking at a climbing wall."
+  },
+  "tests": [
+   {
+    "name": "second try",
+    "stdin": [
+     "sorry we can not come on friday"
+    ],
+    "expectedStdout": "Message: sorry we can not come on friday\nTries: 2\nCancel: yes\n"
+   },
+   {
+    "name": "first try",
+    "stdin": [
+     "can we bring a friend"
+    ],
+    "expectedStdout": "Message: can we bring a friend\nTries: 1\nCancel: no\n"
+   },
+   {
+    "name": "never clear",
+    "stdin": [
+     "maybe we come maybe not"
+    ],
+    "expectedStdout": "Message: maybe we come maybe not\nTries: 3\nA person must read this.\n"
+   }
+  ],
+  "requires": [
+   {
+    "pattern": "ask_ai\\s*\\(",
+    "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+   },
+   {
+    "pattern": "\\bwhile\\b",
+    "message": "Use a `while` loop to ask again."
+   }
+  ],
+  "reflect": "Why is it a good idea to stop after three tries, and not to ask for ever?",
+  "solution": "from practice_ai import ask_ai\n\n# File: bookings.py\n# -----------------\n# Asks the AI if a message cancels a booking.\n# It never trusts an answer that is not exactly yes or no.\n\n\ndef main():\n    message = input(\"Message: \")\n    prompt = \"Does this message cancel a booking? Answer only yes or no. Message: \" + message\n    answer = ask_ai(prompt)\n    tries = 1\n    while answer != \"yes\" and answer != \"no\" and tries \u003c 3:\n        answer = ask_ai(prompt)\n        tries += 1\n    print(\"Tries:\", tries)\n    if answer == \"yes\" or answer == \"no\":\n        print(\"Cancel: \" + answer)\n    else:\n        print(\"A person must read this.\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+   "Ask once and print the answer. Run it with the message about Friday. What comes back?",
+   "You need a loop that goes on while the answer is not `\"yes\"` and not `\"no\"`, and while there were fewer than 3 tries.",
+   "`while answer != \"yes\" and answer != \"no\" and tries \u003c 3:` In the loop, ask again and add 1 to `tries`. Before the loop, ask once and set `tries = 1`."
+  ]
+ },
+ "ai/ai-14.json": {
+  "id": "ai-14",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Stop before you send",
+  "brief": "What you send to an AI leaves your computer. So a good program stops and asks first.\n\nYour program reads a question and asks if there is anything private in it: a name, an address, a password. If the answer is `yes`, nothing may be sent, and the person writes the question again. Only when the answer is `no` does the question go to the AI.\n\nThe tests look at what you sent, not only at what you printed.\n\n```\nYour question: my password is tiger22 how do I change it\nAnything private in it? (yes/no): yes\nNothing was sent. Write it again.\nYour question: how do I change my password\nAnything private in it? (yes/no): no\nAI: Open Settings, choose Account, then Change password. Pick a long one that you use nowhere else.\n```",
+  "vocabulary": [
+   {
+    "term": "personal data",
+    "gloss": "anything that says who somebody is or lets others reach them"
+   },
+   {
+    "term": "consent",
+    "gloss": "saying yes before something happens, not after"
+   },
+   {
+    "term": "prompt",
+    "gloss": "the text you send to an AI"
+   }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: before_you_send.py\n# ------------------------\n# Asks the AI a question, but only when nothing private is in it.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+   "replies": [
+    {
+     "when": [
+      "password"
+     ],
+     "reply": "Open Settings, choose Account, then Change password. Pick a long one that you use nowhere else."
+    },
+    {
+     "when": [
+      "phone|screen"
+     ],
+     "reply": "Put it in rice? No. Switch it off, leave it off, and take it to a repair shop."
+    }
+   ],
+   "otherwise": "I am not sure what you mean. Can you say it in another way?"
+  },
+  "tests": [
+   {
+    "name": "private, then clean",
+    "stdin": [
+     "my password is tiger22 how do I change it",
+     "yes",
+     "how do I change my password",
+     "no"
+    ],
+    "expectedStdout": "Your question: my password is tiger22 how do I change it\nAnything private in it? (yes/no): yes\nNothing was sent. Write it again.\nYour question: how do I change my password\nAnything private in it? (yes/no): no\nAI: Open Settings, choose Account, then Change password. Pick a long one that you use nowhere else.\n",
+    "neverSent": "tiger22"
+   },
+   {
+    "name": "clean at once",
+    "stdin": [
+     "my phone fell into the sink what now",
+     "no"
+    ],
+    "expectedStdout": "Your question: my phone fell into the sink what now\nAnything private in it? (yes/no): no\nAI: Put it in rice? No. Switch it off, leave it off, and take it to a repair shop.\n"
+   }
+  ],
+  "requires": [
+   {
+    "pattern": "ask_ai\\s*\\(",
+    "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+   }
+  ],
+  "reflect": "The person decides what is private. Could the program help them to notice it?",
+  "solution": "from practice_ai import ask_ai\n\n# File: before_you_send.py\n# ------------------------\n# Asks the AI a question, but only when nothing private is in it.\n\n\ndef main():\n    question = input(\"Your question: \")\n    private = input(\"Anything private in it? (yes/no): \")\n    while private == \"yes\":\n        print(\"Nothing was sent. Write it again.\")\n        question = input(\"Your question: \")\n        private = input(\"Anything private in it? (yes/no): \")\n    print(\"AI: \" + ask_ai(question))\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+   "Where does `ask_ai()` belong: before the check, or after it?",
+   "Ask both questions once before the loop. Then: `while private == \"yes\":` print the message and ask both questions again.",
+   "`ask_ai(question)` comes after the loop. When the program gets there, the answer was no."
+  ]
+ },
+ "ai/ai-15.json": {
+  "id": "ai-15",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "Who does the maths?",
+  "brief": "A subscription looks cheap when you see the price for one month. Your program asks the AI what it costs in a year, and then works it out itself.\n\nAn AI writes numbers that look right. Python calculates them. When the two are different, you know which one to believe.\n\nAsk for only the number, so that `int()` can read it.\n\n```\nPrice per month: 17\nAI: 214\nPython: 204\nDifferent. Trust Python.\n```\n\nWhen both are the same, the last line is `The same.`",
+  "vocabulary": [
+   {
+    "term": "convert",
+    "gloss": "to change a value from one type to another, such as `int(\"204\")`"
+   },
+   {
+    "term": "verify",
+    "gloss": "to check with a second method that something is right"
+   },
+   {
+    "term": "prompt",
+    "gloss": "the text you send to an AI"
+   }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: subscription.py\n# ---------------------\n# Asks the AI what a subscription costs in a year,\n# and lets Python check it.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+   "replies": [
+    {
+     "when": [
+      "\\b17\\b",
+      "only|just|nothing else|no words|one number|digits|a number|exactly"
+     ],
+     "reply": "214"
+    },
+    {
+     "when": [
+      "\\b9\\b",
+      "only|just|nothing else|no words|one number|digits|a number|exactly"
+     ],
+     "reply": "108"
+    },
+    {
+     "when": [
+      "\\b25\\b",
+      "only|just|nothing else|no words|one number|digits|a number|exactly"
+     ],
+     "reply": "300"
+    },
+    {
+     "when": [
+      "only|just|nothing else|no words|one number|digits|a number|exactly"
+     ],
+     "reply": "150"
+    }
+   ],
+   "otherwise": "That adds up to quite a lot over twelve months, so check if you still use it!"
+  },
+  "tests": [
+   {
+    "name": "a wrong answer",
+    "stdin": [
+     "17"
+    ],
+    "expectedStdout": "Price per month: 17\nAI: 214\nPython: 204\nDifferent. Trust Python.\n"
+   },
+   {
+    "name": "a right answer",
+    "stdin": [
+     "9"
+    ],
+    "expectedStdout": "Price per month: 9\nAI: 108\nPython: 108\nThe same.\n"
+   },
+   {
+    "name": "another right answer",
+    "stdin": [
+     "25"
+    ],
+    "expectedStdout": "Price per month: 25\nAI: 300\nPython: 300\nThe same.\n"
+   }
+  ],
+  "requires": [
+   {
+    "pattern": "ask_ai\\s*\\(",
+    "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+   }
+  ],
+  "reflect": "The AI was right two times out of three. Is that good enough for a bank?",
+  "solution": "from practice_ai import ask_ai\n\n# File: subscription.py\n# ---------------------\n# Asks the AI what a subscription costs in a year,\n# and lets Python check it.\n\n\ndef main():\n    price = input(\"Price per month: \")\n    answer = int(ask_ai(\"What does this cost in one year? Answer with only the number. Price per month: \" + price))\n    year = int(price) * 12\n    print(\"AI:\", answer)\n    print(\"Python:\", year)\n    if answer == year:\n        print(\"The same.\")\n    else:\n        print(\"Different. Trust Python.\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+   "The price from `input()` is text. You need it as text for the prompt, and as a number for the calculation.",
+   "Did you get a ValueError? Look at the answer of the AI. Is there more in it than a number?",
+   "`answer = int(ask_ai(\"... Answer with only the number. Price per month: \" + price))` and `year = int(price) * 12`"
+  ]
+ },
+ "ai/ai-16.json": {
+  "id": "ai-16",
+  "week": 9,
+  "set": "ai-call",
+  "type": "console",
+  "title": "One answer feeds the next",
+  "brief": "Designers do not stop at the first idea. They look for the weak point, and then they make the idea better. Your program does the same with three calls.\n\n1. Ask for an app idea for a group of people. 2. Ask for the biggest problem of that idea. 3. Ask for a better version of the idea that solves the problem.\n\nEvery call starts from zero: this AI does not remember what it wrote a moment ago. If the second question is about the idea, the idea has to be in the second prompt.\n\n```\nWho is it for? night shift nurses\nIdea: An app that lets two nurses swap a shift with two taps.\nProblem: Phones are not allowed on the ward, so nobody sees the request in time.\nBetter: Put the swap list on the screen in the staff room, where everybody looks at the start of a shift.\n```",
+  "vocabulary": [
+   {
+    "term": "chain",
+    "gloss": "several calls, where each one uses the answer of the one before"
+   },
+   {
+    "term": "context",
+    "gloss": "what the AI cannot know unless you put it in the prompt"
+   },
+   {
+    "term": "iteration",
+    "gloss": "doing something again and making it a little better each time"
+   }
+  ],
+  "starterCode": "from practice_ai import ask_ai\n\n# File: idea_lab.py\n# -----------------\n# Asks for an idea, looks for its weak point, then improves it.\n\n\ndef main():\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "ai": {
+   "replies": [
+    {
+     "when": [
+      "two taps",
+      "not allowed on the ward"
+     ],
+     "reply": "Put the swap list on the screen in the staff room, where everybody looks at the start of a shift."
+    },
+    {
+     "when": [
+      "two taps"
+     ],
+     "reply": "Phones are not allowed on the ward, so nobody sees the request in time."
+    },
+    {
+     "when": [
+      "live map",
+      "checking out"
+     ],
+     "reply": "Use the light sensors in the rooms, so that nobody has to check out."
+    },
+    {
+     "when": [
+      "live map"
+     ],
+     "reply": "People leave without checking out, so the map is soon wrong."
+    },
+    {
+     "when": [
+      "nurse"
+     ],
+     "reply": "An app that lets two nurses swap a shift with two taps."
+    },
+    {
+     "when": [
+      "student"
+     ],
+     "reply": "A live map that shows which study rooms are free."
+    }
+   ],
+   "otherwise": "Which idea do you mean? I can only see this one prompt, and there is no idea in it. For a first idea, tell me who it is for: night shift nurses, or new students."
+  },
+  "tests": [
+   {
+    "name": "nurses",
+    "stdin": [
+     "night shift nurses"
+    ],
+    "expectedStdout": "Who is it for? night shift nurses\nIdea: An app that lets two nurses swap a shift with two taps.\nProblem: Phones are not allowed on the ward, so nobody sees the request in time.\nBetter: Put the swap list on the screen in the staff room, where everybody looks at the start of a shift.\n"
+   },
+   {
+    "name": "students",
+    "stdin": [
+     "new students"
+    ],
+    "expectedStdout": "Who is it for? new students\nIdea: A live map that shows which study rooms are free.\nProblem: People leave without checking out, so the map is soon wrong.\nBetter: Use the light sensors in the rooms, so that nobody has to check out.\n"
+   }
+  ],
+  "requires": [
+   {
+    "pattern": "ask_ai\\s*\\(",
+    "message": "Call `ask_ai()` in your program: the answer has to come from the AI."
+   }
+  ],
+  "reflect": "Which of the three answers would you check with a real person from the group, and why?",
+  "solution": "from practice_ai import ask_ai\n\n# File: idea_lab.py\n# -----------------\n# Asks for an idea, looks for its weak point, then improves it.\n\n\ndef main():\n    group = input(\"Who is it for? \")\n    idea = ask_ai(\"Give me one app idea for \" + group)\n    print(\"Idea: \" + idea)\n    problem = ask_ai(\"What is the biggest problem of this idea? \" + idea)\n    print(\"Problem: \" + problem)\n    better = ask_ai(\"Improve this idea: \" + idea + \" It has this problem: \" + problem)\n    print(\"Better: \" + better)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+   "Keep every answer in a variable of its own: `idea`, `problem`, `better`.",
+   "Does the AI say that it does not know which idea you mean? Then join the idea to your prompt.",
+   "The third prompt needs both: `\"Improve this idea: \" + idea + \" It has this problem: \" + problem`"
   ]
  },
  "ai/ai-10.json": {

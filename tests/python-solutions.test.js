@@ -37,9 +37,14 @@ const PRELUDE = [
 
 // Run a program in real Python with these typed answers, and give back
 // what it printed.
-function runInPython(code, answers) {
+function runInPython(code, answers, calls) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "hub-"));
   const file = path.join(folder, "program.py");
+  // The answers the practice AI gave, one for each call. The prompt has to
+  // be the same too.
+  fs.writeFileSync(path.join(folder, "practice_ai.py"),
+    "import json\n_calls = json.loads(" + JSON.stringify(JSON.stringify(calls)) + ")\n" +
+    "def ask_ai(prompt):\n    call = _calls.pop(0)\n    assert prompt == call['prompt']\n    return call['reply']\n");
   // __name__ is "__main__" only in the file that Python is asked to run,
   // so the prelude and the program go into one file.
   fs.writeFileSync(file, PRELUDE + code);
@@ -78,8 +83,8 @@ for (const entry of entries) {
     assert.ok(task.solution, "the task has no solution yet");
     for (const one of task.tests) {
       const answers = one.stdin || [];
-      const inMiniPy = ConsoleCheck.run(task.solution, answers).output;
-      assert.equal(normalise(runInPython(task.solution, answers)), normalise(inMiniPy), "typing: " + answers.join(", "));
+      const inMiniPy = ConsoleCheck.run(task.solution, answers, task.ai);
+      assert.equal(normalise(runInPython(task.solution, answers, inMiniPy.calls)), normalise(inMiniPy.output), "typing: " + answers.join(", "));
     }
   });
 }

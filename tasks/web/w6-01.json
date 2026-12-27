@@ -10,7 +10,7 @@
     "paragraph",
     "title"
   ],
-  "brief": "A web page is text with tags around it. Tags tell the browser what each part is: a heading, a paragraph, a list.\n\nThe page on the right is about a student club, but its structure is wrong: it uses bold text instead of headings, and it has no title. Fix it. The checklist under the preview turns green as you go.\n\nEvery page needs exactly one h1 (the main heading). Use h2 for the sections under it.",
+  "brief": "A web page is text with tags around it. Tags tell the browser what each part is: a heading, a paragraph, a list.\n\nThe page in the preview is about a student club, but its structure is wrong: it uses bold text instead of headings, and it has no title. Fix it. The checklist under the code boxes turns green as you go.\n\nEvery page needs exactly one h1 (the main heading). Use h2 for the sections under it.",
   "vocabulary": [
     {
       "term": "element",
