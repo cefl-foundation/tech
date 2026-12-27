@@ -1,0 +1,45 @@
+{
+  "id": "predict-3",
+  "set": "predict",
+  "week": 4,
+  "type": "predict",
+  "title": "Round and round",
+  "brief": "Loops are where most predictions go wrong, usually by one. Do not guess: write down every turn of the loop.",
+  "vocabulary": [
+    {
+      "term": "iteration",
+      "gloss": "one turn of a loop"
+    },
+    {
+      "term": "range",
+      "gloss": "the numbers a for loop goes through; it stops before the last one"
+    },
+    {
+      "term": "off-by-one error",
+      "gloss": "a loop that runs one time too many or too few"
+    }
+  ],
+  "programs": [
+    {
+      "code": "for n in range(2, 5):\n    print(n)\n",
+      "why": "`range(2, 5)` starts at 2 and stops before it reaches 5."
+    },
+    {
+      "code": "total = 0\nfor n in range(4):\n    total = total + n\nprint(total)\n",
+      "why": "`range(4)` gives 0, 1, 2, 3, and those add up to 6. The print is after the loop, so it runs once."
+    },
+    {
+      "code": "signal = 5\nwhile signal > 0:\n    print(signal)\n    signal = signal - 2\nprint(\"No signal\")\n",
+      "why": "5, 3, 1. Then `signal` is -1, the condition is false and the loop ends. Nobody prints the -1."
+    },
+    {
+      "code": "for row in range(2):\n    for seat in range(3):\n        print(row, seat)\n",
+      "why": "The inner loop runs from start to end for every turn of the outer one: 2 times 3 is 6 lines."
+    }
+  ],
+  "hints": [
+    "Take a piece of paper. Write the name of each variable, and change its value every time the program does.",
+    "A new line of output starts after every `print()`. Count the prints that really run, then count your lines.",
+    "Is the `print()` indented? If it is inside the loop it runs every time. If not, it runs once."
+  ]
+}

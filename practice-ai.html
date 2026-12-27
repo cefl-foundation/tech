@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working with AI - Tech Practice Hub</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/task-list.css">
+  <link rel="stylesheet" href="css/task-rows.css">
+  <link rel="stylesheet" href="css/task-page.css">
+  <link rel="stylesheet" href="css/python.css">
+  <link rel="stylesheet" href="css/python-editor.css">
+  <link rel="stylesheet" href="css/quick-practice.css">
+  <link rel="stylesheet" href="css/web.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+  <div data-layout="header"></div>
+  <div data-layout="nav"></div>
+  <script src="js/dom.js"></script>
+  <script src="js/layout.js"></script>
+
+  <main id="main" tabindex="-1">
+    <section class="notice">
+      <div class="wrap">
+        <h1>Working with AI</h1>
+        <p>Loading the tasks…</p>
+        <noscript><p>This page needs JavaScript. Please switch it on in your browser.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="js/tasks.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/task-rows.js"></script>
+  <script src="js/task-page.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/extra/marking.js"></script>
+  <script src="js/python/minipy.js"></script>
+  <script src="js/python/editor-lock.js"></script>
+  <script src="js/python/editor.js"></script>
+  <script src="js/python/console-check.js"></script>
+  <script src="js/python/quick-practice.js"></script>
+  <script src="js/python/console-screen.js"></script>
+  <script src="js/ai/exhibits.js"></script>
+  <script src="js/extra/work.js"></script>
+  <script>
+    // What this page shows. js/shell.js draws it. Each strand names a set:
+    // the tasks of week 9 in tasks/index.json that carry the same word.
+    Shell.init({
+      page: "practice-ai.html",
+      title: "Working with AI",
+      eyebrow: "Week 9 · Check, ask, explain, be fair",
+      lede: "An AI writes quickly and sounds sure. These tasks train the part that it cannot do for you: deciding if the answer is any good.",
+      listScreen: TaskRows,
+      strands: [
+        {
+          set: "ai-check",
+          key: "check",
+          title: "Check the answer",
+          sub: "Sounding right is not being right",
+          text: "Test a program, look for an invented fact, and choose between two answers. No AI is connected to this page: its answers were written for these tasks, and some of them are wrong on purpose."
+        },
+        {
+          set: "ai-ask",
+          key: "ask",
+          title: "Ask well",
+          sub: "What you type matters",
+          text: "Say who you are and what you need, go in small steps, and keep private things private. No AI is connected to this page, so nothing you write here is sent anywhere."
+        },
+        {
+          set: "ai-code",
+          key: "code",
+          title: "Code and English",
+          sub: "In both directions",
+          text: "Explain a program in plain words, turn plain words into a program, and repair code that looks better than it is. If you can do all three, you can work with an AI and stay in charge."
+        },
+        {
+          set: "ai-fair",
+          key: "fair",
+          title: "Be fair",
+          sub: "Whose work is it?",
+          text: "Using an AI is not cheating, and it is not always allowed. Learn to see the difference, and to say openly what you did."
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

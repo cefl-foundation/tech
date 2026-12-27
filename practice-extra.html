@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extra practice - Tech Practice Hub</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/task-list.css">
+  <link rel="stylesheet" href="css/task-rows.css">
+  <link rel="stylesheet" href="css/task-page.css">
+  <link rel="stylesheet" href="css/python.css">
+  <link rel="stylesheet" href="css/python-editor.css">
+  <link rel="stylesheet" href="css/quick-practice.css">
+  <link rel="stylesheet" href="css/robot.css">
+  <link rel="stylesheet" href="css/browser-window.css">
+  <link rel="stylesheet" href="css/web.css">
+  <link rel="stylesheet" href="css/html-editor.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body>
+  <div data-layout="header"></div>
+  <div data-layout="nav"></div>
+  <script src="js/dom.js"></script>
+  <script src="js/layout.js"></script>
+
+  <main id="main" tabindex="-1">
+    <section class="notice">
+      <div class="wrap">
+        <h1>Extra practice</h1>
+        <p>Loading the tasks…</p>
+        <noscript><p>This page needs JavaScript. Please switch it on in your browser.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="js/tasks.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/task-rows.js"></script>
+  <script src="js/task-page.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/extra/save-file.js"></script>
+  <script src="js/extra/project-list.js"></script>
+  <script src="js/extra/marking.js"></script>
+  <script src="js/python/minipy.js"></script>
+  <script src="js/python/editor-lock.js"></script>
+  <script src="js/python/editor.js"></script>
+  <script src="js/python/console-check.js"></script>
+  <script src="js/python/quick-practice.js"></script>
+  <script src="js/python/console-screen.js"></script>
+  <script src="js/python/robot-world.js"></script>
+  <script src="js/python/robot-render.js"></script>
+  <script src="js/python/robot-screen.js"></script>
+  <script src="js/web/browser-window.js"></script>
+  <script src="js/web/contrast.js"></script>
+  <script src="js/web/checks.js"></script>
+  <script src="js/web/html-editor.js"></script>
+  <script src="js/extra/predict.js"></script>
+  <script src="js/extra/work.js"></script>
+  <script>
+    // What this page shows. js/shell.js draws it. Each strand names a set:
+    // the tasks under "extra" in tasks/index.json that carry the same word.
+    Shell.init({
+      page: "practice-extra.html",
+      title: "Extra practice",
+      eyebrow: "Any time · When you want more",
+      lede: "Six kinds of practice. Start with the one you like, in any order. The week beside each task says when you know enough for it.",
+      listScreen: TaskRows,
+      strands: [
+        {
+          set: "challenge",
+          key: "challenge",
+          title: "Challenge of the week",
+          sub: "Harder on purpose",
+          text: "One harder task for each week. You know every piece already. The hard part is putting the pieces together, so plan on paper before you type."
+        },
+        {
+          set: "fix",
+          key: "fix",
+          title: "Fix the bug",
+          sub: "Read, find, repair",
+          text: "Somebody else wrote this program and it does not work. Read it, find out why, and change as little as you can. People who work in tech spend much of their time doing exactly this."
+        },
+        {
+          set: "fix-page",
+          key: "fix-page",
+          title: "Fix the web page",
+          sub: "Look, compare, repair",
+          text: "Somebody else built this page and it looks wrong. Compare what you see with the HTML and the CSS, find each mistake, and repair the page without starting again."
+        },
+        {
+          set: "predict",
+          key: "predict",
+          title: "Predict the output",
+          sub: "Your head is the computer",
+          text: "Read each short program and say what it prints, before you run it. When your prediction is wrong, you have found something worth learning."
+        },
+        {
+          set: "project",
+          key: "project",
+          title: "Mini projects",
+          sub: "Make it yours",
+          text: "A project has a checklist and no single right answer. Choose your own subject, your own words and your own extras. When it is finished, download it and keep it."
+        },
+        {
+          set: "work",
+          key: "work",
+          title: "Tech at work",
+          sub: "A normal Tuesday",
+          text: "Small jobs from a working day in tech. Read a page, an email or an error, find what matters, and write a short clear message to a person. The companies are invented."
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

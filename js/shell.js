@@ -21,9 +21,11 @@ const Shell = (function () {
     return Boolean(saved) && saved.status === "passed";
   }
 
-    // The strand a task belongs to: the one with the same task type and,
-  // if the strand names a world, the same world.
+  // The strand a task belongs to. The extra practice and the AI tasks are sorted by their set.
+  // Every other task is sorted by its type and, if the strand names a world,
+  // its world. So an extra console task never shows up on the Python page.
   function strandFor(entry) {
+    if (entry.set) { return settings.strands.find((strand) => strand.set === entry.set); }
     return settings.strands.find((strand) => strand.type === entry.type && (!strand.world || strand.world === entry.world));
   }
 
@@ -107,6 +109,13 @@ const Shell = (function () {
     return new URLSearchParams(window.location.search).get("task");
   }
 
+  // The browser looks for "#fix" before the list has been drawn, and finds
+  // nothing. So go to that part of the list once it is there.
+  function showPlaceInAddress() {
+    const place = document.getElementById(window.location.hash.slice(1));
+    if (place) { place.scrollIntoView(); }
+  }
+
   // Shown when the tasks cannot be loaded.
   function errorPage(message) {
     main.innerHTML = `
@@ -114,7 +123,7 @@ const Shell = (function () {
         <div class="wrap">
           <h1>Could not load the tasks</h1>
           <p>${Dom.esc(message)}</p>
-          <p>If you opened this page from a folder on your computer, open it from a web server instead (python3 -m http.server 8000).</p>
+          <p>If you opened this page from a folder on your computer, check that the whole folder is there, with tasks/all-tasks.js in it.</p>
           <p><a class="button primary" href="${Dom.esc(settings.page)}">Try again</a> <a class="button" href="index.html">Back to the hub</a></p>
         </div>
       </section>`;
@@ -136,6 +145,7 @@ const Shell = (function () {
           // Flip cards, unless the page handed over another list screen.
           const screen = settings.listScreen || TaskList;
           screen.draw(main, settings, list);
+          showPlaceInAddress();
           return;
         }
         return Tasks.loadTask(list[at].id).then(function (task) {

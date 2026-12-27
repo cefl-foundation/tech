@@ -1,0 +1,53 @@
+{
+  "id": "fix-1",
+  "set": "fix",
+  "week": 3,
+  "type": "console",
+  "title": "The battery that never dies",
+  "brief": "A laptop tool says how long the battery will last. One per cent lasts 6 minutes, so 50% should give 300 minutes. The person who wrote it says it nearly works.\n\n```\nBattery %: 50\nYou have 300 minutes left.\n```\n\nThere are three bugs. Run the program, read the error message, repair that one thing, and run it again. Each repair shows you the next problem.",
+  "vocabulary": [
+    {
+      "term": "bug",
+      "gloss": "a mistake in a program"
+    },
+    {
+      "term": "error message",
+      "gloss": "what Python prints when it cannot go on: the kind of error, the line and the reason"
+    },
+    {
+      "term": "convert",
+      "gloss": "change a value from one type to another, as `int()` and `str()` do"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: battery.py\n----------------\nSay how many minutes of battery are left. 1% lasts 6 minutes.\n\"\"\"\n\n\ndef main():\n    battery = input(\"Battery %: \")\n    minutes = battery * 6\n    print(\"You have \" + minuts + \" minutes left.\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "half full",
+      "stdin": [
+        "50"
+      ],
+      "expectedStdout": "Battery %: 50\nYou have 300 minutes left.\n"
+    },
+    {
+      "name": "find a plug",
+      "stdin": [
+        "3"
+      ],
+      "expectedStdout": "Battery %: 3\nYou have 18 minutes left.\n"
+    },
+    {
+      "name": "full",
+      "stdin": [
+        "100"
+      ],
+      "expectedStdout": "Battery %: 100\nYou have 600 minutes left.\n"
+    }
+  ],
+  "hints": [
+    "The first error message is a NameError. Python tells you the line and even guesses the word you meant.",
+    "Now it runs, but 50% gives a very strange number. `input()` always gives back text, and text times 6 is the same text six times.",
+    "After you put `int()` round the input, `minutes` is a number. You cannot join a number to a string with `+` until you convert it: `str(minutes)`."
+  ],
+  "reflect": "Which of the three bugs gave no error message? Why is that kind more dangerous?",
+  "solution": "\"\"\"\nFile: battery.py\n----------------\nSay how many minutes of battery are left. 1% lasts 6 minutes.\n\"\"\"\n\n\ndef main():\n    battery = int(input(\"Battery %: \"))\n    minutes = battery * 6\n    print(\"You have \" + str(minutes) + \" minutes left.\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

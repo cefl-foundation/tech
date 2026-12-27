@@ -1,0 +1,70 @@
+{
+  "id": "ai-08",
+  "week": 9,
+  "set": "ai-code",
+  "type": "console",
+  "title": "English to code",
+  "brief": "An AI could write this program in two seconds. Write it yourself first: you can only check code that you could have written.\n\nThis is what the cinema sent you:\n\n\"A ticket costs 9 pounds. For people under 16 it costs 5 pounds. Everybody who has a student card pays 6 pounds, but children still pay 5. Please ask for the age, and only ask for the student card if the person is 16 or older.\"\n\nThe terminal must look like this:\n\n```\nAge: 19\nStudent card (yes/no): yes\nPrice: 6\n```",
+  "vocabulary": [
+    {
+      "term": "requirement",
+      "gloss": "one thing a program must do"
+    },
+    {
+      "term": "nested if",
+      "gloss": "an `if` inside another `if`"
+    },
+    {
+      "term": "boundary value",
+      "gloss": "a value right on the edge of a rule: here it is 16"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: cinema.py\n---------------\nWorks out the price of one cinema ticket.\n\"\"\"\n\n\ndef main():\n    # ask for the age first\n    pass\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "a child",
+      "stdin": [
+        "12"
+      ],
+      "expectedStdout": "Age: 12\nPrice: 5\n"
+    },
+    {
+      "name": "an adult with a card",
+      "stdin": [
+        "19",
+        "yes"
+      ],
+      "expectedStdout": "Age: 19\nStudent card (yes/no): yes\nPrice: 6\n"
+    },
+    {
+      "name": "an adult without a card",
+      "stdin": [
+        "40",
+        "no"
+      ],
+      "expectedStdout": "Age: 40\nStudent card (yes/no): no\nPrice: 9\n"
+    },
+    {
+      "name": "exactly 16",
+      "stdin": [
+        "16",
+        "no"
+      ],
+      "expectedStdout": "Age: 16\nStudent card (yes/no): no\nPrice: 9\n"
+    },
+    {
+      "name": "nearly 16",
+      "stdin": [
+        "15"
+      ],
+      "expectedStdout": "Age: 15\nPrice: 5\n"
+    }
+  ],
+  "reflect": "Which sentence from the cinema could be understood in two ways?",
+  "solution": "\"\"\"\nFile: cinema.py\n---------------\nWorks out the price of one cinema ticket.\n\"\"\"\n\n\ndef main():\n    age = int(input(\"Age: \"))\n    if age < 16:\n        price = 5\n    else:\n        card = input(\"Student card (yes/no): \")\n        if card == \"yes\":\n            price = 6\n        else:\n            price = 9\n    print(\"Price:\", price)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "Underline the three prices in the text. Then write next to each one who pays it.",
+    "Ask for the age first. Children are finished: price 5. Everything about the card belongs inside `else`.",
+    "\"Under 16\" does not include 16. So a person who is 16 is asked about the card."
+  ]
+}

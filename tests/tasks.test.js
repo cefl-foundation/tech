@@ -9,7 +9,7 @@ const path = require("node:path");
 // from any folder.
 const TASKS = path.join(__dirname, "..", "tasks");
 const index = JSON.parse(fs.readFileSync(path.join(TASKS, "index.json"), "utf8"));
-const entries = index.weeks.flatMap((week) => week.tasks);
+const entries = index.weeks.flatMap((week) => week.tasks).concat(index.extra);
 
 test("every task id appears only once", () => {
   const ids = entries.map((entry) => entry.id);

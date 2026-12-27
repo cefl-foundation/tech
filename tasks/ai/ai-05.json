@@ -1,0 +1,92 @@
+{
+  "id": "ai-05",
+  "week": 9,
+  "set": "ai-ask",
+  "type": "work",
+  "title": "Ask in steps",
+  "brief": "\"Write me a quiz program\" gives you 80 lines that you did not write and cannot repair. If you go in small steps, you understand every part.\n\nThe five prompts in the first question belong to one conversation, but they are mixed up. Move them into the best order with the buttons.",
+  "vocabulary": [
+    {
+      "term": "step",
+      "gloss": "one small part of a task that you can check before you go on"
+    },
+    {
+      "term": "requirements",
+      "gloss": "a list of what a program must do"
+    },
+    {
+      "term": "iteration",
+      "gloss": "doing something again and making it a little better each time"
+    }
+  ],
+  "questions": [
+    {
+      "kind": "order",
+      "q": "Put the five prompts in order, the first one at the top.",
+      "options": [
+        "Write only the first part: a function that asks one question and says if the answer is right.",
+        "It works now. Ask me three questions about the code, to check that I understand it.",
+        "I want to make a quiz in Python with five questions. What do you need to know from me before we start?",
+        "I ran the function. When I type `london` with a small letter, it says \"Wrong\". Explain why, and repair only that.",
+        "It is about capital cities, for beginners. List the parts the program needs. No code yet."
+      ],
+      "answer": [
+        2,
+        4,
+        0,
+        3,
+        1
+      ],
+      "why": "First the idea, then the plan, one part, a test, and at the end a check of what you learned.",
+      "look": "Ask of each prompt: what must have happened already, so that this sentence makes sense?"
+    },
+    {
+      "kind": "one",
+      "q": "Why does the second step say \"No code yet\"?",
+      "options": [
+        "Code costs more",
+        "A plan is quicker to read and to change than code",
+        "The AI cannot write code"
+      ],
+      "answer": 1,
+      "why": "A mistake in a plan is one line. The same mistake in code is an evening.",
+      "look": "What is easier to change: a list with five lines, or a finished program?"
+    },
+    {
+      "kind": "one",
+      "q": "Why \"repair only that\"?",
+      "options": [
+        "If everything changes, you no longer know what you have",
+        "The AI gets tired",
+        "Short prompts are polite"
+      ],
+      "answer": 0,
+      "why": "Change one thing, then test again. Programmers work like this without an AI too.",
+      "look": "Imagine that the AI rewrites the whole program. What do you have to do then?"
+    },
+    {
+      "kind": "one",
+      "q": "Who tested the function in this conversation?",
+      "options": [
+        "The AI",
+        "The student",
+        "Nobody"
+      ],
+      "answer": 1,
+      "why": "The student ran it and noticed the small letter. That is the most important step here.",
+      "look": "Read the prompt with `london` in it. Who did what?"
+    }
+  ],
+  "write": {
+    "heading": "Your steps",
+    "label": "You want a program that turns pounds into euros. Write the first three prompts you would send, one on each line.",
+    "minWords": 30,
+    "model": "I want a small Python program that turns pounds into euros. What do you need to know before we start?\nThe user types the pounds and the rate. List the steps the program needs. No code yet.\nWrite only the part that asks for the two numbers, and explain each line.",
+    "done": "You can cut a big task into small ones. Now compare your steps with the ones above."
+  },
+  "hints": [
+    "Which prompt can only come first, because nobody knows yet what the quiz is about?",
+    "One prompt says \"no code yet\". It must come before the prompt that asks for code.",
+    "You can only report a mistake after you have run something, and you can only say \"it works\" after the mistake is repaired."
+  ]
+}

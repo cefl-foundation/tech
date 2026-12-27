@@ -1,0 +1,103 @@
+{
+  "id": "work-5",
+  "set": "work",
+  "week": 7,
+  "type": "work",
+  "title": "Is it down?",
+  "brief": "You work on the help desk of a photo app. The app keeps its pictures at a company called Northcloud. At 14:35 a message arrives: \"I have tried to upload my photos three times!!! Have you lost everything??\"\n\nBefore you answer, look at Northcloud's status page. Find out what is slow, what is fine, and what they are doing about it.\n\nThen write the reply. A good one is calm, short and true. It does not promise anything you do not know.",
+  "vocabulary": [
+    {
+      "term": "incident",
+      "gloss": "a problem with a service, from the first alarm until it is repaired"
+    },
+    {
+      "term": "status page",
+      "gloss": "a page where a company says what is working and what is not"
+    },
+    {
+      "term": "uptime",
+      "gloss": "how much of the time a service works, in per cent"
+    }
+  ],
+  "exhibit": {
+    "kind": "page",
+    "title": "The status page of Northcloud",
+    "sample": "samples/work/status.html",
+    "url": "status.northcloud.example"
+  },
+  "questions": [
+    {
+      "kind": "one",
+      "q": "Which service has a problem now?",
+      "options": [
+        "Virtual servers",
+        "File storage",
+        "Databases",
+        "Sign-in"
+      ],
+      "answer": 1,
+      "why": "File storage is slow in London.",
+      "look": "It is in the yellow band."
+    },
+    {
+      "kind": "one",
+      "q": "Are the customer's old photos lost?",
+      "options": [
+        "Yes",
+        "No: uploads are slow, and downloads are fine",
+        "The page says nothing about it"
+      ],
+      "answer": 1,
+      "why": "Downloads work, so the old pictures are there. Uploads work too, but they take up to 40 seconds.",
+      "look": "Read the message from 14:05."
+    },
+    {
+      "kind": "type",
+      "q": "At what time did the first alarm go off?",
+      "accept": [
+        "13:58",
+        "1:58 pm",
+        "13.58",
+        "1358"
+      ],
+      "why": "13:58. They needed 34 minutes to find the cause.",
+      "look": "The list goes backwards: the newest message is at the top."
+    },
+    {
+      "kind": "one",
+      "q": "Look at the last 60 days. Which service was completely down for a day?",
+      "options": [
+        "Virtual servers",
+        "File storage",
+        "Dashboard",
+        "None of them"
+      ],
+      "answer": 1,
+      "why": "File storage has one short red bar. The orange ones only mean slow.",
+      "look": "The key under the bars says what \"down\" looks like. It is a very short bar."
+    },
+    {
+      "kind": "one",
+      "q": "What do you not know yet?",
+      "options": [
+        "Which city it is in",
+        "What the cause is",
+        "When it will be repaired",
+        "If sign-in works"
+      ],
+      "answer": 2,
+      "why": "The page gives no time. So your reply must not promise one.",
+      "look": "Try to find each answer on the page. One is not there."
+    }
+  ],
+  "write": {
+    "label": "Write the reply to the customer in three to five sentences.",
+    "minWords": 30,
+    "model": "Hello, I am sorry about the trouble. Your photos are safe: nothing is lost. The company that stores our pictures is slow today, so an upload can take up to 40 seconds. Please try once more and keep the app open until it finishes. They have found the cause and are working on it, and I will write to you again when it is back to normal."
+  },
+  "hints": [
+    "Read the yellow band first, then the three messages under it.",
+    "What does the customer fear most? Answer that in your first or second sentence.",
+    "Do not write \"it will be repaired in ten minutes\". Say what you know, and say that you will write again."
+  ]
+}

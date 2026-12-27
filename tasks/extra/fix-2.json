@@ -1,0 +1,67 @@
+{
+  "id": "fix-2",
+  "set": "fix",
+  "week": 4,
+  "type": "console",
+  "title": "Free delivery, or not",
+  "brief": "An online shop promises free delivery on orders of £50 or more. From £20 the delivery costs £2, and below that £4. Customers who spend £60 are writing angry emails: they still pay £2.\n\nThe program never crashes. It just gives wrong answers, and nobody noticed for a week. Find out why, and repair it. There are two mistakes: one about order, and one about the numbers right on the edge.",
+  "vocabulary": [
+    {
+      "term": "logic error",
+      "gloss": "the program runs, but the answer is wrong"
+    },
+    {
+      "term": "elif",
+      "gloss": "\"else, if\": it is only tested when everything above it was false"
+    },
+    {
+      "term": "boundary value",
+      "gloss": "a value right on the edge of a rule, such as exactly 50"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: delivery.py\n-----------------\nDelivery is free from 50, costs 2 from 20, and costs 4 below that.\n\"\"\"\n\n\ndef main():\n    order = int(input(\"Order in pounds: \"))\n    if order > 20:\n        cost = 2\n    elif order > 50:\n        cost = 0\n    else:\n        cost = 4\n    print(\"Delivery:\", cost)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "the angry customer",
+      "stdin": [
+        "60"
+      ],
+      "expectedStdout": "Order in pounds: 60\nDelivery: 0\n"
+    },
+    {
+      "name": "exactly 50",
+      "stdin": [
+        "50"
+      ],
+      "expectedStdout": "Order in pounds: 50\nDelivery: 0\n"
+    },
+    {
+      "name": "in the middle",
+      "stdin": [
+        "35"
+      ],
+      "expectedStdout": "Order in pounds: 35\nDelivery: 2\n"
+    },
+    {
+      "name": "exactly 20",
+      "stdin": [
+        "20"
+      ],
+      "expectedStdout": "Order in pounds: 20\nDelivery: 2\n"
+    },
+    {
+      "name": "a small order",
+      "stdin": [
+        "19"
+      ],
+      "expectedStdout": "Order in pounds: 19\nDelivery: 4\n"
+    }
+  ],
+  "hints": [
+    "Pretend you are Python and the order is 60. Read the first condition. Is it true? Then what happens to the `elif` below it?",
+    "Put the strictest rule first: test for 50 before you test for 20.",
+    "\"£50 or more\" includes 50. `>` leaves it out, `>=` lets it in."
+  ],
+  "reflect": "Which five values would you test if you had to be sure this program works?",
+  "solution": "\"\"\"\nFile: delivery.py\n-----------------\nDelivery is free from 50, costs 2 from 20, and costs 4 below that.\n\"\"\"\n\n\ndef main():\n    order = int(input(\"Order in pounds: \"))\n    if order >= 50:\n        cost = 0\n    elif order >= 20:\n        cost = 2\n    else:\n        cost = 4\n    print(\"Delivery:\", cost)\n\n\nif __name__ == '__main__':\n    main()\n"
+}

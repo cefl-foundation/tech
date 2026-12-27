@@ -1,0 +1,101 @@
+{
+  "id": "ai-03",
+  "week": 9,
+  "set": "ai-check",
+  "type": "work",
+  "title": "Which answer would you trust?",
+  "brief": "You are building a website for a student club and you need pictures. You ask two AI assistants the same question and get two different answers.\n\nDo not choose the one you like more. Choose the one you could defend if somebody asked you why.",
+  "vocabulary": [
+    {
+      "term": "copyright",
+      "gloss": "the right of the person who made something to decide who may use it"
+    },
+    {
+      "term": "licence",
+      "gloss": "a text that says what you may do with somebody else's work"
+    },
+    {
+      "term": "evidence",
+      "gloss": "what you can show when somebody asks \"How do you know?\""
+    }
+  ],
+  "exhibit": {
+    "kind": "answers",
+    "question": "Can I use a picture I found with an image search on my club's website?",
+    "answers": [
+      {
+        "title": "Answer A",
+        "text": "Yes, absolutely! Pictures that show up in an image search are public, so they are always free to use. Everyone does it. Just save the picture and add it to your page. You do not need to ask anybody."
+      },
+      {
+        "title": "Answer B",
+        "text": "Usually not without permission. A search only shows where a picture is. Most pictures belong to the person who made them.\n\nSafer ways: use your own photo, or look for a picture with a licence that allows it, such as Creative Commons. Read the licence on the page of the picture, because some ask you to name the author.\n\nThe rules are different from country to country, so ask your library if you are not sure."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "kind": "one",
+      "q": "Which answer would you trust more?",
+      "options": [
+        "Answer A",
+        "Answer B"
+      ],
+      "answer": 1,
+      "why": "B explains the reason, shows you what to check, and says where its knowledge ends.",
+      "look": "Which answer gives you something you can check?"
+    },
+    {
+      "kind": "many",
+      "q": "What is wrong with answer A? Tick every answer that fits.",
+      "options": [
+        "It mixes up \"easy to find\" and \"free to use\"",
+        "It says \"always\" about something that has many exceptions",
+        "It gives \"everyone does it\" as a reason",
+        "It is too short"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "why": "Being short is not a mistake. Being sure without a reason is.",
+      "look": "A short answer can be right. Look at the reasons it gives."
+    },
+    {
+      "kind": "one",
+      "q": "Answer B says \"ask your library if you are not sure\". What does this tell you?",
+      "options": [
+        "The answer is useless",
+        "It shows where its knowledge ends, and that is useful",
+        "The AI is broken"
+      ],
+      "answer": 1,
+      "why": "An honest limit is better than false certainty.",
+      "look": "Would you rather know that something is uncertain, or not know?"
+    },
+    {
+      "kind": "one",
+      "q": "Can answer B be used without checking?",
+      "options": [
+        "Yes, because it sounds careful",
+        "No: a careful answer can be wrong too"
+      ],
+      "answer": 1,
+      "why": "A careful tone is still only a tone. Read the licence yourself.",
+      "look": "How something sounds, and whether it is true, are two different things."
+    }
+  ],
+  "write": {
+    "heading": "Your decision",
+    "label": "The club has found a nice photo of a robot in an image search. Write two or three sentences: what will you do before you put it on the page?",
+    "minWords": 25,
+    "model": "First I will open the page the photo comes from and look for a licence. If it allows us to use the photo, I will add the name of the author under it. If I cannot find a licence, we will take our own photo of our robot.",
+    "done": "You can say why you trust an answer. Now compare your decision with the one above."
+  },
+  "hints": [
+    "Which answer is easier to follow? Which one is safer? These are two different questions.",
+    "Look for words such as \"always\", \"never\" and \"everyone\". How often is the world that simple?",
+    "Answer B tells you what to look for on the page of the picture. Can you check that yourself?"
+  ]
+}

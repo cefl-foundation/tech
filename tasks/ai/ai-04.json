@@ -1,0 +1,113 @@
+{
+  "id": "ai-04",
+  "week": 9,
+  "set": "ai-ask",
+  "type": "work",
+  "title": "A better prompt",
+  "brief": "Mina has a test on Friday and does not understand loops. Above you see four versions of the same question, each with the answer it got. Press them one after another and compare.\n\nWatch the answers, not only the questions: what changed, and which words made it change?",
+  "vocabulary": [
+    {
+      "term": "prompt",
+      "gloss": "the text you send to an AI"
+    },
+    {
+      "term": "context",
+      "gloss": "what the AI cannot know unless you tell it: who you are, what you know already"
+    },
+    {
+      "term": "format",
+      "gloss": "the shape of the answer: its length, a list, an example"
+    }
+  ],
+  "exhibit": {
+    "kind": "prompts",
+    "title": "Four prompts, four answers",
+    "tries": [
+      {
+        "prompt": "explain loops",
+        "answer": "In computer programming, a loop is a control flow construct that permits a block of statements to be executed repeatedly, depending on a Boolean condition or over the elements of an iterable. Common varieties include count-controlled, condition-controlled and collection-controlled loops, as well as infinite loops, which are widely used in event-driven systems."
+      },
+      {
+        "prompt": "explain loops PLEASE it is very urgent!!!",
+        "answer": "No problem, I am happy to help! In programming, a loop is a control flow construct that repeats a block of statements while a condition holds, or once for each element of an iterable. There are several varieties, including count-controlled and condition-controlled loops."
+      },
+      {
+        "prompt": "Explain loops in Python to a beginner.",
+        "answer": "A loop repeats code so that you do not have to write it many times. Python has two kinds. A for loop repeats a number of times that you know. A while loop repeats as long as something is true. You can also put one loop inside another, stop a loop early with break, or skip one round with continue."
+      },
+      {
+        "prompt": "I am a beginner in Python. I know variables and if, but not loops. Explain the for loop in three short sentences. Then show one example with at most four lines. At the end, ask me one question to check that I understood.",
+        "answer": "A for loop repeats the same lines of code. You say how many times with range(). Python counts for you, starting at 0.",
+        "code": "for i in range(3):\n    print(\"Hello\", i)\n",
+        "after": "Your turn: what does the last line of the output say?"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "kind": "one",
+      "q": "What was wrong with the answer to prompt 1?",
+      "options": [
+        "It is false",
+        "It is written for somebody who already knows programming",
+        "It is too friendly"
+      ],
+      "answer": 1,
+      "why": "The AI did not know who was asking, so it wrote like a textbook.",
+      "look": "Read it as if you were Mina. Which words would she have to look up?"
+    },
+    {
+      "kind": "one",
+      "q": "Did \"PLEASE it is very urgent!!!\" help?",
+      "options": [
+        "Yes, the answer is much easier",
+        "No, it gave the AI no new information",
+        "Yes, the answer is shorter, so it is better"
+      ],
+      "answer": 1,
+      "why": "Feelings are not context. Say what you know and what you need.",
+      "look": "Compare the hard words in answers 1 and 2."
+    },
+    {
+      "kind": "many",
+      "q": "What does prompt 4 have that prompt 3 does not? Tick every answer that fits.",
+      "options": [
+        "What Mina knows already",
+        "How long the answer should be",
+        "A question at the end to check her",
+        "The word \"beginner\""
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "why": "\"Beginner\" is in both. The other three are new.",
+      "look": "One of the four is in both prompts."
+    },
+    {
+      "kind": "one",
+      "q": "Why is the question at the end useful?",
+      "options": [
+        "It makes the answer longer",
+        "Mina has to think, and finds out if she really understood",
+        "The AI learns something about her"
+      ],
+      "answer": 1,
+      "why": "Reading feels like learning. Answering shows whether it worked.",
+      "look": "What does Mina have to do when she gets a question?"
+    }
+  ],
+  "write": {
+    "heading": "Your prompt",
+    "label": "Now you: write a prompt about functions with return. Say who you are, what you know already, what you need and what the answer should look like.",
+    "minWords": 25,
+    "model": "I am a beginner in Python. I know variables, if and loops. Explain what return does in a function, in three short sentences. Show one example with at most five lines. Then give me a small exercise and wait for my answer before you show the solution.",
+    "done": "You know what makes a prompt work. Now compare yours with the one above: which of the four parts did you use?"
+  },
+  "hints": [
+    "Go through the four prompts in order. After each one ask: could Mina use this answer on Friday?",
+    "Compare prompts 1 and 2. Did the extra words tell the AI anything new?",
+    "Prompt 4 says four things: who she is, what she needs, how long, and what comes at the end. Use the same four in yours."
+  ]
+}

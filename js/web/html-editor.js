@@ -78,10 +78,13 @@
     // ---------- the preview, across the page ----------
     const reset = make("button", null, "Reset to starter code");
     reset.type = "button";
+    const tools = [reset];
+    // A mini project can be kept: one HTML file with the CSS inside it.
+    if (task.download) { tools.unshift(SaveFile.button("Download my page", task.download, "text/html", wholePage)); }
     const win = BrowserWindow.withPage({
       url: "localhost:8000/index.html",
       secure: false,
-      tools: [reset],
+      tools: tools,
       frameTitle: "Preview of your page",
       untitled: "index.html",
       className: "preview"
@@ -94,13 +97,15 @@
 
     // ---------- what happens ----------
 
-    // Put the CSS into the HTML, just before </head>, and show the page.
-    function showPage() {
+    // The student's page with the CSS put into the HTML, just before </head>.
+    function wholePage() {
       const style = "<style>\n" + css.code.value + "\n</style>\n";
       const page = html.code.value;
       const at = page.search(/<\/head>/i);
-      win.frame.srcdoc = at === -1 ? style + page : page.slice(0, at) + style + page.slice(at);
+      return at === -1 ? style + page : page.slice(0, at) + style + page.slice(at);
     }
+
+    function showPage() { win.frame.srcdoc = wholePage(); }
 
     // Draw the page again only when typing stops for a moment.
     let timer = null;

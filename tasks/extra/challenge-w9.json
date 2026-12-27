@@ -1,0 +1,79 @@
+{
+  "id": "challenge-w9",
+  "set": "challenge",
+  "week": 9,
+  "type": "console",
+  "title": "Mark the AI",
+  "brief": "Before a team trusts an AI, somebody asks it questions they already know the answers to, and marks what it says. Write the program that keeps the score.\n\nAsk how many answers there are to check. For each one, ask if it was true. Anything except `y` counts as not true. Then print the accuracy as a whole percentage, and one line of advice.\n\n```\nHow many answers? 4\nAnswer 1 true (y/n)? y\nAnswer 2 true (y/n)? y\nAnswer 3 true (y/n)? n\nAnswer 4 true (y/n)? y\nAccuracy: 75%\nCheck every answer before you use it.\n```\n\nAt 90% or more, the advice is `Good, but still check what matters.` Below 90% it is the line in the example. The number of answers is always 1 or more.",
+  "vocabulary": [
+    {
+      "term": "accuracy",
+      "gloss": "how many answers out of a hundred were right"
+    },
+    {
+      "term": "evaluation",
+      "gloss": "testing an AI with questions whose answers you already know"
+    },
+    {
+      "term": "percentage",
+      "gloss": "a part of a whole, counted out of 100"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: mark_the_ai.py\n--------------------\nCheck the answers of an AI by hand and work out its accuracy.\n\"\"\"\n\n\ndef main():\n    total = int(input(\"How many answers? \"))\n    # ask about each answer, count the true ones\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "three out of four",
+      "stdin": [
+        "4",
+        "y",
+        "y",
+        "n",
+        "y"
+      ],
+      "expectedStdout": "How many answers? 4\nAnswer 1 true (y/n)? y\nAnswer 2 true (y/n)? y\nAnswer 3 true (y/n)? n\nAnswer 4 true (y/n)? y\nAccuracy: 75%\nCheck every answer before you use it.\n"
+    },
+    {
+      "name": "a perfect score",
+      "stdin": [
+        "2",
+        "y",
+        "y"
+      ],
+      "expectedStdout": "How many answers? 2\nAnswer 1 true (y/n)? y\nAnswer 2 true (y/n)? y\nAccuracy: 100%\nGood, but still check what matters.\n"
+    },
+    {
+      "name": "one out of three",
+      "stdin": [
+        "3",
+        "y",
+        "n",
+        "maybe"
+      ],
+      "expectedStdout": "How many answers? 3\nAnswer 1 true (y/n)? y\nAnswer 2 true (y/n)? n\nAnswer 3 true (y/n)? maybe\nAccuracy: 33%\nCheck every answer before you use it.\n"
+    },
+    {
+      "name": "exactly 90",
+      "stdin": [
+        "10",
+        "y",
+        "y",
+        "y",
+        "y",
+        "y",
+        "y",
+        "y",
+        "y",
+        "y",
+        "n"
+      ],
+      "expectedStdout": "How many answers? 10\nAnswer 1 true (y/n)? y\nAnswer 2 true (y/n)? y\nAnswer 3 true (y/n)? y\nAnswer 4 true (y/n)? y\nAnswer 5 true (y/n)? y\nAnswer 6 true (y/n)? y\nAnswer 7 true (y/n)? y\nAnswer 8 true (y/n)? y\nAnswer 9 true (y/n)? y\nAnswer 10 true (y/n)? n\nAccuracy: 90%\nGood, but still check what matters.\n"
+    }
+  ],
+  "hints": [
+    "Use a for loop that runs `total` times, and a counter that starts at 0. `range(total)` begins at 0, but the first answer is number 1.",
+    "The question is built from three pieces: `input(\"Answer \" + str(i + 1) + \" true (y/n)? \")`. The number has to become a string first.",
+    "For a whole percentage, multiply first and then divide with `//`: `right * 100 // total`. To print the `%` sign without a space before it, join strings: `str(accuracy) + \"%\"`."
+  ],
+  "reflect": "An AI scores 90%. For which jobs is that good enough, and for which is it not?",
+  "solution": "\"\"\"\nFile: mark_the_ai.py\n--------------------\nCheck the answers of an AI by hand and work out its accuracy.\n\"\"\"\n\n\ndef main():\n    total = int(input(\"How many answers? \"))\n    right = 0\n    for i in range(total):\n        answer = input(\"Answer \" + str(i + 1) + \" true (y/n)? \")\n        if answer == \"y\":\n            right = right + 1\n    accuracy = right * 100 // total\n    print(\"Accuracy: \" + str(accuracy) + \"%\")\n    if accuracy >= 90:\n        print(\"Good, but still check what matters.\")\n    else:\n        print(\"Check every answer before you use it.\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

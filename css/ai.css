@@ -1,0 +1,122 @@
+/* Working with AI: the chats, the prompts and the lists to put in order. */
+
+.ai-chat { margin-bottom: 8px; }
+
+.ai-turn {
+  max-width: 760px;
+  margin-bottom: 14px;
+  padding: 14px 18px 16px;
+  border: 2px solid var(--black);
+}
+
+/* What the student wrote is grey and starts further in. */
+.ai-turn.you {
+  margin-left: 48px;
+  border-color: var(--paper);
+  background: var(--paper);
+}
+
+.ai-turn > p { margin: 0 0 10px; }
+.ai-turn > :last-child { margin-bottom: 0; }
+
+.ai-turn .ai-who {
+  margin-bottom: 4px;
+  color: var(--grey);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ai-title { margin-bottom: 10px; font-size: 26px; }
+
+.ai-program { max-width: 760px; margin-bottom: 14px; }
+.ai-program .button { margin-top: 12px; }
+.ai-program .py-terminal-screen { min-height: 0; }
+
+/* ---------- two answers side by side ---------- */
+.ai-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ---------- prompts to compare ---------- */
+.ai-prompts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ai-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-top: 6px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-prompt:hover { border-color: var(--black); }
+
+.ai-prompt[aria-pressed="true"] {
+  border-color: var(--black);
+  border-top-color: var(--red);
+}
+
+/* ---------- a list to put in order ---------- */
+.order-question { margin: 0 0 10px; }
+
+.order-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: place;
+}
+
+.order-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  counter-increment: place;
+}
+
+.order-list li::before {
+  content: counter(place);
+  color: var(--red);
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.order-moves { display: flex; gap: 6px; }
+
+.order-moves button {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.order-moves button:disabled {
+  border-color: var(--line);
+  color: var(--line);
+  cursor: default;
+}
+
+@media (max-width: 800px) {
+  .ai-pair { grid-template-columns: 1fr; gap: 0; }
+  .ai-prompts { grid-template-columns: 1fr; }
+  .ai-turn.you { margin-left: 20px; }
+}

@@ -279,7 +279,8 @@
     showWorld();
     nameSpeed();
     fitStage();
-    QuickPractice.add(task, area);
+    // The two vocabulary questions belong to the weekly tasks only.
+    if (!task.set) { QuickPractice.add(task, area); }
   }
 
   // Tell the shell: when a robot task opens, call draw(task, area).

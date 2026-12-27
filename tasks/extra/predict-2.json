@@ -1,0 +1,45 @@
+{
+  "id": "predict-2",
+  "set": "predict",
+  "week": 4,
+  "type": "predict",
+  "title": "Which way does it go?",
+  "brief": "Each program makes a decision. Only some of its lines will run. Your job is to find out which ones.",
+  "vocabulary": [
+    {
+      "term": "condition",
+      "gloss": "a question that is `True` or `False`"
+    },
+    {
+      "term": "branch",
+      "gloss": "one of the paths that an if-statement can take"
+    },
+    {
+      "term": "boundary value",
+      "gloss": "a value right on the edge of a rule"
+    }
+  ],
+  "programs": [
+    {
+      "code": "battery = 20\nif battery < 20:\n    print(\"Low\")\nelse:\n    print(\"Fine\")\nprint(\"Checked\")\n",
+      "why": "20 is not less than 20, so the `else` branch runs. The last line is outside the decision, so it always runs."
+    },
+    {
+      "code": "followers = 1200\nif followers > 100:\n    print(\"Growing\")\nelif followers > 1000:\n    print(\"Popular\")\n",
+      "why": "The first true condition wins, and Python never looks at the rest. This program can never print `Popular`."
+    },
+    {
+      "code": "followers = 1200\nif followers > 100:\n    print(\"Growing\")\nif followers > 1000:\n    print(\"Popular\")\n",
+      "why": "Two separate `if`s are two separate questions. Both are asked, and both are true."
+    },
+    {
+      "code": "online = True\nmuted = False\nif online and not muted:\n    print(\"Ping!\")\nif muted or not online:\n    print(\"Later\")\nprint(\"Done\")\n",
+      "why": "`not muted` is true, so the first condition is true. In the second, both sides of `or` are false."
+    }
+  ],
+  "hints": [
+    "Take a piece of paper. Write the name of each variable, and change its value every time the program does.",
+    "A new line of output starts after every `print()`. Count the prints that really run, then count your lines.",
+    "With `elif`, only one branch can run. With a second `if`, both can."
+  ]
+}

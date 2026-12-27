@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopper API docs</title>
+<style>
+@font-face{font-family:"Onest";font-weight:400;src:url("fonts/onest-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:500;src:url("fonts/onest-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:600;src:url("fonts/onest-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:700;src:url("fonts/onest-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-weight:800;src:url("fonts/onest-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,h4,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}svg,img{display:block}a{color:inherit}button,input,select{font:inherit;color:inherit}
+body{font:16px/1.6 Onest,sans-serif;color:#1e1433;background:#fff}h1,h2,h3{line-height:1.1;letter-spacing:-.025em;font-weight:700}code,pre{font:15px/1.7 'JetBrains Mono',monospace}
+header{display:flex;align-items:center;gap:28px;padding:16px 32px;background:#1e1433;color:#fff}header b{font-size:20px;font-weight:800}header form{margin:0 auto 0 116px;display:flex;align-items:center;gap:10px;background:#35274f;border-radius:9px;padding:4px 14px;width:420px}header input{background:none;border:0;flex:1;height:36px}header input::placeholder{color:#d2c7e8}header a{text-decoration:none;font-weight:500}header .k{background:#ffb8f0;color:#1e1433;border-radius:9px;padding:9px 16px;font-weight:600}
+.g{display:grid;grid-template-columns:250px 1fr 560px}aside{padding:32px;border-right:1px solid #ddd6ea}aside h3{font-size:15px;margin:24px 0 8px}aside h3:first-child{margin-top:0}aside a{display:block;text-decoration:none;padding:6px 12px;margin-left:-12px;border-radius:8px}aside .on{background:#efe6ff;font-weight:600}
+main{padding:44px 52px}main h1{font-size:50px;margin-bottom:16px}main .l{font-size:19px;margin-bottom:28px}.ep{display:flex;gap:12px;align-items:center;border:1.5px solid #1e1433;border-radius:11px;padding:12px 14px;margin-bottom:38px}.ep b{background:#6e2cf2;color:#fff;border-radius:6px;padding:3px 10px;font-size:15px}main h2{font-size:27px;margin:0 0 8px}dl{margin:0 0 38px}dl div{border-top:1px solid #ddd6ea;padding:15px 0;display:grid;grid-template-columns:150px 1fr;gap:16px}dt code{font-weight:500}dt span{display:block;color:#5e5078;font-size:14px}dd{margin:0}
+.co{background:#1e1433;color:#efe6ff;padding:40px 36px}.tabs{display:flex;gap:6px;margin-bottom:0}.tabs button{background:none;border:0;padding:10px 16px;border-radius:9px 9px 0 0;font-weight:500}.tabs .on{background:#2b1e47;color:#fff}pre{margin:0;background:#2b1e47;border-radius:0 12px 12px 12px;padding:22px 24px;overflow:hidden}.co h3{font-size:17px;margin:34px 0 12px;display:flex;justify-content:space-between}.co h3 span{color:#9df0c0;font-weight:500}.r pre{border-radius:12px}.p{color:#ffb8f0}.y{color:#ffe08a}.g2{color:#9df0c0}.cy{color:#9fd4ff}.try{margin-top:34px;background:#ffb8f0;color:#1e1433;border-radius:14px;padding:24px 26px}.try h3{margin:0 0 8px;font-size:22px}.try button{margin-top:14px;border:0;border-radius:9px;background:#1e1433;color:#fff;padding:12px 20px;font-weight:600}
+.flow{background:#efe6ff;border-radius:14px;margin:0 0 38px}
+@media (max-width:1300px){.g{grid-template-columns:180px 1fr 400px}aside{padding:28px 22px}main{padding:36px 32px}main h1{font-size:40px}.co{padding:32px 24px}pre{padding:18px;font-size:13px;overflow:auto}.flow{width:100%;height:auto}header form{margin-left:0;width:300px}dl div{grid-template-columns:130px 1fr}}
+@media (max-width:900px){.g{grid-template-columns:1fr}aside{display:none}main{padding:28px 20px}.ep{flex-wrap:wrap}.ep code{font-size:13px;overflow-wrap:anywhere}header{flex-wrap:wrap;gap:12px 18px;padding:16px 20px}header form{order:9;width:100%;margin:0}}
+@media (max-width:480px){dl div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header><b>Hopper</b><form onsubmit="return false"><svg width="17" height="17" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6" fill="none" stroke="#d2c7e8" stroke-width="2.4"></circle><path d="M13 13l6 6" stroke="#d2c7e8" stroke-width="2.4"></path></svg><input aria-label="Search the docs" placeholder="Search the docs"></form><a href="#top">Guides</a><a href="#top">API reference</a><a href="#top">Changelog</a><a class="k" href="#top">Get an API key</a></header>
+<div class="g"><aside><h3>Start here</h3><a href="#top">Quickstart</a><a href="#top">Your API key</a><a href="#top">Errors</a><a href="#top">Rate limits</a><h3>Parcels</h3><a class="on" href="#top">Create a parcel</a><a href="#top">Get a parcel</a><a href="#top">List parcels</a><a href="#top">Cancel a parcel</a><h3>Tracking</h3><a href="#top">Get events</a><a href="#top">Webhooks</a><h3>Libraries</h3><a href="#top">Python</a><a href="#top">JavaScript</a><a href="#top">Go</a></aside>
+<main><h1>Create a parcel</h1><p class="l">Send us an address and a size. We reply with a price, a label and a tracking number.</p><div class="ep"><b>POST</b><code>https://api.hopper.example/v1/parcels</code></div>
+<svg class="flow" viewBox="0 0 526 210" width="526" height="210"><g font-family="Onest" font-weight="600" font-size="16" fill="#1e1433" text-anchor="middle"><rect x="26" y="50" width="104" height="80" rx="10" fill="#1e1433"></rect><rect x="36" y="60" width="84" height="56" rx="4" fill="#9fd4ff"></rect><path d="M14 134h128v8H14z" fill="#6e2cf2"></path><text x="78" y="172">Your app</text><path d="M160 76h66" stroke="#6e2cf2" stroke-width="4"></path><path d="M224 66l14 10-14 10z" fill="#6e2cf2"></path><path d="M238 112h-66" stroke="#1e1433" stroke-width="4"></path><path d="M174 102l-14 10 14 10z" fill="#1e1433"></path><text x="198" y="60" font-size="14">address</text><text x="198" y="140" font-size="14">label</text><g><rect x="252" y="42" width="84" height="30" rx="6" fill="#6e2cf2"></rect><rect x="252" y="76" width="84" height="30" rx="6" fill="#6e2cf2"></rect><rect x="252" y="110" width="84" height="30" rx="6" fill="#6e2cf2"></rect><circle cx="268" cy="57" r="5" fill="#9df0c0"></circle><circle cx="268" cy="91" r="5" fill="#9df0c0"></circle><circle cx="268" cy="125" r="5" fill="#9df0c0"></circle><path d="M286 57h36M286 91h36M286 125h36" stroke="#fff" stroke-width="4" opacity=".6"></path></g><text x="294" y="172">Hopper</text><path d="M350 92h50" stroke="#6e2cf2" stroke-width="4"></path><path d="M398 82l14 10-14 10z" fill="#6e2cf2"></path><path d="M424 64l40-18 40 18v52l-40 20-40-20z" fill="#ffb347"></path><path d="M464 82l40-18v52l-40 20z" fill="#d98818"></path><path d="M424 64l40 18 40-18-40-18z" fill="#ffd08a"></path><text x="464" y="172">Courier</text></g></svg>
+<h2>What you send</h2><dl><div><dt><code>to</code><span>object, required</span></dt><dd>The full address. A postcode alone is not enough.</dd></div><div><dt><code>weight_g</code><span>number, required</span></dt><dd>Weight in grams, from 1 to 30,000.</dd></div><div><dt><code>service</code><span>text, optional</span></dt><dd><code>standard</code> or <code>next_day</code>. If you leave it out we use standard.</dd></div><div><dt><code>reference</code><span>text, optional</span></dt><dd>Your own order number, up to 40 characters. We print it on the label.</dd></div></dl>
+<h2>When it goes wrong</h2><dl><div><dt><code>400</code></dt><dd>Something is missing. The reply names the field.</dd></div><div><dt><code>401</code></dt><dd>The API key is wrong, or it is not there.</dd></div><div><dt><code>429</code></dt><dd>Too many requests. Wait for the seconds in <code>Retry-After</code>.</dd></div></dl></main>
+<section class="co"><div class="tabs"><button class="on">Python</button><button>JavaScript</button><button>curl</button></div><pre><span class="p">import</span> hopper
+
+client = hopper.<span class="cy">Client</span>(<span class="y">"YOUR_API_KEY"</span>)
+
+parcel = client.parcels.<span class="cy">create</span>(
+    to={
+        <span class="y">"name"</span>: <span class="y">"Priya Shah"</span>,
+        <span class="y">"line1"</span>: <span class="y">"14 Example Street"</span>,
+        <span class="y">"city"</span>: <span class="y">"Luton"</span>,
+    },
+    weight_g=<span class="g2">850</span>,
+    service=<span class="y">"next_day"</span>,
+)
+
+<span class="cy">print</span>(parcel.price)</pre><div class="r"><h3>Response<span>201 Created</span></h3><pre>{
+  <span class="y">"id"</span>: <span class="y">"prc_7Hq2"</span>,
+  <span class="y">"status"</span>: <span class="y">"ready"</span>,
+  <span class="y">"price"</span>: <span class="g2">4.85</span>,
+  <span class="y">"currency"</span>: <span class="y">"GBP"</span>,
+  <span class="y">"label_url"</span>: <span class="y">"https://..."</span>,
+  <span class="y">"tracking"</span>: <span class="y">"HP 4471 0925"</span>
+}</pre></div><div class="try"><h3>Try it without paying</h3><p>Test keys make real replies and pretend parcels.</p><button>Run this request</button></div></section></div>
+</body>
+</html>

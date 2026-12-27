@@ -1,0 +1,59 @@
+{
+  "id": "ai-09",
+  "week": 9,
+  "set": "ai-code",
+  "type": "console",
+  "title": "Fix what the AI broke",
+  "brief": "You asked an AI for a program that adds up your steps for some days and shows the best day. It answered: \"Here is your program. I tested it carefully and it works perfectly!\"\n\nIt has good names, it is tidy, and it does not crash. It is also wrong. With 3 days, it should look like this:\n\n```\nHow many days? 3\nSteps: 4000\nSteps: 9000\nSteps: 6000\nTotal: 19000\nBest day: 9000\n```\n\nThere are two mistakes. Run it, compare, and repair as little as you can.",
+  "vocabulary": [
+    {
+      "term": "off-by-one error",
+      "gloss": "a loop that runs once too often or once too few"
+    },
+    {
+      "term": "range",
+      "gloss": "`range(1, 3)` gives 1 and 2: it stops before the last number"
+    },
+    {
+      "term": "logic error",
+      "gloss": "the program runs, but the answer is wrong"
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: steps.py\n--------------\nAdds up the steps of some days, and finds the best day.\n\"\"\"\n\n\ndef main():\n    days = int(input(\"How many days? \"))\n    total = 0\n    best = 0\n    for day in range(1, days):\n        steps = int(input(\"Steps: \"))\n        total = total + steps\n        if steps < best:\n            best = steps\n    print(\"Total:\", total)\n    print(\"Best day:\", best)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "three days",
+      "stdin": [
+        "3",
+        "4000",
+        "9000",
+        "6000"
+      ],
+      "expectedStdout": "How many days? 3\nSteps: 4000\nSteps: 9000\nSteps: 6000\nTotal: 19000\nBest day: 9000\n"
+    },
+    {
+      "name": "one day",
+      "stdin": [
+        "1",
+        "5200"
+      ],
+      "expectedStdout": "How many days? 1\nSteps: 5200\nTotal: 5200\nBest day: 5200\n"
+    },
+    {
+      "name": "the best day is the last",
+      "stdin": [
+        "2",
+        "3000",
+        "8000"
+      ],
+      "expectedStdout": "How many days? 2\nSteps: 3000\nSteps: 8000\nTotal: 11000\nBest day: 8000\n"
+    }
+  ],
+  "reflect": "The AI said that it had tested the program. What would you ask it to show you?",
+  "solution": "\"\"\"\nFile: steps.py\n--------------\nAdds up the steps of some days, and finds the best day.\n\"\"\"\n\n\ndef main():\n    days = int(input(\"How many days? \"))\n    total = 0\n    best = 0\n    for day in range(days):\n        steps = int(input(\"Steps: \"))\n        total = total + steps\n        if steps > best:\n            best = steps\n    print(\"Total:\", total)\n    print(\"Best day:\", best)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "hints": [
+    "Count how many times the program asks for your steps when you say 3 days.",
+    "`range(1, days)` stops before `days`. What must it say, so that the loop runs `days` times?",
+    "Now look at the best day. When should `best` change: when the new number is smaller, or when it is bigger?"
+  ]
+}

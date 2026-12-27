@@ -1,0 +1,62 @@
+{
+  "id": "fix-4",
+  "set": "fix",
+  "week": 4,
+  "type": "console",
+  "title": "None photos left",
+  "brief": "A phone tool says how many photos still fit. A photo takes 4 MB. With 128 MB of space and 100 MB used, 28 MB are free, so 7 photos fit.\n\n```\nTotal MB: 128\nUsed MB: 100\nPhotos that fit: 7\n```\n\nThe program says that `None` photos fit. `main()` is right, so leave it as it is. The two bugs are in the function below it.",
+  "vocabulary": [
+    {
+      "term": "return",
+      "gloss": "sends a value back to the line that called the function"
+    },
+    {
+      "term": "parameter",
+      "gloss": "a name in the brackets of a function that holds the value it was given"
+    },
+    {
+      "term": "None",
+      "gloss": "Python's word for \"no value\""
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: photo_space.py\n--------------------\nSay how many photos still fit on a phone. One photo is 4 MB.\n\"\"\"\n\n\ndef main():\n    total = int(input(\"Total MB: \"))\n    used = int(input(\"Used MB: \"))\n    print(\"Photos that fit:\", photos_that_fit(total, used))\n\n\ndef photos_that_fit(used, total):\n    free = total - used\n    photos = free // 4\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "almost full",
+      "stdin": [
+        "128",
+        "100"
+      ],
+      "expectedStdout": "Total MB: 128\nUsed MB: 100\nPhotos that fit: 7\n"
+    },
+    {
+      "name": "completely full",
+      "stdin": [
+        "64",
+        "64"
+      ],
+      "expectedStdout": "Total MB: 64\nUsed MB: 64\nPhotos that fit: 0\n"
+    },
+    {
+      "name": "a new phone",
+      "stdin": [
+        "1000",
+        "2"
+      ],
+      "expectedStdout": "Total MB: 1000\nUsed MB: 2\nPhotos that fit: 249\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "\\breturn\\b",
+      "message": "Send the answer back with `return`."
+    }
+  ],
+  "hints": [
+    "The function works out `photos` and then ends. Nobody told it to send the value back, so Python sends back `None`.",
+    "Add `return photos` as the last line of the function. Now the answer is a number, but it has a minus sign.",
+    "`main()` gives the values in the order total, used. The function takes them in the order used, total. Python goes by position, not by name."
+  ],
+  "reflect": "The names were right in both places. Why did Python still mix up the two values?",
+  "solution": "\"\"\"\nFile: photo_space.py\n--------------------\nSay how many photos still fit on a phone. One photo is 4 MB.\n\"\"\"\n\n\ndef main():\n    total = int(input(\"Total MB: \"))\n    used = int(input(\"Used MB: \"))\n    print(\"Photos that fit:\", photos_that_fit(total, used))\n\n\ndef photos_that_fit(total, used):\n    free = total - used\n    photos = free // 4\n    return photos\n\n\nif __name__ == '__main__':\n    main()\n"
+}

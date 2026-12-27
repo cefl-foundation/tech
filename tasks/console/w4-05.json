@@ -1,0 +1,76 @@
+{
+  "id": "console-w4-05",
+  "week": 4,
+  "type": "console",
+  "title": "Late book fee",
+  "brief": "A book that comes back late costs 20p a day, but the fee is never more than 300p.\n\nThe main function is finished. It asks for the number of days, gives that number to a function called `fee`, and prints what comes back. Your job is to write `fee`. It takes the number of days as its parameter, and it must return the fee in pence.\n\n```\nDays late: 4\nFee: 80p\n```\n\nThe function must not print anything itself. It works out an answer and hands it back.",
+  "vocabulary": [
+    {
+      "term": "parameter",
+      "gloss": "the name, inside the brackets of `def`, for a value that the function receives."
+    },
+    {
+      "term": "argument",
+      "gloss": "the real value you give to a function when you call it, such as the 4 in `fee(4)`."
+    },
+    {
+      "term": "return",
+      "gloss": "hand a value back to the line that called the function. The function ends there."
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: late_fee.py\n-----------------\nWork out the fee for a late library book.\n\"\"\"\n\n\ndef fee(days):\n    return 0  # replace this line\n\n\ndef main():\n    days = int(input(\"Days late: \"))\n    print(\"Fee: \" + str(fee(days)) + \"p\")\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "four days",
+      "stdin": [
+        "4"
+      ],
+      "expectedStdout": "Days late: 4\nFee: 80p\n"
+    },
+    {
+      "name": "not late",
+      "stdin": [
+        "0"
+      ],
+      "expectedStdout": "Days late: 0\nFee: 0p\n"
+    },
+    {
+      "name": "exactly at the limit",
+      "stdin": [
+        "15"
+      ],
+      "expectedStdout": "Days late: 15\nFee: 300p\n"
+    },
+    {
+      "name": "over the limit",
+      "stdin": [
+        "16"
+      ],
+      "expectedStdout": "Days late: 16\nFee: 300p\n"
+    },
+    {
+      "name": "very late",
+      "stdin": [
+        "100"
+      ],
+      "expectedStdout": "Days late: 100\nFee: 300p\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "def\\s+fee\\s*\\(\\s*\\w+\\s*\\)\\s*:",
+      "message": "Keep the function `fee` with one parameter."
+    },
+    {
+      "pattern": "\\breturn\\b",
+      "message": "The function must `return` the fee."
+    }
+  ],
+  "hints": [
+    "Start with the easy part: how many pence is it for 4 days? For any number of days?",
+    "Store that amount in a variable. Then ask: is it more than 300?",
+    "If it is more than 300, `return 300`. If not, return the amount you worked out."
+  ],
+  "reflect": "What is the difference between a function that prints an answer and a function that returns it?",
+  "solution": "\"\"\"\nFile: late_fee.py\n-----------------\nWork out the fee for a late library book.\n\"\"\"\n\n\ndef fee(days):\n    pence = days * 20\n    if pence > 300:\n        return 300\n    return pence\n\n\ndef main():\n    days = int(input(\"Days late: \"))\n    print(\"Fee: \" + str(fee(days)) + \"p\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

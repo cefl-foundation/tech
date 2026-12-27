@@ -1,0 +1,45 @@
+{
+  "id": "predict-1",
+  "set": "predict",
+  "week": 3,
+  "type": "predict",
+  "title": "Text or number?",
+  "brief": "Four very short programs. In every one, ask yourself the same question about each value: is it text or a number?\n\nType exactly what the terminal will show. Capital letters and spaces count.",
+  "vocabulary": [
+    {
+      "term": "string",
+      "gloss": "text, written between quote marks"
+    },
+    {
+      "term": "integer",
+      "gloss": "a whole number, `int` in Python"
+    },
+    {
+      "term": "float",
+      "gloss": "a number with a decimal point"
+    }
+  ],
+  "programs": [
+    {
+      "code": "print(\"4\" + \"4\")\nprint(4 + 4)\n",
+      "why": "Quote marks make `\"4\"` a piece of text, and `+` joins two pieces of text. Without quote marks `+` adds."
+    },
+    {
+      "code": "name = \"Ada\"\nprint(\"name\")\nprint(name, \"is online\")\n",
+      "why": "`\"name\"` in quote marks is just a word. `name` without them is the variable. The comma puts a space between the two values."
+    },
+    {
+      "code": "print(7 // 2)\nprint(7 % 2)\nprint(8 / 2)\n",
+      "why": "`//` throws the rest away, and `%` gives you that rest. A single `/` always gives a float, so 8 / 2 is `4.0` and not `4`."
+    },
+    {
+      "code": "likes = 10\nsaved = likes\nlikes = likes + 5\nprint(saved)\nprint(likes)\n",
+      "why": "`saved` got the value that `likes` had at that moment. It does not follow `likes` when that changes later."
+    }
+  ],
+  "hints": [
+    "Take a piece of paper. Write the name of each variable, and change its value every time the program does.",
+    "A new line of output starts after every `print()`. Count the prints that really run, then count your lines.",
+    "`print(a, b)` puts a space between the two values. `print(a + b)` does not."
+  ]
+}

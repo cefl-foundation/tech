@@ -1,0 +1,90 @@
+{
+  "id": "ai-07",
+  "week": 9,
+  "set": "ai-code",
+  "type": "work",
+  "title": "Code to English",
+  "brief": "If you can explain a program to somebody who does not write code, you have understood it. This is also how you check code from an AI: say in plain words what it does, then ask yourself if that is what you wanted.\n\nRead the program first and guess what it does. Then run it, and change what is typed. One answer goes on each line.",
+  "vocabulary": [
+    {
+      "term": "while loop",
+      "gloss": "repeats as long as its condition is true"
+    },
+    {
+      "term": "variable",
+      "gloss": "a name for a value that the program remembers"
+    },
+    {
+      "term": "average",
+      "gloss": "the total divided by how many there are"
+    }
+  ],
+  "exhibit": {
+    "kind": "program",
+    "title": "mystery.py",
+    "code": "def main():\n    total = 0\n    count = 0\n    price = float(input(\"Price (0 to stop): \"))\n    while price != 0:\n        total = total + price\n        count = count + 1\n        price = float(input(\"Price (0 to stop): \"))\n    if count > 0:\n        print(\"Result:\", total / count)\n    else:\n        print(\"No prices.\")\n\n\nmain()\n",
+    "inputs": [
+      "2",
+      "3",
+      "7",
+      "0"
+    ]
+  },
+  "questions": [
+    {
+      "kind": "one",
+      "q": "What is the result?",
+      "options": [
+        "The total of all the prices",
+        "The highest price",
+        "The average price",
+        "How many prices there are"
+      ],
+      "answer": 2,
+      "why": "`total / count` is the sum divided by how many there are.",
+      "look": "Run it with 2, 3, 7 and 0. Which of the four is 4.0?"
+    },
+    {
+      "kind": "one",
+      "q": "What does typing 0 do?",
+      "options": [
+        "It adds a free product",
+        "It ends the loop",
+        "It causes an error"
+      ],
+      "answer": 1,
+      "why": "The loop goes on while the price is not 0.",
+      "look": "`!=` means \"is not equal to\"."
+    },
+    {
+      "kind": "one",
+      "q": "Why does the program ask if `count > 0`?",
+      "options": [
+        "To make the program faster",
+        "Because nobody can divide by zero",
+        "Because prices cannot be negative"
+      ],
+      "answer": 1,
+      "why": "If the user types 0 at once, there is nothing to divide by.",
+      "look": "What would `total / count` do if the first thing you typed were 0?"
+    }
+  ],
+  "write": {
+    "heading": "Your explanation",
+    "label": "Explain the program to a friend who has never written code. Do not use the words loop, variable, float or while.",
+    "minWords": 30,
+    "avoid": [
+      "loop",
+      "variable",
+      "float",
+      "while"
+    ],
+    "model": "The program asks you for prices, one after another. When you have no more, you type 0. Then it tells you the average price, which means all the prices together divided by how many you typed. If you type 0 at the beginning, it says that there are no prices.",
+    "done": "You turned code into English. Now compare: does your text say what goes in, what comes out, and when it stops?"
+  },
+  "hints": [
+    "Do not go line by line. First ask: what does the user type, and what do they get at the end?",
+    "Follow `total` and `count` with the prices 2, 3 and 0. What is in them at the end?",
+    "Begin your explanation like this: \"The program asks you for...\""
+  ]
+}

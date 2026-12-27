@@ -1,0 +1,72 @@
+{
+  "id": "console-w4-01",
+  "week": 4,
+  "type": "console",
+  "title": "The next shuttle",
+  "brief": "The campus night shuttle leaves the library twice an hour: at 15 minutes past and at 45 minutes past. A student wants to know how long they have to wait.\n\nAsk for the minutes past the hour, a whole number from 0 to 59, and print the wait. There are three cases, so you need `if`, `elif` and `else`.\n\n```\nMinutes past the hour: 50\nNext shuttle in 25 minutes.\n```\n\nIf the shuttle is leaving right now, the wait is 0.",
+  "vocabulary": [
+    {
+      "term": "elif",
+      "gloss": "another condition, checked only when the conditions above it were false. It is short for “else if”."
+    },
+    {
+      "term": "boundary value",
+      "gloss": "a value at the edge of a rule, such as exactly 15. It is the best value to test first."
+    },
+    {
+      "term": "branch",
+      "gloss": "one of the paths a program can take."
+    }
+  ],
+  "starterCode": "\"\"\"\nFile: next_shuttle.py\n---------------------\nSay how many minutes until the next shuttle leaves.\n\"\"\"\n\n\ndef main():\n    minute = int(input(\"Minutes past the hour: \"))\n    # decide which shuttle is next, then print the wait\n\n\nif __name__ == '__main__':\n    main()\n",
+  "tests": [
+    {
+      "name": "minute 5",
+      "stdin": [
+        "5"
+      ],
+      "expectedStdout": "Minutes past the hour: 5\nNext shuttle in 10 minutes.\n"
+    },
+    {
+      "name": "minute 15",
+      "stdin": [
+        "15"
+      ],
+      "expectedStdout": "Minutes past the hour: 15\nNext shuttle in 0 minutes.\n"
+    },
+    {
+      "name": "minute 16",
+      "stdin": [
+        "16"
+      ],
+      "expectedStdout": "Minutes past the hour: 16\nNext shuttle in 29 minutes.\n"
+    },
+    {
+      "name": "minute 45",
+      "stdin": [
+        "45"
+      ],
+      "expectedStdout": "Minutes past the hour: 45\nNext shuttle in 0 minutes.\n"
+    },
+    {
+      "name": "minute 50",
+      "stdin": [
+        "50"
+      ],
+      "expectedStdout": "Minutes past the hour: 50\nNext shuttle in 25 minutes.\n"
+    }
+  ],
+  "requires": [
+    {
+      "pattern": "\\belif\\b",
+      "message": "Use `elif` for the second case."
+    }
+  ],
+  "hints": [
+    "Take three examples on paper first: 5, 30 and 50. Which shuttle does each student catch?",
+    "The first case is `minute <= 15`. The second case only needs `minute <= 45`, because Python reaches it only when the first case was false.",
+    "After 45, the next shuttle is at 15 minutes past the next hour. That is 60 + 15 = 75 minutes after this hour began."
+  ],
+  "reflect": "Which five numbers would you type to test this program, and why those five?",
+  "solution": "\"\"\"\nFile: next_shuttle.py\n---------------------\nSay how many minutes until the next shuttle leaves.\n\"\"\"\n\n\ndef main():\n    minute = int(input(\"Minutes past the hour: \"))\n    if minute <= 15:\n        wait = 15 - minute\n    elif minute <= 45:\n        wait = 45 - minute\n    else:\n        wait = 75 - minute\n    print(\"Next shuttle in\", wait, \"minutes.\")\n\n\nif __name__ == '__main__':\n    main()\n"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "work-3",
+  "set": "work",
+  "week": 7,
+  "type": "work",
+  "title": "Real or fake?",
+  "brief": "Four emails are waiting for a student at Kingsmere College. The real website of the college is `kingsmere.example`. Two of the emails are real and two want something they should not have.\n\nOpen each one. Look at who sent it, at what it wants you to do, and at where the button really goes. The page shows the address under each button. In your own mailbox, rest the mouse on a link, or press and hold it on a phone.\n\nRead a web address from the right: the last two parts before the first single slash are the real owner.",
+  "vocabulary": [
+    {
+      "term": "phishing",
+      "gloss": "a message that pretends to be somebody you trust, to steal a password or money"
+    },
+    {
+      "term": "domain",
+      "gloss": "the name of a website, such as `kingsmere.example`"
+    },
+    {
+      "term": "sender",
+      "gloss": "the person or company an email comes from"
+    }
+  ],
+  "exhibit": {
+    "kind": "page",
+    "title": "An inbox with four emails",
+    "sample": "samples/work/inbox.html",
+    "url": "mail.kingsmere.example/inbox"
+  },
+  "questions": [
+    {
+      "kind": "many",
+      "q": "Which emails are fake? Tick every one.",
+      "options": [
+        "Parcel Desk: Your parcel is waiting",
+        "Course office: Room change for Thursday",
+        "IT Support: Your mailbox is 99% full",
+        "Library: Two books are due on Monday"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "why": "Both rush you, and both have links that go somewhere unexpected.",
+      "look": "For each email, compare the button's address with the real website of the sender."
+    },
+    {
+      "kind": "one",
+      "q": "What is strange about the address `help@parce1-desk.example`?",
+      "options": [
+        "It is too long",
+        "It has a number 1 in place of the letter l",
+        "It ends in .example",
+        "It has a hyphen"
+      ],
+      "answer": 1,
+      "why": "`parce1` and `parcel` look almost the same, and that is the idea.",
+      "look": "Read it one character at a time."
+    },
+    {
+      "kind": "one",
+      "q": "The IT Support button goes to `kingsmere.example.keep-mail.example/login`. Who owns that address?",
+      "options": [
+        "Kingsmere College",
+        "keep-mail.example",
+        "The IT department",
+        "Nobody"
+      ],
+      "answer": 1,
+      "why": "The owner is at the end of the name, just before the slash. Anybody can put `kingsmere.example` in front of their own domain.",
+      "look": "Find the first single slash and read to the left from there."
+    },
+    {
+      "kind": "many",
+      "q": "Which of these are signs of pressure? Tick every one.",
+      "options": [
+        "\"Pay in 2 hours or we destroy it\"",
+        "\"We meet in room B204, not B110\"",
+        "\"You will lose every message tonight\"",
+        "\"You can renew them online or at the desk\""
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "why": "Fear and a short time stop people from thinking. Real offices give you time and a second way.",
+      "look": "Which sentences want you to act before you think?"
+    },
+    {
+      "kind": "one",
+      "q": "You are still not sure about an email. What is the safest thing to do?",
+      "options": [
+        "Click the button and look",
+        "Reply and ask if it is real",
+        "Open the website yourself, by typing the address you know",
+        "Send it to all your friends"
+      ],
+      "answer": 2,
+      "why": "Go in by the front door. If there is a real problem, you will see it there.",
+      "look": "Which one does not use anything from the email?"
+    }
+  ],
+  "write": {
+    "label": "A friend has just clicked the IT Support button and typed their password. Write to them: what should they do now, and in what order?",
+    "minWords": 25,
+    "model": "Don't panic, but do this now. First, open the college website yourself, not from the email, and change your password. If you use the same password anywhere else, change it there too. Then tell the real IT desk what happened, so they can check your account and warn other people. You are not the first person this has happened to."
+  },
+  "hints": [
+    "Open the two emails that worry you least first. What does a normal one look like?",
+    "`kingsmere.example.keep-mail.example`: cover everything except the last two parts.",
+    "For the message: password first, then other places with the same password, then the real IT desk."
+  ]
+}

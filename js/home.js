@@ -25,9 +25,37 @@
     }
   }
 
+  function isPassed(id) {
+    const saved = Progress.get(id);
+    return Boolean(saved) && saved.status === "passed";
+  }
+
+  // Write "0 of 6 done" on each card of the extra practice.
+  function showExtraCounts(index) {
+    for (const card of document.querySelectorAll(".extra[data-set]")) {
+      const mine = (index.extra || []).filter((entry) => entry.set === card.getAttribute("data-set"));
+      const done = mine.filter((entry) => isPassed(entry.id));
+      Dom.text(card.querySelector(".count"), done.length + " of " + mine.length + " done");
+    }
+  }
+
+  // Write "Done" on each job in the black band that is finished, and its
+  // week on the others.
+  function showJobs(index) {
+    for (const job of document.querySelectorAll(".job[data-task]")) {
+      const entry = (index.extra || []).find((one) => one.id === job.getAttribute("data-task"));
+      if (!entry) { continue; }
+      Dom.text(job.querySelector(".state"), isPassed(entry.id) ? "Done" : "Week " + entry.week);
+    }
+  }
+
   // Load the task list, then count. If it cannot load, the cards stay as typed.
   function refresh() {
-    Tasks.loadIndex().then(showCounts).catch(function (error) {
+    Tasks.loadIndex().then(function (index) {
+      showCounts(index);
+      showExtraCounts(index);
+      showJobs(index);
+    }).catch(function (error) {
       console.error("The task counts could not be shown.", error);
     });
   }

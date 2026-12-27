@@ -190,39 +190,132 @@
   .card { min-height: 0; }
 }
 
-/* ---------- extra practice and games ---------- */
-.games {
+/* ---------- extra practice ---------- */
+/* Five cards in one row. Each card borrows the four rows of the grid
+   (picture, heading, text, count), so that they line up across the page. */
+.extras {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, auto);
+  gap: 0 16px;
 }
 
-@media (max-width: 800px) {
-  .games { grid-template-columns: 1fr; }
-}
-
-.game {
-  padding: 20px 20px 18px;
-  border: 1px solid var(--line);
-}
-
-.game h3 {
-  margin-bottom: 6px;
-  font-size: 24px;
-}
-
-.game p {
-  margin: 0 0 10px;
-  font-size: 14px;
-}
-
-.game a {
-  color: var(--red);
-  font-size: 14px;
+.extra {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  color: inherit;
   text-decoration: none;
 }
 
-.game a:hover { text-decoration: underline; }
+.extra img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+
+.extra h3 {
+  margin: 16px 0 6px;
+  font-size: 26px;
+}
+
+.extra p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.extra .count {
+  margin-top: 12px;
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.extra:hover h3, .job:hover h3 { text-decoration: underline; }
+
+/* ---------- tech at work: the black band ---------- */
+.band {
+  margin: 52px 0 12px;
+  padding: 52px 0 56px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.band .intro {
+  margin-bottom: 34px;
+  color: var(--line);
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, auto);
+  gap: 0 20px;
+}
+
+.job {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  padding-top: 16px;
+  border-top: 4px solid var(--red);
+  color: inherit;
+  text-decoration: none;
+}
+
+.job h3 {
+  margin-bottom: 10px;
+  font-size: 25px;
+}
+
+.job p {
+  margin: 0;
+  color: var(--line);
+  font-size: 15px;
+}
+
+.job .foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* The browser's own focus line is hard to see on black. */
+.job:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 6px;
+}
+
+/* On a small screen both rows become lists, one under the other. */
+@media (max-width: 960px) {
+  .extras {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 20px;
+  }
+
+  .extra {
+    grid-row: auto;
+    grid-template-columns: 130px 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 16px;
+  }
+
+  .extra img { grid-row: 1 / 4; }
+  .extra h3 { margin: 0 0 4px; }
+  .extra .count { margin-top: 6px; }
+
+  .jobs { display: block; }
+
+  .job {
+    display: block;
+    padding: 14px 0 22px;
+  }
+
+  .job .foot { margin-top: 10px; }
+}
 
 /* ---------- saved work and resources, side by side ---------- */
 .two {

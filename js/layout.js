@@ -58,7 +58,8 @@
     { href: "index.html",            label: "Home" },
     { href: "practice-python.html",  label: "Python practice" },
     { href: "practice-web.html",     label: "Web practice" },
-    { href: "practice-ai.html",      label: "AI task" },
+    { href: "practice-ai.html",      label: "AI tasks" },
+    { href: "practice-extra.html",   label: "Extra practice" },
     { href: homePage + "#resources", label: "Resources" }
   ];
 

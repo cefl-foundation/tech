@@ -1,0 +1,109 @@
+{
+  "id": "work-2",
+  "set": "work",
+  "week": 4,
+  "type": "work",
+  "title": "Read a job advert",
+  "brief": "You have a few weeks of Python behind you. Is there a job for you yet? Look at this page of a job site for beginners. The advert for the data job is open on the right, or at the bottom on a phone.\n\nRead it the way a careful applicant does: what do they need, what would be nice, and what do they say you do not need?\n\nThen write the most important part of an application: a few sentences about one thing you made.",
+  "vocabulary": [
+    {
+      "term": "junior",
+      "gloss": "at the start of a career, with little experience"
+    },
+    {
+      "term": "requirement",
+      "gloss": "something they ask for in an advert"
+    },
+    {
+      "term": "SQL",
+      "gloss": "the language for asking questions to a database"
+    }
+  ],
+  "exhibit": {
+    "kind": "page",
+    "title": "The job site First Commit",
+    "sample": "samples/work/jobs.html",
+    "url": "firstcommit.example/jobs?skill=python"
+  },
+  "questions": [
+    {
+      "kind": "one",
+      "q": "Which job pays the most?",
+      "options": [
+        "QA tester, games",
+        "Junior data engineer",
+        "Support engineer, evenings",
+        "Accessibility tester"
+      ],
+      "answer": 1,
+      "why": "£29,000 a year. The list also shows where you would work, which can matter as much as the pay.",
+      "look": "Compare the numbers on the right of each job."
+    },
+    {
+      "kind": "many",
+      "q": "Which jobs can you do without going to an office? Tick every one.",
+      "options": [
+        "Junior data engineer",
+        "QA tester, games",
+        "Support engineer, evenings",
+        "Developer placement, 12 months",
+        "Accessibility tester"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "why": "Those two say \"remote\". \"Mixed\" means some days in the office.",
+      "look": "Look for the word remote. \"Mixed\" is not the same."
+    },
+    {
+      "kind": "one",
+      "q": "What does the data job say about SQL?",
+      "options": [
+        "You need two years of it",
+        "You need some, or a wish to learn it",
+        "It is not used",
+        "You need a certificate"
+      ],
+      "answer": 1,
+      "why": "\"Or a wish to learn it\" means: apply even if you have never seen SQL.",
+      "look": "Read the list under \"You need\"."
+    },
+    {
+      "kind": "one",
+      "q": "The advert asks for loops, files and functions. You have not done files yet. What is the best plan?",
+      "options": [
+        "Do not apply",
+        "Say that you know files",
+        "Say what you know, and that you are learning files next",
+        "Say nothing about it"
+      ],
+      "answer": 2,
+      "why": "Honest and useful. They will ask you about it in the interview, so a lie would not last long.",
+      "look": "They are looking for beginners. What would you want to hear from one?"
+    },
+    {
+      "kind": "one",
+      "q": "What must you be able to show them?",
+      "options": [
+        "A degree in computing",
+        "A driving licence",
+        "One project",
+        "Three years of experience"
+      ],
+      "answer": 2,
+      "why": "One project. A mini project from this page is a good start.",
+      "look": "It is the last item under \"You need\"."
+    }
+  ],
+  "write": {
+    "label": "They want to see one project. Write three or four sentences: what you made, what it does, and one thing that was difficult.",
+    "minWords": 35,
+    "model": "I wrote a quiz in Python about coffee. It asks four questions, keeps the score and gives a different message for a good or a bad result. The difficult part was the function that checks an answer: at first it always gave back None, because I had forgotten to return the score. I found it by reading the code one line at a time."
+  },
+  "hints": [
+    "Read the advert twice: once for what they need, once for what they do not need.",
+    "For the message, choose something you really made in this Hub. A small true example is better than a big empty word.",
+    "A simple plan: I made… It… The difficult part was… I solved it by…"
+  ]
+}
