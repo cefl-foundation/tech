@@ -160,8 +160,7 @@ const Editor = (function () {
     // Put text in at the cursor, in place of anything selected.
     function insert(text) {
       if (locked("insert")) { refuse(); return; }
-      code.setRangeText(text, code.selectionStart, code.selectionEnd, "end");
-      code.dispatchEvent(new Event("input"));   // tell the listeners that the code changed
+      Dom.typeInto(code, text);
     }
 
     // Tab puts in four spaces. Escape, then Tab, leaves the box, so nobody

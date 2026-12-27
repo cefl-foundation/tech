@@ -34,8 +34,7 @@
       if (event.key === "Escape") { leaving = true; return; }
       if (event.key === "Tab" && !event.shiftKey && !leaving) {
         event.preventDefault();
-        code.setRangeText("  ", code.selectionStart, code.selectionEnd, "end");
-        code.dispatchEvent(new Event("input"));
+        Dom.typeInto(code, "  ");
       }
       leaving = false;
     });

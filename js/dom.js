@@ -50,6 +50,16 @@ const Dom = (function () {
     return html;
   }
 
-  // Only these five names can be seen from outside this file.
-  return { make: make, clear: clear, text: text, esc: esc, code: code };
+  // Type text into a text box at the cursor, in place of anything selected.
+  // insertText is the browser's own way of typing. It tells the listeners,
+  // and it keeps the list of steps that Undo (Cmd+Z or Ctrl+Z) goes back
+  // through. setRangeText() breaks that list, so it is only the reserve.
+  function typeInto(box, words) {
+    if (document.execCommand("insertText", false, words)) { return; }
+    box.setRangeText(words, box.selectionStart, box.selectionEnd, "end");
+    box.dispatchEvent(new Event("input"));
+  }
+
+  // Only these six names can be seen from outside this file.
+  return { make: make, clear: clear, text: text, esc: esc, code: code, typeInto: typeInto };
 })();
